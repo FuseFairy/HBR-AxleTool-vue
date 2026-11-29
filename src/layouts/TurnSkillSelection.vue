@@ -45,6 +45,7 @@
   const turnOptions = [
     { value: 'Switch', names: 'Switch' },
     { value: '追加回合', names: { 'zh-TW': '追加回合', 'jp': '追加ターン', 'zh-CN-CN': '追加回合' } },
+    { value: '同步(後衛)', names: { 'zh-TW': '同步(後衛)', 'jp': 'シンクロ(後衛)', 'zh-CN-CN': '同步(后卫)' } }, 
     ...formattedOptions,
   ]
 
