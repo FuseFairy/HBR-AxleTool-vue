@@ -31,6 +31,7 @@
     爆破耳環: 'earring-icon/explosion.webp',
   }
   const additionalTurn = { 'zh-TW': '追加回合', 'jp': '追加ターン', 'zh-CN': '追加回合', 'zh-CN-CN': '追加回合' }
+  const backRow = { 'zh-TW': '同步(後衛)', 'jp': 'シンクロ\n(後衛)', 'zh-CN': '同步(后卫)', 'zh-CN-CN': '同步(后卫)' }
   const axleName = skillStore.axleName.trim()
 
   const hasRank = () => {
@@ -386,10 +387,15 @@
                   <template v-if="turn.turn !== 'Switch'">
                     <div v-for="(col, colIndex) in 4" :key="colIndex" class="axle-table-column">
                       <div v-if="col === 1" class="label text-wrap">
-                        <span v-if="turn.turn !== null" style="white-space: pre-line">
-                          {{ formatOdDisplay(turn.turn, turn.od) }}
+                        <span v-if="turn.turn === '追加回合'">
+                          {{ formatOdDisplay(additionalTurn[settingStore.lang], turn.od)}}
                         </span>
-                        <span v-else-if="turn.turn === '追加回合'">{{ additionalTurn[settingStore.lang] }}</span>
+                        <span v-else-if="turn.turn === '同步(後衛)'" class="synchro-text">
+                          {{ formatOdDisplay(backRow[settingStore.lang], turn.od) }}
+                        </span>
+                        <span v-else-if="turn.turn !== null" style="white-space: pre-line">
+                          {{ formatOdDisplay(turn.turn, turn.od) }}
+                        </span>                                                
                       </div>
                       <div v-else>
                         <span v-if="skillStore.skills[i][col - 2].skill !== null" class="axle-item">
@@ -804,6 +810,13 @@
     /* purple-red aura: this supporter matters to the timeline */
     filter: drop-shadow(0 0 3.2px rgba(255, 225, 242, 0.85)) drop-shadow(0 0 9.6px rgb(222, 64, 150))
       drop-shadow(0 0 19.2px rgba(190, 30, 110, 0.85));
+  }
+  .synchro-text {
+    background-image: linear-gradient(180deg, #eafff6 0%, #6ef2c8 45%, #1cb898 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 1px #0f5e52) drop-shadow(0 2px 3px rgba(15, 94, 82, 0.55));
   }
   .rank-text.support-rank {
     width: 22px;
