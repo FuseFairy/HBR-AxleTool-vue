@@ -6,6 +6,7 @@
   import { useSettingStore } from '@/store/setting'
   import { getAssetsFile } from '@/utils/assets/getAssetsFile'
   import { getUsedSkills } from '@/utils/state-getters/getUsedSkills'
+  import cancerTargets from '@/assets/cancer-data/targetOptions.json'
   import ShowTableFilter from '@/components/ui/ShowTableFilter.vue'
   import DownloadButton from '@/components/ui/DownloadButton.vue'
   import 'vue3-toastify/dist/index.css'
@@ -130,13 +131,21 @@
     return skillName
   }
 
+  const cancerPositionMeta = {
+    'cancer-left': { text: '左', pos: 'left' },
+    'cancer-middle': { text: '中', pos: 'top' },
+    'cancer-right': { text: '右', pos: 'right' },
+  }
+
+  const getCancerBadge = (target) => cancerPositionMeta[target] || null
+
   const getTargetImg = (tab, target) => {
-    let targetImg = ''
+    const cancerTarget = find(cancerTargets, { value: target })
+    if (cancerTarget) return cancerTarget.icon
+
     const team = charStore.selections[tab]
     const foundTargetObject = find(team, { character: target })
-    const charInfo = foundTargetObject['character_info']
-    targetImg = charInfo.icon || ''
-    return targetImg
+    return foundTargetObject?.character_info?.icon || ''
   }
 
   const checkCommandSkill = (row, col) => {
@@ -419,7 +428,20 @@
                               :style="{ opacity: checkCommandSkill(i, col - 2) ? '0.6' : '1' }">
                               {{ displaySkillName(i, col - 2) }}
                             </span>
-                            <span v-if="skillStore.skills[i][col - 2].target !== null" class="axle-target-img-wrapper">
+                            <span
+                              v-if="skillStore.skills[i][col - 2].target !== null"
+                              :class="[
+                                'axle-target-img-wrapper',
+                                { 'is-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].target) },
+                              ]">
+                              <span
+                                v-if="getCancerBadge(skillStore.skills[i][col - 2].target)"
+                                :class="[
+                                  'cancer-badge',
+                                  `cancer-badge--${getCancerBadge(skillStore.skills[i][col - 2].target).pos}`,
+                                ]">
+                                {{ getCancerBadge(skillStore.skills[i][col - 2].target).text }}
+                              </span>
                               <img
                                 :src="
                                   getAssetsFile(
@@ -620,6 +642,37 @@
     display: inline-block;
     position: relative;
     isolation: isolate;
+  }
+  .axle-target-img-wrapper.is-cancer-target {
+    margin-left: 36px;
+  }
+  .cancer-badge {
+    position: absolute;
+    color: #ff4d4f;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+    text-shadow:
+      0 0 3px rgba(0, 0, 0, 0.9),
+      0 1px 2px rgba(0, 0, 0, 0.9);
+  }
+  .cancer-badge--left {
+    right: calc(100% - 0.25em);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .cancer-badge--right {
+    left: calc(100% - 0.25em);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .cancer-badge--top {
+    bottom: calc(100% - 0.25em);
+    left: 50%;
+    transform: translateX(-50%);
   }
   .axle-target-img-wrapper::after {
     content: '';

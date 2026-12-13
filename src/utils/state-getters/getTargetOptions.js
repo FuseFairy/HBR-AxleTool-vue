@@ -1,6 +1,7 @@
 import { useSkillStore } from '@/store/axle'
 import { useCharStore } from '@/store/char'
 import { get, isEmpty, filter, map } from 'lodash-es'
+import cancerTargets from '@/assets/cancer-data/targetOptions.json'
 
 export function getTargetOptions(row, key) {
   const skillStore = useSkillStore()
@@ -17,7 +18,7 @@ export function getTargetOptions(row, key) {
       (characterInfo) => !isEmpty(characterInfo),
     )
 
-    return charOptions
+    return [...charOptions, ...cancerTargets]
   } else {
     return []
   }

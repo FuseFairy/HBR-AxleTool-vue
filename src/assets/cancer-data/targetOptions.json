@@ -1,0 +1,32 @@
+[
+  {
+    "value": "cancer-left",
+    "names": {
+      "zh-TW": "星癌體 (左)",
+      "jp": "キャンサー (左)",
+      "zh-CN": "星癌体 (左)",
+      "zh-CN-CN": "星癌体 (左)"
+    },
+    "icon": "cancer-images/hopper-left.webp"
+  },
+  {
+    "value": "cancer-middle",
+    "names": {
+      "zh-TW": "星癌體 (中)",
+      "jp": "キャンサー (中)",
+      "zh-CN": "星癌体 (中)",
+      "zh-CN-CN": "星癌体 (中)"
+    },
+    "icon": "cancer-images/hopper-middle.webp"
+  },
+  {
+    "value": "cancer-right",
+    "names": {
+      "zh-TW": "星癌體 (右)",
+      "jp": "キャンサー (右)",
+      "zh-CN": "星癌体 (右)",
+      "zh-CN-CN": "星癌体 (右)"
+    },
+    "icon": "cancer-images/hopper-right.webp"
+  }
+]
