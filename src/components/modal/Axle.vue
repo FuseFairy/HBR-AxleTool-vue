@@ -422,7 +422,11 @@
                               class="axle-1damage-badge"
                               alt="1 Damage" />
                           </div>
-                          <div class="txt">
+                          <div
+                            :class="[
+                              'txt',
+                              { 'has-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].target) },
+                            ]">
                             <span
                               class="axle-text text-wrap"
                               :style="{ opacity: checkCommandSkill(i, col - 2) ? '0.6' : '1' }">
@@ -578,6 +582,14 @@
     grid-area: txt;
     text-align: center;
   }
+  .txt.has-cancer-target {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 36px;
+    row-gap: 10px;
+  }
   .table-wrapper {
     display: flex;
     flex-direction: column;
@@ -644,7 +656,7 @@
     isolation: isolate;
   }
   .axle-target-img-wrapper.is-cancer-target {
-    margin-left: 36px;
+    margin-left: 0;
   }
   .cancer-badge {
     position: absolute;
