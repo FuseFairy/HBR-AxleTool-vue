@@ -425,7 +425,7 @@
                           <div
                             :class="[
                               'txt',
-                              { 'has-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].target) },
+                              { 'has-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].cancerTarget) },
                             ]">
                             <span
                               class="axle-text text-wrap"
@@ -433,25 +433,26 @@
                               {{ displaySkillName(i, col - 2) }}
                             </span>
                             <span
-                              v-if="skillStore.skills[i][col - 2].target !== null"
+                              v-if="skillStore.skills[i][col - 2].target !== null || skillStore.skills[i][col - 2].cancerTarget"
                               :class="[
                                 'axle-target-img-wrapper',
-                                { 'is-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].target) },
+                                { 'is-cancer-target': getCancerBadge(skillStore.skills[i][col - 2].cancerTarget) },
                               ]">
                               <span
-                                v-if="getCancerBadge(skillStore.skills[i][col - 2].target)"
+                                v-if="getCancerBadge(skillStore.skills[i][col - 2].cancerTarget)"
                                 :class="[
                                   'cancer-badge',
-                                  `cancer-badge--${getCancerBadge(skillStore.skills[i][col - 2].target).pos}`,
+                                  `cancer-badge--${getCancerBadge(skillStore.skills[i][col - 2].cancerTarget).pos}`,
                                 ]">
-                                {{ getCancerBadge(skillStore.skills[i][col - 2].target).text }}
+                                {{ getCancerBadge(skillStore.skills[i][col - 2].cancerTarget).text }}
                               </span>
                               <img
                                 :src="
                                   getAssetsFile(
                                     getTargetImg(
                                       skillStore.skills[i][col - 2].selectedTab,
-                                      skillStore.skills[i][col - 2].target,
+                                      skillStore.skills[i][col - 2].cancerTarget ||
+                                        skillStore.skills[i][col - 2].target,
                                     ),
                                   )
                                 "

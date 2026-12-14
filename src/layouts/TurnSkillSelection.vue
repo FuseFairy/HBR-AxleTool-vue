@@ -9,6 +9,7 @@
   import SelectAxleChar from '@/components/modal/SelectAxleChar.vue'
   import { getAssetsFile } from '@/utils/assets/getAssetsFile'
   import { getTargetOptions } from '@/utils/state-getters/getTargetOptions'
+  import cancerTargets from '@/assets/cancer-data/targetOptions.json'
   import { isMobile } from '@/utils/browser/deviceDetector'
   import { cloneDeep } from 'lodash-es'
 
@@ -16,6 +17,23 @@
   const skillStore = useSkillStore()
   const charStore = useCharStore()
   const settingStore = useSettingStore()
+  const cancerTargetValues = new Set(cancerTargets.map((item) => item.value))
+
+  const getSelectedTarget = (row, key) => {
+    const slot = skillStore.skills[row][key]
+    return slot.target ?? slot.cancerTarget ?? null
+  }
+
+  const setSelectedTarget = (row, key, val) => {
+    const slot = skillStore.skills[row][key]
+    if (cancerTargetValues.has(val)) {
+      slot.target = null
+      slot.cancerTarget = val
+    } else {
+      slot.target = val ?? null
+      slot.cancerTarget = null
+    }
+  }
   const odOptions = [
     'OD1',
     'OD1/Bonus1',
@@ -471,11 +489,12 @@
           </label>
         </div>
         <Multiselect
-          v-model="skillStore.skills[i][n - 1].target"
+          :model-value="getSelectedTarget(i, n - 1)"
           placeholder="Target"
           label="names"
           track-by="value"
-          :options="getTargetOptions(i, n - 1)">
+          :options="getTargetOptions(i, n - 1)"
+          @update:model-value="(val) => setSelectedTarget(i, n - 1, val)">
           <template #singlelabel="{ value }">
             <div class="multiselect-single-label">
               <img class="label-icon" :src="getAssetsFile(value.icon)" />

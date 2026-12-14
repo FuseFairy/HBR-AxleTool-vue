@@ -238,7 +238,15 @@
 
             if (shouldResetAll || shouldResetTarget) {
               skillStore.skills[rowIndex][buttonIndex] = shouldResetAll
-                ? { selectedTab: null, style: null, style_img: null, skill: null, target: null, is1Damage: false }
+                ? {
+                    selectedTab: null,
+                    style: null,
+                    style_img: null,
+                    skill: null,
+                    target: null,
+                    cancerTarget: null,
+                    is1Damage: false,
+                  }
                 : { ...button, target: null }
             }
           })
