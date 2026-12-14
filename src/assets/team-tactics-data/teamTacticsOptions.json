@@ -1,0 +1,170 @@
+{
+  "transcendence": [
+    {
+      "value": "transcendence-fire",
+      "type": "transcendence",
+      "element": "fire",
+      "names": {
+        "zh-TW": "超越量表 (火)",
+        "jp": "超越ゲージ (火)",
+        "zh-CN": "超越量表 (火)",
+        "zh-CN-CN": "超越量表 (火)"
+      },
+      "icon": "element-icon/fire.webp"
+    },
+    {
+      "value": "transcendence-thunder",
+      "type": "transcendence",
+      "element": "thunder",
+      "names": {
+        "zh-TW": "超越量表 (雷)",
+        "jp": "超越ゲージ (雷)",
+        "zh-CN": "超越量表 (雷)",
+        "zh-CN-CN": "超越量表 (雷)"
+      },
+      "icon": "element-icon/thunder.webp"
+    },
+    {
+      "value": "transcendence-ice",
+      "type": "transcendence",
+      "element": "ice",
+      "names": {
+        "zh-TW": "超越量表 (冰)",
+        "jp": "超越ゲージ (氷)",
+        "zh-CN": "超越量表 (冰)",
+        "zh-CN-CN": "超越量表 (冰)"
+      },
+      "icon": "element-icon/ice.webp"
+    },
+    {
+      "value": "transcendence-dark",
+      "type": "transcendence",
+      "element": "dark",
+      "names": {
+        "zh-TW": "超越量表 (暗)",
+        "jp": "超越ゲージ (闇)",
+        "zh-CN": "超越量表 (暗)",
+        "zh-CN-CN": "超越量表 (暗)"
+      },
+      "icon": "element-icon/dark.webp"
+    },
+    {
+      "value": "transcendence-light",
+      "type": "transcendence",
+      "element": "light",
+      "names": {
+        "zh-TW": "超越量表 (光)",
+        "jp": "超越ゲージ (光)",
+        "zh-CN": "超越量表 (光)",
+        "zh-CN-CN": "超越量表 (光)"
+      },
+      "icon": "element-icon/light.webp"
+    }
+  ],
+  "synchro": [
+    {
+      "value": "synchro-31A",
+      "type": "synchro",
+      "squad": "31A",
+      "implemented": false,
+      "names": {
+        "zh-TW": "部隊同步 31A",
+        "jp": "部隊シンクロ 31A",
+        "zh-CN": "部队同步 31A",
+        "zh-CN-CN": "部队同步 31A"
+      },
+      "icon": "team-icon/31A.webp"
+    },
+    {
+      "value": "synchro-31B",
+      "type": "synchro",
+      "squad": "31B",
+      "implemented": true,
+      "names": {
+        "zh-TW": "部隊同步 31B",
+        "jp": "部隊シンクロ 31B",
+        "zh-CN": "部队同步 31B",
+        "zh-CN-CN": "部队同步 31B"
+      },
+      "icon": "team-icon/31B.webp"
+    },
+    {
+      "value": "synchro-31C",
+      "type": "synchro",
+      "squad": "31C",
+      "implemented": true,
+      "names": {
+        "zh-TW": "部隊同步 31C",
+        "jp": "部隊シンクロ 31C",
+        "zh-CN": "部队同步 31C",
+        "zh-CN-CN": "部队同步 31C"
+      },
+      "icon": "team-icon/31C.webp"
+    },
+    {
+      "value": "synchro-31D",
+      "type": "synchro",
+      "squad": "31D",
+      "implemented": false,
+      "names": {
+        "zh-TW": "部隊同步 31D",
+        "jp": "部隊シンクロ 31D",
+        "zh-CN": "部队同步 31D",
+        "zh-CN-CN": "部队同步 31D"
+      },
+      "icon": "team-icon/31D.webp"
+    },
+    {
+      "value": "synchro-31E",
+      "type": "synchro",
+      "squad": "31E",
+      "implemented": false,
+      "names": {
+        "zh-TW": "部隊同步 31E",
+        "jp": "部隊シンクロ 31E",
+        "zh-CN": "部队同步 31E",
+        "zh-CN-CN": "部队同步 31E"
+      },
+      "icon": "team-icon/31E.webp"
+    },
+    {
+      "value": "synchro-31F",
+      "type": "synchro",
+      "squad": "31F",
+      "implemented": false,
+      "names": {
+        "zh-TW": "部隊同步 31F",
+        "jp": "部隊シンクロ 31F",
+        "zh-CN": "部队同步 31F",
+        "zh-CN-CN": "部队同步 31F"
+      },
+      "icon": "team-icon/31F.webp"
+    },
+    {
+      "value": "synchro-31X",
+      "type": "synchro",
+      "squad": "31X",
+      "implemented": false,
+      "names": {
+        "zh-TW": "部隊同步 31X",
+        "jp": "部隊シンクロ 31X",
+        "zh-CN": "部队同步 31X",
+        "zh-CN-CN": "部队同步 31X"
+      },
+      "icon": "team-icon/31X.webp"
+    },
+    {
+      "value": "synchro-30G",
+      "type": "synchro",
+      "squad": "30G",
+      "implemented": true,
+      "names": {
+        "zh-TW": "部隊同步 30G",
+        "jp": "部隊シンクロ 30G",
+        "zh-CN": "部队同步 30G",
+        "zh-CN-CN": "部队同步 30G"
+      },
+      "icon": "team-icon/30G.webp"
+    }
+  ]
+}

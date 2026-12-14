@@ -75,6 +75,10 @@
     return usedTeams.includes(selectedTab)
   }
 
+  const getTeamTacticsForTab = (selectedTab) => {
+    return charStore.getTeamTacticsInfo(selectedTab)
+  }
+
   const getBackgroundColor = (row) => {
     const turnData = skillStore.turns[row - 1]
     if (!turnData) return 'transparent'
@@ -261,7 +265,26 @@
                 <div class="table-container">
                   <div v-for="(i, colIndex) in 7" :key="colIndex" class="table-column">
                     <div class="character-container">
-                      <div v-if="i === 1" />
+                      <div v-if="i === 1" class="team-tactics-cell">
+                        <template v-if="getTeamTacticsForTab(selectedTab)">
+                          <div
+                            :class="[
+                              'team-tactics-icon-wrap',
+                              { 'is-synchro': getTeamTacticsForTab(selectedTab).type === 'synchro' },
+                              getTeamTacticsForTab(selectedTab).element
+                                ? `is-element-${getTeamTacticsForTab(selectedTab).element}`
+                                : '',
+                            ]">
+                            <img
+                              :src="getAssetsFile(getTeamTacticsForTab(selectedTab).icon)"
+                              :alt="getTeamTacticsForTab(selectedTab).names[settingStore.lang || 'zh-TW']"
+                              class="team-tactics-icon" />
+                          </div>
+                          <span class="team-tactics-name text-wrap">
+                            {{ getTeamTacticsForTab(selectedTab).names[settingStore.lang || 'zh-TW'] }}
+                          </span>
+                        </template>
+                      </div>
                       <div v-else>
                         <img
                           v-if="charStore.selections[selectedTab][i - 1].img"
@@ -685,6 +708,62 @@
     object-fit: contain;
     z-index: -2;
     position: relative;
+  }
+  .team-tactics-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 96px;
+  }
+  .team-tactics-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(196, 128, 255, 0.65);
+    box-shadow: 0 0 8px rgba(157, 73, 206, 0.45);
+  }
+  .team-tactics-icon-wrap.is-synchro {
+    border-color: rgba(92, 232, 196, 0.75);
+    box-shadow: 0 0 8px rgba(28, 184, 152, 0.45);
+  }
+  .team-tactics-icon-wrap.is-element-fire {
+    border-color: rgba(255, 108, 92, 0.8);
+    box-shadow: 0 0 8px rgba(224, 60, 60, 0.5);
+  }
+  .team-tactics-icon-wrap.is-element-thunder {
+    border-color: rgba(255, 224, 85, 0.8);
+    box-shadow: 0 0 8px rgba(212, 154, 26, 0.5);
+  }
+  .team-tactics-icon-wrap.is-element-ice {
+    border-color: rgba(122, 212, 255, 0.8);
+    box-shadow: 0 0 8px rgba(43, 125, 233, 0.5);
+  }
+  .team-tactics-icon-wrap.is-element-dark {
+    border-color: rgba(176, 146, 218, 0.75);
+    box-shadow: 0 0 8px rgba(108, 82, 156, 0.5);
+  }
+  .team-tactics-icon-wrap.is-element-light {
+    border-color: rgba(255, 250, 230, 0.85);
+    box-shadow: 0 0 8px rgba(255, 245, 200, 0.45);
+  }
+  .team-tactics-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+  .team-tactics-name {
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    color: #e6ddf0;
+    font-weight: 700;
   }
   .text {
     display: flex;
