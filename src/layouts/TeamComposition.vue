@@ -2,7 +2,9 @@
   import { ref, computed } from 'vue'
   import { useCharStore } from '@/store/char'
   import { useUiStore } from '@/store/ui'
+  import { useSettingStore } from '@/store/setting'
   import SelectChar from '@/components/modal/SelectChar.vue'
+  import SelectTeamTactics from '@/components/modal/SelectTeamTactics.vue'
   import { getAssetsFile } from '@/utils/assets/getAssetsFile'
   import { fetchSkillOptions } from '@/utils/data-fetching/fetchSkillOptions'
   import { toast } from 'vue3-toastify'
@@ -11,11 +13,23 @@
 
   const charStore = useCharStore()
   const uiStore = useUiStore()
+  const settingStore = useSettingStore()
 
   const buttons = Array.from({ length: 6 }, (_, i) => ({ key: i + 1, label: `Button ${i + 1}` }))
   const tabs = Array.from({ length: 6 }, (_, i) => ({ key: i + 1, label: `Team ${i + 1}` }))
 
   const activeComponent = ref(null)
+  const isTacticsModalOpen = ref(false)
+
+  const currentLang = computed(() => settingStore.lang || 'zh-TW')
+  const selectedTacticsInfo = computed(() => charStore.getTeamTacticsInfo(selectedTab.value))
+
+  const unimplementedLabel = {
+    'zh-TW': '未實裝',
+    'jp': '未実装',
+    'zh-CN': '未实装',
+    'zh-CN-CN': '未实装',
+  }
 
   const selectedTab = computed({
     get() {
@@ -292,6 +306,35 @@
   </div>
 
   <div class="tool-container">
+    <button
+      type="button"
+      :class="[
+        'tactics-trigger',
+        {
+          'tactics-selected': selectedTacticsInfo !== null,
+          'tactics-synchro': selectedTacticsInfo?.type === 'synchro',
+        },
+      ]"
+      @click="isTacticsModalOpen = true">
+      <span class="tactics-circle">
+        <img
+          v-if="selectedTacticsInfo"
+          :src="getAssetsFile(selectedTacticsInfo.icon)"
+          :alt="selectedTacticsInfo.names[currentLang]"
+          class="tactics-icon" />
+        <img v-else src="@/assets/custom-icon/add.svg" alt="Select Tactics" class="tactics-add-icon" />
+      </span>
+      <span class="tactics-label">
+        <template v-if="selectedTacticsInfo">
+          {{ selectedTacticsInfo.names[currentLang] }}
+          <span v-if="selectedTacticsInfo.implemented === false" class="tactics-unimplemented">
+            ({{ unimplementedLabel[currentLang] }})
+          </span>
+        </template>
+        <template v-else>Tactics</template>
+      </span>
+    </button>
+
     <button v-tooltip="'Refresh Skill Options'" class="refresh-button" @click="refreshData">
       <img src="@/assets/custom-icon/update.svg" alt="refresh" :class="{ spin: isRefreshing }" />
     </button>
@@ -334,6 +377,8 @@
     :button-key="activeComponent"
     :selected-tab="selectedTab"
     @close="closeContainer" />
+
+  <SelectTeamTactics v-if="isTacticsModalOpen" :selected-tab="selectedTab" @close="isTacticsModalOpen = false" />
 </template>
 
 <style scoped>
@@ -392,8 +437,67 @@
     display: flex;
     height: auto;
     padding-top: var(--spacing-3);
-    justify-content: right;
+    justify-content: space-between;
     align-items: center;
+    gap: 12px;
+  }
+  .tactics-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: var(--bg-color-dark-transparent-2);
+    color: #e8e2ef;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .tactics-trigger:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(210, 160, 255, 0.65);
+  }
+  .tactics-trigger.tactics-selected {
+    border-color: rgba(196, 128, 255, 0.7);
+    box-shadow: 0 0 10px rgba(157, 73, 206, 0.35);
+  }
+  .tactics-trigger.tactics-synchro {
+    border-color: rgba(92, 232, 196, 0.75);
+    box-shadow: 0 0 10px rgba(28, 184, 152, 0.35);
+  }
+  .tactics-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .tactics-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+  .tactics-add-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .tactics-label {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tactics-unimplemented {
+    font-size: 12px;
+    color: #ffd37a;
+    margin-left: 2px;
   }
   .team-circle-button {
     border-radius: 50%;

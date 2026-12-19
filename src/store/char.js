@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { compressToUTF16, decompressFromUTF16 } from 'lz-string'
+import teamTacticsOptions from '@/assets/team-tactics-data/teamTacticsOptions.json'
+
+const ALL_TEAM_TACTICS_OPTIONS = [...teamTacticsOptions.transcendence, ...teamTacticsOptions.synchro]
 
 // Resonance (共鳴) supporting character attached to a team slot
 export const createEmptySupport = () => ({
@@ -45,6 +48,26 @@ export const useCharStore = defineStore(
         ]),
       ),
     )
+
+    const teamTactics = ref(
+      Object.fromEntries(Array.from({ length: 6 }, (_, i) => [i + 1, null])),
+    )
+
+    const setTeamTactics = (selectedTab, value) => {
+      if (!teamTactics.value) {
+        teamTactics.value = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [i + 1, null]))
+      }
+      teamTactics.value[selectedTab] = value ?? null
+    }
+
+    const getTeamTactics = (selectedTab) => {
+      return teamTactics.value?.[selectedTab] ?? null
+    }
+
+    const getTeamTacticsInfo = (selectedTab) => {
+      const value = teamTactics.value?.[selectedTab]
+      return value ? ALL_TEAM_TACTICS_OPTIONS.find((item) => item.value === value) || null : null
+    }
 
     const setSelection = (buttonKey, type, value, selectedTab) => {
       if (!selections.value[selectedTab][buttonKey]) {
@@ -94,8 +117,12 @@ export const useCharStore = defineStore(
 
     return {
       selections,
+      teamTactics,
       setSelection,
       getSelection,
+      setTeamTactics,
+      getTeamTactics,
+      getTeamTacticsInfo,
     }
   },
   {

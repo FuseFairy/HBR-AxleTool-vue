@@ -14,6 +14,7 @@ export function compressAxleData() {
   const usedTeams = getUsedTeams()
   const axleName = skillStore.axleName.trim()
   const usedCharStore = {}
+  const usedTeamTactics = {}
 
   for (const team of usedTeams) {
     const characters = charStore.selections[team]
@@ -29,11 +30,16 @@ export function compressAxleData() {
       }
       usedCharStore[team] = teamData
     }
+    const tactics = charStore.getTeamTactics(team)
+    if (tactics) {
+      usedTeamTactics[team] = tactics
+    }
   }
 
   const customData = {
     version: version, // version of the save file format
     char: usedCharStore,
+    teamTactics: usedTeamTactics,
     axleName: axleName,
     skills: skillStore.skills,
     // eslint-disable-next-line no-unused-vars

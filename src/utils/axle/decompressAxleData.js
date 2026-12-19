@@ -107,6 +107,10 @@ export async function decompressAxleData(customData) {
   }
 
   Object.assign(charStore.selections, decodedDataChar)
+  const decodedTeamTactics = decodedData.teamTactics || {}
+  for (let teamKey = 1; teamKey <= 6; teamKey++) {
+    charStore.setTeamTactics(teamKey, decodedTeamTactics[teamKey] ?? null)
+  }
   Object.assign(skillStore, {
     axleName: decodedData.axleName ?? skillStore.axleName,
     skills: skillsData,
