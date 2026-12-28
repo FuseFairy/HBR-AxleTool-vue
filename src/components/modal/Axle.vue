@@ -684,16 +684,15 @@
   }
   .cancer-badge {
     position: absolute;
-    color: #ff4d4f;
+    color: #fab6ba;
     font-size: 18px;
     font-weight: 900;
     line-height: 1;
     white-space: nowrap;
     pointer-events: none;
     z-index: 2;
-    text-shadow:
-      0 0 3px rgba(0, 0, 0, 0.9),
-      0 1px 2px rgba(0, 0, 0, 0.9);
+    -webkit-text-stroke: 3px #240817;
+    paint-order: stroke fill;
   }
   .cancer-badge--left {
     right: calc(100% - 0.25em);

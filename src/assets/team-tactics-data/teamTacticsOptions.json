@@ -131,7 +131,7 @@
       "value": "synchro-31F",
       "type": "synchro",
       "squad": "31F",
-      "implemented": false,
+      "implemented": true,
       "names": {
         "zh-TW": "部隊同步 31F",
         "jp": "部隊シンクロ 31F",
