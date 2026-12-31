@@ -149,19 +149,11 @@ function resetTurnOverride() {
     <div
       class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/8 bg-[#181b26]/75 px-4 py-2.5"
     >
-      <button
-        type="button"
-        class="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-pink-400/35 bg-pink-500/12 px-3.5 text-xs font-semibold leading-none text-pink-200 transition-colors cursor-pointer hover:border-pink-400/55 hover:bg-pink-500/22 hover:text-pink-100 active:scale-95"
-        @click="axleStore.addPhase(index, 'od')"
-      >
+      <button type="button" class="btn-tint-pink" @click="axleStore.addPhase(index, 'od')">
         <span class="i-lucide-plus shrink-0 text-xs" />
         <span>OD</span>
       </button>
-      <button
-        type="button"
-        class="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/12 px-3.5 text-xs font-semibold leading-none text-indigo-200 transition-colors cursor-pointer hover:border-indigo-400/55 hover:bg-indigo-500/22 hover:text-indigo-100 active:scale-95"
-        @click="axleStore.addPhase(index, 'extra')"
-      >
+      <button type="button" class="btn-tint-indigo" @click="axleStore.addPhase(index, 'extra')">
         <span class="i-lucide-plus shrink-0 text-xs" />
         <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
       </button>

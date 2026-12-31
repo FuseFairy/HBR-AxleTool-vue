@@ -118,7 +118,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+        class="phase-toggle"
         :class="
           phase.type === 'extra'
             ? 'border-indigo-400/50 bg-indigo-500/18 text-indigo-200'
@@ -131,7 +131,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+        class="phase-toggle"
         :class="
           phase.synchro
             ? 'border-emerald-400/50 bg-emerald-500/16 text-emerald-200'

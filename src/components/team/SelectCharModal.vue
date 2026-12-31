@@ -170,7 +170,7 @@ function toggleSupportCrucial() {
         <div class="flex items-center gap-1.5">
           <button
             type="button"
-            class="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#2a2e39] px-3.5 text-xs font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/22 hover:bg-[#343948]"
+            class="btn-pill h-8.5 px-3.5 text-xs"
             @click="showMainPicker = !showMainPicker"
           >
             <span class="i-lucide-repeat-2 shrink-0 text-sm" />
@@ -178,7 +178,7 @@ function toggleSupportCrucial() {
           </button>
           <button
             type="button"
-            class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rose-400/25 bg-rose-500/12 text-rose-400 transition-colors cursor-pointer hover:border-rose-400/45 hover:bg-rose-500/22 hover:text-rose-300"
+            class="btn-danger-icon"
             title="Clear"
             aria-label="Clear"
             @click="handleClearMainSlot"
@@ -375,7 +375,7 @@ function toggleSupportCrucial() {
               </div>
               <button
                 type="button"
-                class="inline-flex h-8 items-center justify-center rounded-full border border-white/12 bg-[#2a2e39] px-3 text-xs font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/22 hover:bg-[#343948]"
+                class="btn-pill h-8 px-3 text-xs"
                 @click="showSupportPicker = !showSupportPicker"
               >
                 {{ showSupportPicker ? 'Hide' : 'Change' }}

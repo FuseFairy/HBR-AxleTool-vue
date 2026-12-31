@@ -110,7 +110,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <button
           v-if="selectedSkill"
           type="button"
-          class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors cursor-pointer hover:bg-rose-500/15 hover:text-rose-300"
+          class="btn-danger-icon h-7 w-7 border-transparent bg-transparent"
           title="Clear"
           aria-label="Clear"
           @click="clearSkill"
@@ -172,7 +172,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                 <button
                   v-if="selectedSkill"
                   type="button"
-                  class="inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-400 transition-colors cursor-pointer hover:bg-rose-500/15 hover:text-rose-300"
+                  class="btn-danger-icon h-8 w-8 border-transparent bg-transparent"
                   title="Clear"
                   aria-label="Clear"
                   @click="clearSkill"

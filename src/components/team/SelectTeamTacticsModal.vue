@@ -94,7 +94,7 @@ function clearTactics() {
       <div class="flex justify-end">
         <button
           type="button"
-          class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rose-400/25 bg-rose-500/12 text-rose-400 transition-colors cursor-pointer hover:border-rose-400/45 hover:bg-rose-500/22 hover:text-rose-300"
+          class="btn-danger-icon"
           title="Clear Tactics"
           aria-label="Clear Tactics"
           @click="clearTactics"

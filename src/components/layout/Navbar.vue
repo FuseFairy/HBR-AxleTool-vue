@@ -94,7 +94,7 @@ function openExternal(url) {
     <div class="flex items-center gap-1">
       <button
         type="button"
-        class="mr-1.5 inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border-0 bg-gradient-to-r from-[#e14b80] to-[#9b5de5] px-3.5 text-xs font-semibold leading-none text-white shadow-[0_4px_14px_rgba(225,75,128,0.28)] transition-all cursor-pointer hover:brightness-110 active:scale-95 sm:text-sm"
+        class="btn-primary mr-1.5 h-8.5 px-3.5 text-xs sm:text-sm"
         title="Preview & Export Table"
         @click="activeModal = 'preview'"
       >

@@ -137,12 +137,7 @@ async function handleDownload() {
     <template #header>
       <div class="flex items-center gap-2.5">
         <div>
-          <button
-            ref="filterBtnEl"
-            type="button"
-            class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#1e212e] px-3.5 text-sm font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/22 hover:bg-[#282d3f] hover:text-white active:scale-95"
-            @click="showFilter = !showFilter"
-          >
+          <button ref="filterBtnEl" type="button" class="btn-pill px-3.5" @click="showFilter = !showFilter">
             <span class="i-lucide-sliders-horizontal shrink-0 text-sm" />
             <span>Filter</span>
           </button>
@@ -201,7 +196,7 @@ async function handleDownload() {
 
         <button
           type="button"
-          class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border-0 bg-gradient-to-r from-[#e14b80] to-[#9b5de5] px-4 text-sm font-semibold leading-none text-white shadow-[0_4px_14px_rgba(225,75,128,0.28)] transition-all cursor-pointer hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none"
+          class="btn-primary"
           :disabled="!axleStore.hasItems || isDownloading"
           @click="handleDownload"
         >

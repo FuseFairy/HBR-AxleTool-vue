@@ -122,7 +122,7 @@ function handleSaveAs() {
     <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
       <button
         type="button"
-        class="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border-0 bg-gradient-to-r from-[#e14b80] to-[#9b5de5] px-5 text-sm font-semibold leading-none text-white shadow-[0_4px_16px_rgba(225,75,128,0.3)] transition-all cursor-pointer hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none"
+        class="btn-primary h-10 px-5"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: false })"
       >
@@ -133,7 +133,7 @@ function handleSaveAs() {
       <button
         v-if="turnCount > 0"
         type="button"
-        class="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#1e212e] px-4.5 text-sm font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/25 hover:bg-[#282d3f] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+        class="btn-pill h-10 px-4.5"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: true })"
       >
@@ -143,7 +143,7 @@ function handleSaveAs() {
 
       <button
         type="button"
-        class="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-4.5 text-sm font-medium leading-none text-amber-200 transition-colors cursor-pointer hover:border-amber-400/50 hover:bg-amber-500/18 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+        class="btn-tint-amber h-10 px-4.5 text-sm font-medium"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addSwitch()"
       >

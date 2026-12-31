@@ -34,7 +34,7 @@ function selectOd(val) {
     <button
       ref="triggerEl"
       type="button"
-      class="inline-flex h-8.5 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+      class="phase-toggle"
       :class="
         currentMeta?.style
           ? currentMeta.style.badge
