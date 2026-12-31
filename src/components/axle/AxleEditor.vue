@@ -122,32 +122,32 @@ function handleSaveAs() {
     <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
       <button
         type="button"
-        class="btn-primary h-10.5 px-5"
+        class="btn-primary h-10 px-5"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: false })"
       >
-        <span class="i-lucide-plus text-base" />
+        <span class="i-lucide-plus text-sm" />
         <span>Add Turn</span>
       </button>
 
       <button
         v-if="turnCount > 0"
         type="button"
-        class="btn-subtle h-10.5 px-4 text-sm"
+        class="btn-subtle h-10 px-4 text-sm"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: true })"
       >
-        <span class="i-lucide-users text-base text-emerald-300" />
-        <span>Next Turn (Keep Front)</span>
+        <span class="i-lucide-copy-plus text-sm text-emerald-300" />
+        <span>Copy Front</span>
       </button>
 
       <button
         type="button"
-        class="btn-subtle h-10.5 border-amber-400/25 px-4 text-sm text-amber-200"
+        class="btn-subtle h-10 border-amber-400/25 px-4 text-sm text-amber-200 hover:border-amber-400/45"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addSwitch()"
       >
-        <span class="i-lucide-arrow-left-right text-base" />
+        <span class="i-lucide-arrow-left-right text-sm" />
         <span>Switch</span>
       </button>
     </div>

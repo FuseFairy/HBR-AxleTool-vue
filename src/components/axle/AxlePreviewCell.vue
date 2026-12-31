@@ -75,7 +75,7 @@ const badgePosClass = computed(() => {
           v-if="show1Damage"
           :src="getAssetUrl('common/1damage.webp')"
           alt="1 Damage"
-          class="damage-glow absolute -bottom-2 -right-2 h-7.5 w-7.5 object-contain"
+          class="absolute -bottom-2 -right-2 h-7.5 w-7.5 object-contain drop-shadow-[0_0_5px_rgba(255,220,120,0.85)]"
         />
       </div>
 
@@ -101,7 +101,7 @@ const badgePosClass = computed(() => {
 
           <span
             v-if="targetInfo"
-            class="target-halo relative inline-block h-8.5 w-8.5 shrink-0"
+            class="relative inline-block h-8.5 w-8.5 shrink-0"
             :class="{
               'ml-3': targetInfo.badge?.pos === 'left',
               'mr-3': targetInfo.badge?.pos === 'right',
@@ -110,40 +110,19 @@ const badgePosClass = computed(() => {
           >
             <span
               v-if="targetInfo.badge"
-              class="cancer-badge pointer-events-none absolute z-10 text-base font-black leading-none text-[#fab6ba]"
+              class="pointer-events-none absolute z-10 text-base font-black leading-none text-[#fab6ba] [text-shadow:0_0_3px_#240817,0_0_6px_#240817]"
               :class="badgePosClass"
             >
               {{ targetInfo.badge.text }}
             </span>
-            <img :src="targetInfo.icon" alt="" class="relative z-1 h-full w-full rounded-full object-cover" />
+            <img
+              :src="targetInfo.icon"
+              alt=""
+              class="h-full w-full rounded-full object-cover ring-2 ring-white/65 shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+            />
           </span>
         </div>
       </div>
     </template>
   </div>
 </template>
-
-<style scoped>
-.damage-glow {
-  filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.85));
-}
-
-.target-halo {
-  isolation: isolate;
-}
-
-.target-halo::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.9);
-  filter: blur(4px);
-  z-index: 0;
-}
-
-.cancer-badge {
-  -webkit-text-stroke: 3px #240817;
-  paint-order: stroke fill;
-}
-</style>

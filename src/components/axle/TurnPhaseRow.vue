@@ -157,7 +157,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center gap-1 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+        class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
         :class="
           phase.type === 'extra'
             ? 'border-indigo-400/50 bg-indigo-500/18 text-indigo-200'
@@ -165,12 +165,12 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         "
         @click="toggleExtraType"
       >
-        <span>↳ {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
+        {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}
       </button>
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+        class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
         :class="
           phase.synchro
             ? 'border-emerald-400/50 bg-emerald-500/16 text-emerald-200'
@@ -178,8 +178,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         "
         @click="axleStore.toggleSynchro(turnIndex, phaseIndex)"
       >
-        <span class="i-lucide-users text-sm" />
-        <span>{{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}</span>
+        {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
       </button>
 
       <!-- State Trigger -->
@@ -187,7 +186,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         <button
           ref="stateBtnEl"
           type="button"
-          class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
+          class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
           :class="
             phase.states.length
               ? 'border-amber-400/50 bg-amber-400/16 text-amber-200'
@@ -195,8 +194,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
           "
           @click="showStateMenu = !showStateMenu"
         >
-          <span class="i-lucide-flame text-sm" />
-          <span>State</span>
+          {{ getLocalizedName(GAME_LABELS.state, lang) }}
         </button>
 
         <FloatingPopover

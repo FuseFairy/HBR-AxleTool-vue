@@ -43,7 +43,6 @@ function selectOd(val) {
       @click="isOpen = !isOpen"
     >
       <span v-if="currentMeta?.style" class="h-2 w-2 rounded-full" :class="currentMeta.style.dot" />
-      <span v-else class="i-lucide-zap text-xs opacity-70" />
       <span>{{ currentMeta ? currentMeta.shortLabel : 'Normal' }}</span>
       <span class="i-lucide-chevron-down text-xs opacity-65" />
     </button>

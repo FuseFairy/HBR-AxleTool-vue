@@ -147,15 +147,23 @@ function resetTurnOverride() {
 
     <!-- Bottom Quick-Add Phase Bar -->
     <div
-      class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/6 bg-[#181b26]/70 px-4 py-2"
+      class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/8 bg-[#181b26]/75 px-4 py-2.5"
     >
-      <button type="button" class="btn-subtle text-pink-300" @click="axleStore.addPhase(index, 'od')">
-        <span class="i-lucide-zap text-xs" />
-        <span>+ OD</span>
+      <button
+        type="button"
+        class="btn-subtle border-pink-400/25 bg-pink-500/10 text-pink-200 hover:border-pink-400/45 hover:bg-pink-500/20"
+        @click="axleStore.addPhase(index, 'od')"
+      >
+        <span class="i-lucide-plus text-xs" />
+        <span>OD</span>
       </button>
-      <button type="button" class="btn-subtle text-indigo-300" @click="axleStore.addPhase(index, 'extra')">
-        <span class="i-lucide-corner-down-right text-xs" />
-        <span>+ {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
+      <button
+        type="button"
+        class="btn-subtle border-indigo-400/25 bg-indigo-500/10 text-indigo-200 hover:border-indigo-400/45 hover:bg-indigo-500/20"
+        @click="axleStore.addPhase(index, 'extra')"
+      >
+        <span class="i-lucide-plus text-xs" />
+        <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
       </button>
     </div>
   </article>

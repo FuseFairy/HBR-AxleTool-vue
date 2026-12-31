@@ -1,16 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue'
+import CharPortrait from '@/components/team/CharPortrait.vue'
 import SelectCharModal from '@/components/team/SelectCharModal.vue'
 import SelectTeamTacticsModal from '@/components/team/SelectTeamTacticsModal.vue'
-import {
-  EARRING_MAP,
-  GAME_LABELS,
-  SLOT_INDICES,
-  TACTICS_RING_STYLES,
-  TEAM_IDS,
-  getLocalizedName,
-} from '@/data/constants'
-import { getStyle } from '@/data/registry'
+import { GAME_LABELS, SLOT_INDICES, TACTICS_RING_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
 import { getAssetUrl } from '@/utils/assets'
 import { useTeamStore } from '@/stores/team'
 import { useUiStore } from '@/stores/ui'
@@ -45,10 +38,6 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 function openSlot(idx) {
   if (suppressNextClick.value) return
   editingSlotIdx.value = idx
-}
-
-function getSlotStyle(slot) {
-  return slot.styleId ? getStyle(slot.styleId) : null
 }
 
 function teamHasMember(teamId) {
@@ -141,40 +130,12 @@ function getTacticsRingClass(info) {
           @keydown.enter="openSlot(idx)"
           @keydown.space.prevent="openSlot(idx)"
         >
-          <template v-if="getSlotStyle(activeSlots[idx])">
-            <img
-              :src="getAssetUrl(getSlotStyle(activeSlots[idx]).imgPath)"
-              :alt="getLocalizedName(getSlotStyle(activeSlots[idx]).names, lang)"
-              class="pointer-events-none h-full w-full rounded-full object-cover"
-              draggable="false"
-            />
-            <span
-              v-if="activeSlots[idx].rank !== null"
-              class="pointer-events-none absolute -right-1 -top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#2d2a30]/85 font-xiaolai text-base leading-none text-[#c0e5fa] shadow-[0_0_8px_rgba(215,215,225,0.55)] [text-shadow:0_0_6px_#000]"
-            >
-              {{ activeSlots[idx].rank }}
-            </span>
-            <img
-              v-if="activeSlots[idx].earring && EARRING_MAP.get(activeSlots[idx].earring)"
-              :src="getAssetUrl(EARRING_MAP.get(activeSlots[idx].earring).icon)"
-              alt="earring"
-              class="pointer-events-none absolute -bottom-0.5 -left-1.5 h-7 w-7 object-contain [filter:drop-shadow(0_0_2px_rgba(0,0,0,0.95))_drop-shadow(0_0_7px_rgb(190,240,255))]"
-              draggable="false"
-            />
-            <img
-              v-if="activeSlots[idx].flower"
-              :src="getAssetUrl('common/flower.webp')"
-              alt="flower"
-              class="pointer-events-none absolute -bottom-0.5 -right-1 h-6.5 w-6.5 object-contain [filter:drop-shadow(0_0_2px_rgba(0,0,0,0.9))_drop-shadow(0_0_7px_rgb(255,190,218))]"
-              draggable="false"
-            />
-            <span
-              v-if="activeSlots[idx].support?.styleId"
-              class="pointer-events-none absolute -left-0.5 -top-0.5 h-4 w-4 rounded-full border-2 border-[#14161f]"
-              :class="activeSlots[idx].support.crucial ? 'bg-pink-400' : 'bg-cyan-300'"
-              title="Resonance"
-            />
-          </template>
+          <CharPortrait
+            v-if="activeSlots[idx].styleId"
+            :slot="activeSlots[idx]"
+            :lang="lang"
+            show-support-dot
+          />
           <span
             v-else
             class="i-lucide-plus text-2xl text-zinc-500 transition-colors group-hover:text-zinc-200"

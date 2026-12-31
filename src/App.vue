@@ -43,13 +43,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative min-h-dvh bg-[#0d0e14] text-zinc-100">
-    <!-- Subtle HBR ambient backdrop -->
+    <!-- HBR background artwork with gentle dark scrim for readability -->
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
+      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-55"
       :style="bgImageStyle"
     />
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#0d0e14]/75 via-[#0d0e14]/70 to-[#0d0e14]/95"
+      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#0d0e14]/35 via-[#0d0e14]/45 to-[#0d0e14]/75"
     />
 
     <Navbar />

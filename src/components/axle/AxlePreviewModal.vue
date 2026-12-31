@@ -3,15 +3,9 @@ import { computed, onMounted, ref } from 'vue'
 import BaseModal from '@/components/ui/BaseModal.vue'
 import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import LoadingOverlay from '@/components/ui/LoadingOverlay.vue'
+import CharPortrait from '@/components/team/CharPortrait.vue'
 import AxlePreviewCell from '@/components/axle/AxlePreviewCell.vue'
-import {
-  EARRING_MAP,
-  GAME_LABELS,
-  OD_STYLES,
-  SHOW_TAGS,
-  TACTICS_RING_STYLES,
-  getLocalizedName,
-} from '@/data/constants'
+import { GAME_LABELS, OD_STYLES, SHOW_TAGS, TACTICS_RING_STYLES, getLocalizedName } from '@/data/constants'
 import { getPassive, getSkill, getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
 import { exportElementToJpg } from '@/utils/exportImage'
@@ -121,9 +115,6 @@ function getOffSlotStates(phase) {
     }))
     .filter((ev) => ev.style && ev.state)
 }
-
-const soulBgStyle = { backgroundImage: `url(${getAssetUrl('common/soul.webp')})` }
-const bellBgStyle = { backgroundImage: `url(${getAssetUrl('common/bell.webp')})` }
 
 async function handleDownload() {
   if (isDownloading.value || !axleStore.hasItems) return
@@ -272,53 +263,15 @@ async function handleDownload() {
               :key="sIdx"
               class="flex justify-center"
             >
-              <div
-                v-if="slot.styleId && getStyle(slot.styleId)"
-                class="portrait-wrap relative h-[88px] w-[88px]"
-              >
-                <img
-                  :src="getAssetUrl(getStyle(slot.styleId).imgPath)"
-                  alt=""
-                  class="h-full w-full rounded-full object-cover"
-                />
-
-                <!-- Rank (Top-Right glowing ice-blue Xiaolai orb) -->
-                <div v-if="tagSet.has('rank')" class="rank-orb">
-                  {{ slot.rank ?? 0 }}
-                </div>
-
-                <!-- Reincarnation (Top-Left glowing bell.webp) -->
-                <div
-                  v-if="tagSet.has('reincarnation') && slot.reincarnation !== null"
-                  class="reincarnation-orb"
-                >
-                  <span class="reincarnation-bg" :style="bellBgStyle" />
-                  <span class="relative z-1">{{ slot.reincarnation }}</span>
-                </div>
-
-                <!-- Earring (Bottom-Left glowing cyan halo) -->
-                <img
-                  v-if="tagSet.has('earring') && slot.earring && EARRING_MAP.get(slot.earring)"
-                  :src="getAssetUrl(EARRING_MAP.get(slot.earring).icon)"
-                  alt=""
-                  class="earring-glow"
-                />
-
-                <!-- Spiritual Rupture (Bottom-Center glowing soul.webp) -->
-                <div
-                  v-if="tagSet.has('spiritual') && slot.spiritual !== null"
-                  class="spiritual-orb"
-                  :style="soulBgStyle"
-                >
-                  {{ slot.spiritual }}
-                </div>
-
-                <!-- Flower (Bottom-Right glowing pink halo) -->
-                <img
-                  v-if="tagSet.has('rank') && slot.flower"
-                  :src="getAssetUrl('common/flower.webp')"
-                  alt="flower"
-                  class="flower-glow"
+              <div v-if="slot.styleId && getStyle(slot.styleId)" class="h-[88px] w-[88px]">
+                <CharPortrait
+                  :slot="slot"
+                  :lang="lang"
+                  :show-rank="tagSet.has('rank')"
+                  :show-reincarnation="tagSet.has('reincarnation')"
+                  :show-earring="tagSet.has('earring')"
+                  :show-spiritual="tagSet.has('spiritual')"
+                  :show-flower="tagSet.has('rank')"
                 />
               </div>
             </div>
@@ -335,19 +288,23 @@ async function handleDownload() {
               :key="sIdx"
               class="flex justify-center"
             >
-              <div
-                v-if="slot.support?.styleId && getStyle(slot.support.styleId)"
-                class="portrait-wrap relative h-16 w-16"
-              >
+              <div v-if="slot.support?.styleId && getStyle(slot.support.styleId)" class="relative h-16 w-16">
                 <img
                   :src="getAssetUrl(getStyle(slot.support.styleId).imgPath)"
                   alt=""
                   class="h-full w-full rounded-full object-cover"
-                  :class="slot.support.crucial ? 'crucial-aura' : ''"
+                  :class="
+                    slot.support.crucial
+                      ? 'ring-2 ring-pink-400/90 shadow-[0_0_12px_rgba(236,72,153,0.7)]'
+                      : 'ring-1 ring-white/15'
+                  "
                 />
-                <div v-if="tagSet.has('rank')" class="rank-orb rank-orb--sm">
+                <span
+                  v-if="tagSet.has('rank')"
+                  class="pointer-events-none absolute -right-1 -top-1 z-2 flex h-5.5 w-5.5 items-center justify-center rounded-full border border-sky-200/35 bg-[#1b1f2e]/92 font-xiaolai text-sm leading-none text-[#d2efff] shadow-[0_0_6px_rgba(165,220,255,0.45)]"
+                >
                   {{ slot.support.rank ?? 0 }}
-                </div>
+                </span>
               </div>
               <span v-else-if="slot.styleId" class="text-sm text-[#6b7080]">—</span>
             </div>
@@ -503,7 +460,9 @@ async function handleDownload() {
                     <!-- Synchro Back 3 Actions -->
                     <div v-if="phase.synchro" class="border-t border-[#5ce1c6]/22 pt-2.5">
                       <div class="mb-1.5 px-2">
-                        <span class="synchro-badge text-xs font-bold">
+                        <span
+                          class="bg-gradient-to-b from-[#eafff6] via-[#6ef2c8] to-[#1cb898] bg-clip-text text-xs font-bold text-transparent"
+                        >
                           {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
                         </span>
                       </div>
@@ -527,140 +486,3 @@ async function handleDownload() {
     </div>
   </BaseModal>
 </template>
-
-<style scoped>
-.portrait-wrap {
-  isolation: isolate;
-}
-
-.rank-orb {
-  position: absolute;
-  top: -2px;
-  right: -6px;
-  width: 26px;
-  height: 26px;
-  border-radius: 9999px;
-  background-color: rgba(45, 42, 48, 0.82);
-  font-family: 'Xiaolai', 'Noto Sans TC', sans-serif;
-  color: rgb(192, 229, 250);
-  font-size: 19px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-shadow:
-    0 0 4px #000,
-    0 0 8px #000,
-    0 0 14px #000;
-  z-index: 2;
-}
-
-.rank-orb::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 9999px;
-  background-color: rgba(215, 215, 225, 0.78);
-  filter: blur(4px);
-  z-index: -1;
-}
-
-.rank-orb--sm {
-  width: 22px;
-  height: 22px;
-  font-size: 15px;
-}
-
-.reincarnation-orb {
-  position: absolute;
-  top: -2px;
-  left: -10px;
-  width: 30px;
-  height: 30px;
-  isolation: isolate;
-  font-family: 'Xiaolai', 'Noto Sans TC', sans-serif;
-  color: rgb(249, 228, 244);
-  font-size: 18px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-shadow:
-    0 0 4px #000,
-    0 0 8px #000,
-    0 0 14px #000;
-  z-index: 2;
-}
-
-.reincarnation-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgb(226, 120, 234))
-    drop-shadow(0 0 8px rgba(160, 200, 255, 0.85));
-}
-
-.spiritual-orb {
-  position: absolute;
-  bottom: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 30px;
-  height: 30px;
-  border-radius: 9999px;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  font-family: 'Xiaolai', 'Noto Sans TC', sans-serif;
-  color: rgb(249, 228, 244);
-  font-size: 18px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-shadow:
-    0 0 4px #000,
-    0 0 8px #000,
-    0 0 14px #000;
-  filter: drop-shadow(0 0 10px rgb(234, 120, 124));
-  z-index: 2;
-}
-
-.earring-glow {
-  position: absolute;
-  bottom: -2px;
-  left: -12px;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgb(190, 240, 255));
-  z-index: 2;
-}
-
-.flower-glow {
-  position: absolute;
-  bottom: -2px;
-  right: -10px;
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgb(255, 190, 218));
-  z-index: 2;
-}
-
-.crucial-aura {
-  filter: drop-shadow(0 0 3px rgba(255, 225, 242, 0.9)) drop-shadow(0 0 9px rgb(222, 64, 150))
-    drop-shadow(0 0 18px rgba(190, 30, 110, 0.85));
-}
-
-.synchro-badge {
-  background-image: linear-gradient(180deg, #eafff6 0%, #6ef2c8 45%, #1cb898 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 1px #0f5e52) drop-shadow(0 1px 2px rgba(15, 94, 82, 0.6));
-}
-</style>
