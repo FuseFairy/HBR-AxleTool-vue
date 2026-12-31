@@ -11,7 +11,6 @@ import { extractAxleFromJpgFile } from '@/utils/exportImage'
 import { loadCompressedAxle } from '@/utils/axleCodec'
 import { useToast } from '@/composables/useToast'
 
-const DOCS_URL = 'https://github.com/FuseFairy/HBR-AxleTool-vue/blob/main/README.md'
 const BUG_REPORT_URL = 'https://github.com/FuseFairy/HBR-AxleTool-vue/issues'
 
 const uiStore = useUiStore()
@@ -97,9 +96,6 @@ function openExternal(url) {
       >
         <span class="i-lucide-table shrink-0 text-sm" />
         <span class="hidden sm:inline">Preview</span>
-      </button>
-      <button type="button" class="icon-btn" title="Docs" aria-label="Docs" @click="openExternal(DOCS_URL)">
-        <span class="i-lucide-book-open text-lg" />
       </button>
       <button
         type="button"

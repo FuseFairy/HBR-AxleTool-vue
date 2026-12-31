@@ -35,93 +35,98 @@ function handleSaveAs() {
 </script>
 
 <template>
-  <section class="flex flex-col gap-6">
-    <!-- Axle Name & Save Bar -->
-    <div class="surface-card flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
-      <div class="flex min-w-0 flex-1 items-center gap-2">
-        <input
-          id="axle-name-input"
-          v-model="axleStore.axleName"
-          type="text"
-          :maxlength="MAX_NAME_LEN"
-          placeholder="Axle title..."
-          class="input-dark h-10.5 text-base font-semibold text-zinc-50 sm:text-lg"
-        />
-        <button
-          type="button"
-          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#1e212e] text-zinc-200 transition-colors cursor-pointer hover:border-white/20 hover:bg-[#282d3f] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
-          title="Save Axle"
-          :disabled="!axleStore.axleId"
-          @click="handleSave"
-        >
-          <span class="i-lucide-save text-lg" />
-        </button>
-        <button
-          type="button"
-          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#1e212e] text-zinc-200 transition-colors cursor-pointer hover:border-white/20 hover:bg-[#282d3f] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
-          title="Save As New"
-          :disabled="!axleStore.hasItems"
-          @click="handleSaveAs"
-        >
-          <span class="i-lucide-file-plus-2 text-lg" />
-        </button>
-      </div>
+  <section class="flex flex-col">
+    <!-- Open Editorial Document Header (visually distinct from Turn cards below) -->
+    <div
+      class="mb-4 flex flex-col gap-2.5 border-b border-white/10 pb-3.5 sm:flex-row sm:items-end sm:justify-between sm:gap-4"
+    >
+      <input
+        id="axle-name-input"
+        v-model="axleStore.axleName"
+        type="text"
+        :maxlength="MAX_NAME_LEN"
+        placeholder="Untitled axle..."
+        class="min-w-0 flex-1 border-b-2 border-transparent bg-transparent px-1 py-0.5 text-xl font-bold tracking-tight text-white placeholder-zinc-500 outline-none transition-colors focus:border-rose-400/75 sm:text-2xl"
+      />
 
-      <div class="flex items-center justify-between gap-3 text-xs text-zinc-500 sm:justify-end">
-        <span class="tabular-nums">{{ axleStore.axleName.length }}/{{ MAX_NAME_LEN }}</span>
-        <span class="font-semibold text-zinc-300">
-          {{ turnCount }} {{ turnCount === 1 ? 'Turn' : 'Turns' }}
-        </span>
-        <span v-if="!teamStore.hasAnyCharacter" class="font-medium text-amber-300">
-          Add characters above first
-        </span>
+      <div class="flex items-center justify-between gap-3 sm:justify-end">
+        <div class="flex items-center gap-2 text-xs text-zinc-500">
+          <span class="tabular-nums">{{ axleStore.axleName.length }}/{{ MAX_NAME_LEN }}</span>
+          <span class="opacity-40">·</span>
+          <span class="font-semibold text-zinc-300">
+            {{ turnCount }} {{ turnCount === 1 ? 'Turn' : 'Turns' }}
+          </span>
+          <span v-if="!teamStore.hasAnyCharacter" class="font-medium text-amber-300">
+            · Add characters above first
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            class="icon-btn h-8.5 w-8.5 border border-white/10 bg-[#1e212e]/85 text-zinc-200 hover:border-white/20 hover:bg-[#282d3f] hover:text-white"
+            title="Save Axle"
+            :disabled="!axleStore.axleId"
+            @click="handleSave"
+          >
+            <span class="i-lucide-save text-base" />
+          </button>
+          <button
+            type="button"
+            class="icon-btn h-8.5 w-8.5 border border-white/10 bg-[#1e212e]/85 text-zinc-200 hover:border-white/20 hover:bg-[#282d3f] hover:text-white"
+            title="Save As New"
+            :disabled="!axleStore.hasItems"
+            @click="handleSaveAs"
+          >
+            <span class="i-lucide-file-plus-2 text-base" />
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Turn & Switch List -->
-    <div v-if="axleStore.items.length" class="flex flex-col gap-6">
+    <!-- Tightly Grouped Turn & Switch Timeline Items -->
+    <div v-if="axleStore.items.length" class="flex flex-col gap-3">
       <template v-for="(entry, i) in axleStore.items" :key="entry.id">
         <TurnCard v-if="entry.kind === 'turn'" :entry="entry" :index="i" :total="axleStore.items.length" />
 
-        <div v-else class="surface-card flex items-center justify-between gap-3 px-4 py-2.5">
-          <div class="flex items-center gap-2.5">
-            <span class="h-2 w-2 rounded-full bg-amber-300" />
-            <span class="font-xiaolai text-lg font-bold italic text-amber-200">Switch</span>
-          </div>
+        <div v-else class="flex items-center gap-3 px-2 py-1">
+          <div class="h-px flex-1 bg-amber-300/30" />
+          <span class="font-xiaolai text-base font-bold italic text-amber-200">Switch</span>
+          <div class="h-px flex-1 bg-amber-300/30" />
           <div class="flex items-center gap-0.5">
             <button
               type="button"
-              class="icon-btn h-8 w-8"
+              class="icon-btn h-7.5 w-7.5"
               title="Move Up"
               :disabled="i === 0"
               @click="axleStore.moveEntry(i, -1)"
             >
-              <span class="i-lucide-chevron-up text-lg" />
+              <span class="i-lucide-chevron-up text-base" />
             </button>
             <button
               type="button"
-              class="icon-btn h-8 w-8"
+              class="icon-btn h-7.5 w-7.5"
               title="Move Down"
               :disabled="i === axleStore.items.length - 1"
               @click="axleStore.moveEntry(i, 1)"
             >
-              <span class="i-lucide-chevron-down text-lg" />
+              <span class="i-lucide-chevron-down text-base" />
             </button>
             <button
               type="button"
-              class="icon-btn h-8 w-8 hover:text-rose-400"
+              class="icon-btn h-7.5 w-7.5 hover:text-rose-400"
               title="Delete Switch"
               @click="axleStore.removeEntry(i)"
             >
-              <span class="i-lucide-trash-2 text-sm" />
+              <span class="i-lucide-trash-2 text-xs" />
             </button>
           </div>
         </div>
       </template>
     </div>
 
-    <!-- Add Turn / Switch Controls -->
-    <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
+    <!-- Timeline Action Footer -->
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
       <button
         type="button"
         class="btn-primary h-10 px-5"
