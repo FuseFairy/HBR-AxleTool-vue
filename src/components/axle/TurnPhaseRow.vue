@@ -1,12 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
-import FloatingPopover from '@/components/ui/FloatingPopover.vue'
+import { computed } from 'vue'
 import ActionSlotCard from '@/components/axle/ActionSlotCard.vue'
 import OdPicker from '@/components/axle/OdPicker.vue'
-import { GAME_LABELS, OD_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
-import { getCharacter, getState, getStyle } from '@/data/registry'
+import { GAME_LABELS, OD_STYLES, getLocalizedName } from '@/data/constants'
+import { getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
-import { useTeamStore } from '@/stores/team'
 import { useAxleStore } from '@/stores/axle'
 import { useSettingStore } from '@/stores/setting'
 import { usePointerSwap } from '@/composables/usePointerSwap'
@@ -18,13 +16,10 @@ const props = defineProps({
   canRemovePhase: { type: Boolean, default: true },
 })
 
-const teamStore = useTeamStore()
 const axleStore = useAxleStore()
 const settingStore = useSettingStore()
 
 const lang = computed(() => settingStore.lang)
-const showStateMenu = ref(false)
-const stateBtnEl = ref(null)
 
 const odPrefix = computed(() => (props.phase.od ? props.phase.od.slice(0, 3) : null))
 const odStyle = computed(() => (odPrefix.value ? OD_STYLES[odPrefix.value] : null))
@@ -36,34 +31,6 @@ const rowBgStyle = computed(() => {
     backgroundColor: base,
     backgroundImage: `linear-gradient(90deg, ${odStyle.value.rowTint} 0%, transparent 45%)`,
   }
-})
-
-const teamStateOptions = computed(() => {
-  const list = []
-  const seen = new Set()
-  for (const tid of TEAM_IDS) {
-    const slots = teamStore.teams[tid]?.slots || []
-    for (const s of slots) {
-      if (!s.styleId) continue
-      const st = getStyle(s.styleId)
-      if (!st?.states?.length) continue
-      const charName = getLocalizedName(getCharacter(st.charId)?.names, lang.value)
-      for (const stateItem of st.states) {
-        const key = `${tid}:${st.id}:${stateItem.id}`
-        if (seen.has(key)) continue
-        seen.add(key)
-        list.push({
-          teamId: tid,
-          styleId: st.id,
-          stateId: stateItem.id,
-          styleImg: st.imgPath,
-          stateName: getLocalizedName(stateItem.names, lang.value),
-          charName,
-        })
-      }
-    }
-  }
-  return list
 })
 
 const actingKeys = computed(() => {
@@ -89,12 +56,6 @@ const stripStates = computed(() =>
     }))
     .filter((ev) => ev.style && ev.state),
 )
-
-function isStateSelected(opt) {
-  return props.phase.states.some(
-    (s) => s.teamId === opt.teamId && s.styleId === opt.styleId && s.stateId === opt.stateId,
-  )
-}
 
 function handleToggleState(opt) {
   axleStore.toggleStateEvent(props.turnIndex, props.phaseIndex, {
@@ -180,55 +141,6 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
       >
         {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
       </button>
-
-      <!-- State Trigger -->
-      <div v-if="teamStateOptions.length">
-        <button
-          ref="stateBtnEl"
-          type="button"
-          class="inline-flex h-8.5 items-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
-          :class="
-            phase.states.length
-              ? 'border-amber-400/50 bg-amber-400/16 text-amber-200'
-              : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-amber-200)'
-          "
-          @click="showStateMenu = !showStateMenu"
-        >
-          {{ getLocalizedName(GAME_LABELS.state, lang) }}
-        </button>
-
-        <FloatingPopover
-          :open="showStateMenu"
-          :anchor-el="stateBtnEl"
-          :width="248"
-          @close="showStateMenu = false"
-        >
-          <div class="flex flex-col gap-1 p-2">
-            <button
-              v-for="opt in teamStateOptions"
-              :key="`${opt.teamId}:${opt.styleId}:${opt.stateId}`"
-              type="button"
-              class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors cursor-pointer"
-              :class="
-                isStateSelected(opt) ? 'bg-amber-400/16 text-amber-200' : 'text-zinc-200 hover:bg-white/8'
-              "
-              @click="handleToggleState(opt)"
-            >
-              <img
-                :src="getAssetUrl(opt.styleImg)"
-                :alt="opt.charName"
-                class="h-8 w-8 shrink-0 rounded-full object-cover"
-                draggable="false"
-              />
-              <div class="min-w-0 flex-1">
-                <div class="truncate font-semibold">{{ opt.stateName }}</div>
-                <div class="truncate text-xs text-zinc-400">{{ opt.charName }}</div>
-              </div>
-              <span v-if="isStateSelected(opt)" class="i-lucide-check shrink-0 text-base text-amber-300" />
-            </button>
-          </div>
-        </FloatingPopover>
-      </div>
 
       <div class="ml-auto flex items-center gap-0.5">
         <button

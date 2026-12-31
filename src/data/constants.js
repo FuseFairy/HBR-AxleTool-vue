@@ -167,7 +167,6 @@ export const GAME_LABELS = {
   },
   synchroShort: { 'zh-TW': '後衛', jp: '後衛', 'zh-CN': '后卫', 'zh-CN-CN': '后卫' },
   frontRow: { 'zh-TW': '前衛', jp: '前衛', 'zh-CN': '前卫', 'zh-CN-CN': '前卫' },
-  state: { 'zh-TW': '狀態', jp: '状態', 'zh-CN': '状态', 'zh-CN-CN': '状态' },
   transcendence: { 'zh-TW': '超越量表', jp: '超越ゲージ', 'zh-CN': '超越量表', 'zh-CN-CN': '超越量表' },
   synchroTactics: { 'zh-TW': '部隊同步', jp: '部隊シンクロ', 'zh-CN': '部队同步', 'zh-CN-CN': '部队同步' },
   unimplemented: { 'zh-TW': '未實裝', jp: '未実装', 'zh-CN': '未实装', 'zh-CN-CN': '未实装' },
