@@ -1,89 +1,38 @@
 {
-  "山脇 波昂 伊瓦爾": {
-    "value": "山脇 波昂 伊瓦爾",
-    "names": {
-      "zh-TW": "山脇 波昂 伊瓦爾",
-      "jp": "山脇・ボン・イヴァール",
-      "zh-CN": "山胁 波昂 伊瓦尔",
-      "zh-CN-CN": "山胁・冯・伊瓦尔"
-    },
-    "english name": "Ivar_Bon_Yamawaki",
-    "style": {
-      "走自己的路": {
-        "value": "走自己的路",
-        "names": { "zh-TW": "走自己的路", "jp": "我が道を行く", "zh-CN": "走自己的路", "zh-CN-CN": "我行我素" },
-        "id": "001"
+  "squad": "31C",
+  "characters": [
+    {
+      "id": "31C:Ivar_Bon_Yamawaki",
+      "folder": "Ivar_Bon_Yamawaki",
+      "names": {
+        "zh-TW": "山脇 波昂 伊瓦爾",
+        "jp": "山脇・ボン・イヴァール",
+        "zh-CN": "山胁 波昂 伊瓦尔",
+        "zh-CN-CN": "山胁・冯・伊瓦尔"
       },
-      "魔王歸來": {
-        "value": "魔王歸來",
-        "names": { "zh-TW": "魔王歸來", "jp": "魔王の帰還", "zh-CN": "魔王归来", "zh-CN-CN": "魔王回归" },
-        "id": "002"
-      },
-      "山脇大人心慌意亂": {
-        "value": "山脇 波昂 伊瓦爾",
-        "names": {
-          "zh-TW": "山脇大人心慌意亂",
-          "jp": "山脇様、ご乱心",
-          "zh-CN": "山胁大人心慌意乱",
-          "zh-CN-CN": "山胁大人慌慌张张"
-        },
-        "id": "003"
-      },
-      "Ebon Knight": {
-        "value": "Ebon Knight",
-        "names": { "zh-TW": "Ebon Knight", "jp": "Ebon Knight", "zh-CN": "Ebon Knight", "zh-CN-CN": "Ebon Knight" },
-        "id": "004"
-      },
-      "Holy Knight": {
-        "value": "Holy Knight",
-        "names": { "zh-TW": "Holy Knight", "jp": "Holy Knight", "zh-CN": "Holy Knight", "zh-CN-CN": "Holy Knight" },
-        "id": "005"
-      },
-      "Daydream Believer": {
-        "value": "Daydream Believer",
-        "names": {
-          "zh-TW": "Daydream Believer",
-          "jp": "Daydream Believer",
-          "zh-CN": "Daydream Believer",
-          "zh-CN-CN": "Daydream Believer"
-        },
-        "id": "006"
-      },
-      "孤高的寂寞": {
-        "value": "孤高的寂寞",
-        "names": { "zh-TW": "孤高的寂寞", "jp": "孤高のロンリネス", "zh-CN": "孤高的寂寞", "zh-CN-CN": "孤高的寂寞" },
-        "id": "009"
-      },
-      "撥雲見日": {
-        "value": "撥雲見日",
-        "names": { "zh-TW": "撥雲見日", "jp": "雲外蒼天", "zh-CN": "拨云见日", "zh-CN-CN": "拨云见日" },
-        "id": "007"
-      },
-      "高傲魔王的凱旋歸來": {
-        "value": "高傲魔王的凱旋歸來",
-        "names": {
-          "zh-TW": "高傲魔王的凱旋歸來",
-          "jp": "誇り高き魔王の凱旋",
-          "zh-CN": "高傲魔王的凯旋归来",
-          "zh-CN-CN": "高傲魔王的凯旋归来"
-        },
-        "id": "008"
-      }
-    },
-    "skill": {
-      "common": {
-        "殺手之鐮": {
-          "value": "殺手之鐮",
-          "names": { "zh-TW": "殺手之鐮", "jp": "キラーサイス", "zh-CN": "杀手之镰", "zh-CN-CN": "杀手之镰" },
+      "skills": [
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c0",
+          "names": {
+            "zh-TW": "殺手之鐮",
+            "jp": "キラーサイス",
+            "zh-CN": "杀手之镰",
+            "zh-CN-CN": "杀手之镰"
+          },
           "sp": 5
         },
-        "殺戮之刃": {
-          "value": "殺戮之刃",
-          "names": { "zh-TW": "殺戮之刃", "jp": "キリングエッジ", "zh-CN": "杀戮之刃", "zh-CN-CN": "抹杀之刃" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c1",
+          "names": {
+            "zh-TW": "殺戮之刃",
+            "jp": "キリングエッジ",
+            "zh-CN": "杀戮之刃",
+            "zh-CN-CN": "抹杀之刃"
+          },
           "sp": 9
         },
-        "一擊必殺微笑": {
-          "value": "一擊必殺微笑",
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c2",
           "names": {
             "zh-TW": "一擊必殺微笑",
             "jp": "イチコロスマイル",
@@ -92,203 +41,291 @@
           },
           "sp": 5
         },
-        "寒冰斬": {
-          "value": "寒冰斬",
-          "names": { "zh-TW": "寒冰斬", "jp": "アイススラッシュ", "zh-CN": "寒冰斩", "zh-CN-CN": "冰霜斩击" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c3",
+          "names": {
+            "zh-TW": "寒冰斬",
+            "jp": "アイススラッシュ",
+            "zh-CN": "寒冰斩",
+            "zh-CN-CN": "冰霜斩击"
+          },
           "sp": 8
         },
-        "絕對零度": {
-          "value": "絕對零度",
-          "names": { "zh-TW": "絕對零度", "jp": "絶対零度", "zh-CN": "绝对零度", "zh-CN-CN": "绝对零度" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c4",
+          "names": {
+            "zh-TW": "絕對零度",
+            "jp": "絶対零度",
+            "zh-CN": "绝对零度",
+            "zh-CN-CN": "绝对零度"
+          },
           "sp": 14
         },
-        "絕對零度+": {
-          "value": "絕對零度+",
-          "names": { "zh-TW": "絕對零度+", "jp": "絶対零度+", "zh-CN": "绝对零度+", "zh-CN-CN": "绝对零度+" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c5",
+          "names": {
+            "zh-TW": "絕對零度+",
+            "jp": "絶対零度+",
+            "zh-CN": "绝对零度+",
+            "zh-CN-CN": "绝对零度+"
+          },
           "sp": 14
         },
-        "奉獻禮物": {
-          "value": "奉獻禮物",
-          "names": { "zh-TW": "奉獻禮物", "jp": "デディケイトギフト", "zh-CN": "奉献礼物", "zh-CN-CN": "献上礼物" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c6",
+          "names": {
+            "zh-TW": "奉獻禮物",
+            "jp": "デディケイトギフト",
+            "zh-CN": "奉献礼物",
+            "zh-CN-CN": "献上礼物"
+          },
           "sp": 5
         },
-        "夢的邊際": {
-          "value": "夢的邊際",
-          "names": { "zh-TW": "夢的邊際", "jp": "夢の際", "zh-CN": "梦的边际", "zh-CN-CN": "梦的边际" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c7",
+          "names": {
+            "zh-TW": "夢的邊際",
+            "jp": "夢の際",
+            "zh-CN": "梦的边际",
+            "zh-CN-CN": "梦的边际"
+          },
           "sp": 6
         },
-        "士風": {
-          "value": "士風",
-          "names": { "zh-TW": "士風", "jp": "モラール", "zh-CN": "士风", "zh-CN-CN": "斗志" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c8",
+          "names": {
+            "zh-TW": "士風",
+            "jp": "モラール",
+            "zh-CN": "士风",
+            "zh-CN-CN": "斗志"
+          },
           "sp": 6
         },
-        "魔王御前": {
-          "value": "魔王御前",
-          "names": { "zh-TW": "魔王御前", "jp": "魔王の御前", "zh-CN": "魔王御前", "zh-CN-CN": "魔王御前" },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:c9",
+          "names": {
+            "zh-TW": "魔王御前",
+            "jp": "魔王の御前",
+            "zh-CN": "魔王御前",
+            "zh-CN-CN": "魔王御前"
+          },
           "sp": 4
         }
-      },
-      "Holy Knight": {
-        "狂怒馴鹿": {
-          "value": "狂怒馴鹿",
+      ],
+      "passives": [
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:p0",
           "names": {
-            "zh-TW": "狂怒馴鹿",
-            "jp": "レイジング・レインディア",
-            "zh-CN": "狂怒驯鹿",
-            "zh-CN-CN": "愤怒驯鹿"
-          },
-          "sp": 11
+            "zh-TW": "好，要上了！",
+            "jp": "さあ、行くよ！",
+            "zh-CN": "好，要上了！",
+            "zh-CN-CN": "好，要上了！"
+          }
         }
-      },
-      "Daydream Believer": {
-        "覺醒的思維": {
-          "value": "覺醒的思維",
-          "names": { "zh-TW": "覺醒的思維", "jp": "醒めたる思い", "zh-CN": "觉醒的思维", "zh-CN-CN": "觉醒的愿望" },
-          "sp": 15
-        }
-      },
-      "撥雲見日": {
-        "信念之鐮": {
-          "value": "信念之鐮",
-          "names": { "zh-TW": "信念之鐮", "jp": "ヴォリション・サイス", "zh-CN": "信念之镰", "zh-CN-CN": "意志之镰" },
-          "sp": 17
-        }
-      },
-      "高傲魔王的凱旋歸來": {
-        "好心情之舞": {
-          "value": "好心情之舞",
-          "names": { "zh-TW": "好心情之舞", "jp": "ごきげんダンス", "zh-CN": "好心情之舞", "zh-CN-CN": "好心情之舞" },
-          "sp": 6
-        },
-        "超級大爆炸": {
-          "value": "超級大爆炸",
-          "names": { "zh-TW": "超級大爆炸", "jp": "ギガビッグバン", "zh-CN": "超级大爆炸", "zh-CN-CN": "超级大爆炸" },
-          "sp": 0
-        },
-        "魔界騎兵起動！": {
-          "value": "魔界騎兵啟動！",
+      ],
+      "styles": [
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "魔界騎兵啟動！",
-            "jp": "魔界騎兵啟動！",
-            "zh-CN": "魔界骑兵启动！",
-            "zh-CN-CN": "魔界骑兵启动！"
+            "zh-TW": "走自己的路",
+            "jp": "我が道を行く",
+            "zh-CN": "走自己的路",
+            "zh-CN-CN": "我行我素"
+          }
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "魔王歸來",
+            "jp": "魔王の帰還",
+            "zh-CN": "魔王归来",
+            "zh-CN-CN": "魔王回归"
+          }
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "山脇大人心慌意亂",
+            "jp": "山脇様、ご乱心",
+            "zh-CN": "山胁大人心慌意乱",
+            "zh-CN-CN": "山胁大人慌慌张张"
+          }
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "Ebon Knight",
+            "jp": "Ebon Knight",
+            "zh-CN": "Ebon Knight",
+            "zh-CN-CN": "Ebon Knight"
+          }
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "Holy Knight",
+            "jp": "Holy Knight",
+            "zh-CN": "Holy Knight",
+            "zh-CN-CN": "Holy Knight"
           },
-          "sp": 0
+          "skills": [
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:005:s0",
+              "names": {
+                "zh-TW": "狂怒馴鹿",
+                "jp": "レイジング・レインディア",
+                "zh-CN": "狂怒驯鹿",
+                "zh-CN-CN": "愤怒驯鹿"
+              },
+              "sp": 11
+            }
+          ]
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "Daydream Believer",
+            "jp": "Daydream Believer",
+            "zh-CN": "Daydream Believer",
+            "zh-CN-CN": "Daydream Believer"
+          },
+          "skills": [
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:006:s0",
+              "names": {
+                "zh-TW": "覺醒的思維",
+                "jp": "醒めたる思い",
+                "zh-CN": "觉醒的思维",
+                "zh-CN-CN": "觉醒的愿望"
+              },
+              "sp": 15
+            }
+          ]
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:009",
+          "imgId": "009",
+          "names": {
+            "zh-TW": "孤高的寂寞",
+            "jp": "孤高のロンリネス",
+            "zh-CN": "孤高的寂寞",
+            "zh-CN-CN": "孤高的寂寞"
+          }
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "撥雲見日",
+            "jp": "雲外蒼天",
+            "zh-CN": "拨云见日",
+            "zh-CN-CN": "拨云见日"
+          },
+          "skills": [
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:007:s0",
+              "names": {
+                "zh-TW": "信念之鐮",
+                "jp": "ヴォリション・サイス",
+                "zh-CN": "信念之镰",
+                "zh-CN-CN": "意志之镰"
+              },
+              "sp": 17
+            }
+          ]
+        },
+        {
+          "id": "31C:Ivar_Bon_Yamawaki:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "高傲魔王的凱旋歸來",
+            "jp": "誇り高き魔王の凱旋",
+            "zh-CN": "高傲魔王的凯旋归来",
+            "zh-CN-CN": "高傲魔王的凯旋归来"
+          },
+          "skills": [
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:008:s0",
+              "names": {
+                "zh-TW": "好心情之舞",
+                "jp": "ごきげんダンス",
+                "zh-CN": "好心情之舞",
+                "zh-CN-CN": "好心情之舞"
+              },
+              "sp": 6
+            },
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:008:s1",
+              "names": {
+                "zh-TW": "超級大爆炸",
+                "jp": "ギガビッグバン",
+                "zh-CN": "超级大爆炸",
+                "zh-CN-CN": "超级大爆炸"
+              },
+              "sp": 0
+            },
+            {
+              "id": "31C:Ivar_Bon_Yamawaki:008:s2",
+              "names": {
+                "zh-TW": "魔界騎兵啟動！",
+                "jp": "魔界騎兵啟動！",
+                "zh-CN": "魔界骑兵启动！",
+                "zh-CN-CN": "魔界骑兵启动！"
+              },
+              "sp": 0
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {
-      "好，要上了！": {
-        "value": "好，要上了！",
-        "names": {
-          "zh-TW": "好，要上了！",
-          "jp": "さあ、行くよ！",
-          "zh-CN": "好，要上了！",
-          "zh-CN-CN": "好，要上了！"
-        }
-      }
-    }
-  },
-  "櫻庭 星羅": {
-    "value": "櫻庭 星羅",
-    "names": { "zh-TW": "櫻庭 星羅", "jp": "桜庭 星羅", "zh-CN": "樱庭 星罗", "zh-CN-CN": "樱庭 星罗" },
-    "english name": "Seira_Sakuraba",
-    "style": {
-      "水晶的指引": {
-        "value": "水晶的指引",
-        "names": { "zh-TW": "水晶的指引", "jp": "クリスタルの導き", "zh-CN": "水晶的指引", "zh-CN-CN": "水晶之指引" },
-        "id": "001"
+    {
+      "id": "31C:Seira_Sakuraba",
+      "folder": "Seira_Sakuraba",
+      "names": {
+        "zh-TW": "櫻庭 星羅",
+        "jp": "桜庭 星羅",
+        "zh-CN": "樱庭 星罗",
+        "zh-CN-CN": "樱庭 星罗"
       },
-      "雨過天晴，心曠神怡": {
-        "value": "雨過天晴，心曠神怡",
-        "names": {
-          "zh-TW": "雨過天晴，心曠神怡",
-          "jp": "雨模様、心そうそう",
-          "zh-CN": "雨过天晴，心旷神怡",
-          "zh-CN-CN": "雨之将至，心自涕零"
-        },
-        "id": "002"
-      },
-      "妳今天的運勢是？": {
-        "value": "妳今天的運勢是？",
-        "names": {
-          "zh-TW": "妳今天的運勢是？",
-          "jp": "今日のあなたの運勢は？",
-          "zh-CN": "妳今天的运势是？",
-          "zh-CN-CN": "你的今日运势是？"
-        },
-        "id": "003"
-      },
-      "在星海中浮沉的占星師": {
-        "value": "在星海中浮沉的占星師",
-        "names": {
-          "zh-TW": "在星海中浮沉的占星師",
-          "jp": "星の海、たゆたうフォーチュンテラー",
-          "zh-CN": "在星海中浮沉的占星师",
-          "zh-CN-CN": "飘荡于星海的占卜师"
-        },
-        "id": "004"
-      },
-      "對決！！空氣舞台": {
-        "value": "對決！！空氣舞台",
-        "names": {
-          "zh-TW": "對決！！空氣舞台",
-          "jp": "対決！！エア・ステージ",
-          "zh-CN": "对决！！空气舞台",
-          "zh-CN-CN": "对决！！空气·舞台"
-        },
-        "id": "005"
-      },
-      "Sanctuary Veil": {
-        "value": "Sanctuary Veil",
-        "names": {
-          "zh-TW": "Sanctuary Veil",
-          "jp": "Sanctuary Veil",
-          "zh-CN": "Sanctuary Veil",
-          "zh-CN-CN": "Sanctuary Veil"
-        },
-        "id": "006"
-      },
-      "侍奉魔王的幻影大魔導士": {
-        "value": "侍奉魔王的幻影大魔導士",
-        "names": {
-          "zh-TW": "侍奉魔王的幻影大魔導士",
-          "jp": "魔王に仕えし幻影の大魔道士",
-          "zh-CN": "侍奉魔王的幻影大魔导士",
-          "zh-CN-CN": "侍奉魔王的幻影大魔法师"
-        },
-        "id": "007"
-      },
-      "留影嫣然繁花": {
-        "value": "留影嫣然繁花",
-        "names": {
-          "zh-TW": "留影嫣然繁花",
-          "jp": "花綻びのフォトグラフ",
-          "zh-CN": "留影嫣然繁花",
-          "zh-CN-CN": "留影嫣然繁花"
-        },
-        "id": "008"
-      }
-    },
-    "skill": {
-      "common": {
-        "回復": {
-          "value": "回復",
-          "names": { "zh-TW": "回復", "jp": "リカバー", "zh-CN": "回复", "zh-CN-CN": "恢复" },
+      "skills": [
+        {
+          "id": "31C:Seira_Sakuraba:c0",
+          "names": {
+            "zh-TW": "回復",
+            "jp": "リカバー",
+            "zh-CN": "回复",
+            "zh-CN-CN": "恢复"
+          },
           "sp": 5
         },
-        "挑釁": {
-          "value": "挑釁",
-          "names": { "zh-TW": "挑釁", "jp": "プロヴォーク", "zh-CN": "挑衅", "zh-CN-CN": "挑衅" },
+        {
+          "id": "31C:Seira_Sakuraba:c1",
+          "names": {
+            "zh-TW": "挑釁",
+            "jp": "プロヴォーク",
+            "zh-CN": "挑衅",
+            "zh-CN-CN": "挑衅"
+          },
           "sp": 7
         },
-        "光輝震駭": {
-          "value": "光輝震駭",
-          "names": { "zh-TW": "光輝震駭", "jp": "シャインテラー", "zh-CN": "光辉震骇", "zh-CN-CN": "辉光讲述者" },
+        {
+          "id": "31C:Seira_Sakuraba:c2",
+          "names": {
+            "zh-TW": "光輝震駭",
+            "jp": "シャインテラー",
+            "zh-CN": "光辉震骇",
+            "zh-CN-CN": "辉光讲述者"
+          },
           "sp": 8
         },
-        "北極星的光輝": {
-          "value": "北極星的光輝",
+        {
+          "id": "31C:Seira_Sakuraba:c3",
           "names": {
             "zh-TW": "北極星的光輝",
             "jp": "ポラリスの輝き",
@@ -297,372 +334,502 @@
           },
           "sp": 8
         },
-        "星塵的航路": {
-          "value": "星塵的航路",
-          "names": { "zh-TW": "星塵的航路", "jp": "星屑の航路", "zh-CN": "星尘的航路", "zh-CN-CN": "星尘航路" },
+        {
+          "id": "31C:Seira_Sakuraba:c4",
+          "names": {
+            "zh-TW": "星塵的航路",
+            "jp": "星屑の航路",
+            "zh-CN": "星尘的航路",
+            "zh-CN-CN": "星尘航路"
+          },
           "sp": 9
         },
-        "星塵的航路+": {
-          "value": "星塵的航路+",
-          "names": { "zh-TW": "星塵的航路+", "jp": "星屑の航路+", "zh-CN": "星尘的航路+", "zh-CN-CN": "星尘航路+" },
+        {
+          "id": "31C:Seira_Sakuraba:c5",
+          "names": {
+            "zh-TW": "星塵的航路+",
+            "jp": "星屑の航路+",
+            "zh-CN": "星尘的航路+",
+            "zh-CN-CN": "星尘航路+"
+          },
           "sp": 9
         },
-        "冰冷波動": {
-          "value": "冰冷波動",
-          "names": { "zh-TW": "冰冷波動", "jp": "コールドウェイヴ", "zh-CN": "冰冷波动", "zh-CN-CN": "极寒波动" },
+        {
+          "id": "31C:Seira_Sakuraba:c6",
+          "names": {
+            "zh-TW": "冰冷波動",
+            "jp": "コールドウェイヴ",
+            "zh-CN": "冰冷波动",
+            "zh-CN-CN": "极寒波动"
+          },
           "sp": 9
         },
-        "聖女的守護": {
-          "value": "聖女的守護",
-          "names": { "zh-TW": "聖女的守護", "jp": "聖女の守護", "zh-CN": "圣女的守护", "zh-CN-CN": "圣女的守护" },
+        {
+          "id": "31C:Seira_Sakuraba:c7",
+          "names": {
+            "zh-TW": "聖女的守護",
+            "jp": "聖女の守護",
+            "zh-CN": "圣女的守护",
+            "zh-CN-CN": "圣女的守护"
+          },
           "sp": 6
         },
-        "祈求之舞": {
-          "value": "祈求之舞",
-          "names": { "zh-TW": "祈求之舞", "jp": "祈念の舞", "zh-CN": "祈求之舞", "zh-CN-CN": "祈愿之舞" },
+        {
+          "id": "31C:Seira_Sakuraba:c8",
+          "names": {
+            "zh-TW": "祈求之舞",
+            "jp": "祈念の舞",
+            "zh-CN": "祈求之舞",
+            "zh-CN-CN": "祈愿之舞"
+          },
           "sp": 4
         }
-      },
-      "對決！！空氣舞台": {
-        "冰凍奇景": {
-          "value": "冰凍奇景",
+      ],
+      "passives": [
+        {
+          "id": "31C:Seira_Sakuraba:p0",
           "names": {
-            "zh-TW": "冰凍奇景",
-            "jp": "フローズン・スペクタクル",
-            "zh-CN": "冰冻奇景",
-            "zh-CN-CN": "冻结奇观"
-          },
-          "sp": 9
-        }
-      },
-      "Sanctuary Veil": {
-        "漫天飛舞的動人火花": {
-          "value": "漫天飛舞的動人火花",
+            "zh-TW": "千里眼",
+            "jp": "千里眼",
+            "zh-CN": "千里眼",
+            "zh-CN-CN": "千里眼"
+          }
+        },
+        {
+          "id": "31C:Seira_Sakuraba:p1",
           "names": {
-            "zh-TW": "漫天飛舞的動人火花",
-            "jp": "花舞う、可憐のフレア",
-            "zh-CN": "漫天飞舞的动人火花",
-            "zh-CN-CN": "如花般飞舞，灵动的火焰"
-          },
-          "sp": 14
+            "zh-TW": "吉兆之舞",
+            "jp": "吉兆の舞",
+            "zh-CN": "吉兆之舞",
+            "zh-CN-CN": "吉兆之舞"
+          }
         }
-      },
-      "侍奉魔王的幻影大魔導士": {
-        "覆滿黑夜的星空帷幕": {
-          "value": "覆滿黑夜的星空帷幕",
+      ],
+      "styles": [
+        {
+          "id": "31C:Seira_Sakuraba:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "覆滿黑夜的星空帷幕",
-            "jp": "夜満ちる星天の帳",
-            "zh-CN": "覆满黑夜的星空帷幕",
-            "zh-CN-CN": "覆盖黑夜的星空帷幕"
-          },
-          "sp": 8
-        }
-      },
-      "留影嫣然繁花": {
-        "祈願星軌": {
-          "value": "祈願星軌",
+            "zh-TW": "水晶的指引",
+            "jp": "クリスタルの導き",
+            "zh-CN": "水晶的指引",
+            "zh-CN-CN": "水晶之指引"
+          }
+        },
+        {
+          "id": "31C:Seira_Sakuraba:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "祈願星軌",
-            "jp": "オリゾン・スタートレイル",
-            "zh-CN": "祈愿星轨",
-            "zh-CN-CN": "祈愿星轨"
+            "zh-TW": "雨過天晴，心曠神怡",
+            "jp": "雨模様、心そうそう",
+            "zh-CN": "雨过天晴，心旷神怡",
+            "zh-CN-CN": "雨之将至，心自涕零"
+          }
+        },
+        {
+          "id": "31C:Seira_Sakuraba:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "妳今天的運勢是？",
+            "jp": "今日のあなたの運勢は？",
+            "zh-CN": "妳今天的运势是？",
+            "zh-CN-CN": "你的今日运势是？"
+          }
+        },
+        {
+          "id": "31C:Seira_Sakuraba:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "在星海中浮沉的占星師",
+            "jp": "星の海、たゆたうフォーチュンテラー",
+            "zh-CN": "在星海中浮沉的占星师",
+            "zh-CN-CN": "飘荡于星海的占卜师"
+          }
+        },
+        {
+          "id": "31C:Seira_Sakuraba:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "對決！！空氣舞台",
+            "jp": "対決！！エア・ステージ",
+            "zh-CN": "对决！！空气舞台",
+            "zh-CN-CN": "对决！！空气·舞台"
           },
-          "sp": 10
+          "skills": [
+            {
+              "id": "31C:Seira_Sakuraba:005:s0",
+              "names": {
+                "zh-TW": "冰凍奇景",
+                "jp": "フローズン・スペクタクル",
+                "zh-CN": "冰冻奇景",
+                "zh-CN-CN": "冻结奇观"
+              },
+              "sp": 9
+            }
+          ]
+        },
+        {
+          "id": "31C:Seira_Sakuraba:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "Sanctuary Veil",
+            "jp": "Sanctuary Veil",
+            "zh-CN": "Sanctuary Veil",
+            "zh-CN-CN": "Sanctuary Veil"
+          },
+          "skills": [
+            {
+              "id": "31C:Seira_Sakuraba:006:s0",
+              "names": {
+                "zh-TW": "漫天飛舞的動人火花",
+                "jp": "花舞う、可憐のフレア",
+                "zh-CN": "漫天飞舞的动人火花",
+                "zh-CN-CN": "如花般飞舞，灵动的火焰"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31C:Seira_Sakuraba:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "侍奉魔王的幻影大魔導士",
+            "jp": "魔王に仕えし幻影の大魔道士",
+            "zh-CN": "侍奉魔王的幻影大魔导士",
+            "zh-CN-CN": "侍奉魔王的幻影大魔法师"
+          },
+          "skills": [
+            {
+              "id": "31C:Seira_Sakuraba:007:s0",
+              "names": {
+                "zh-TW": "覆滿黑夜的星空帷幕",
+                "jp": "夜満ちる星天の帳",
+                "zh-CN": "覆满黑夜的星空帷幕",
+                "zh-CN-CN": "覆盖黑夜的星空帷幕"
+              },
+              "sp": 8
+            }
+          ]
+        },
+        {
+          "id": "31C:Seira_Sakuraba:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "留影嫣然繁花",
+            "jp": "花綻びのフォトグラフ",
+            "zh-CN": "留影嫣然繁花",
+            "zh-CN-CN": "留影嫣然繁花"
+          },
+          "skills": [
+            {
+              "id": "31C:Seira_Sakuraba:008:s0",
+              "names": {
+                "zh-TW": "祈願星軌",
+                "jp": "オリゾン・スタートレイル",
+                "zh-CN": "祈愿星轨",
+                "zh-CN-CN": "祈愿星轨"
+              },
+              "sp": 10
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {
-      "千里眼": {
-        "value": "千里眼",
-        "names": { "zh-TW": "千里眼", "jp": "千里眼", "zh-CN": "千里眼", "zh-CN-CN": "千里眼" }
+    {
+      "id": "31C:Miko_Tenne",
+      "folder": "Miko_Tenne",
+      "names": {
+        "zh-TW": "天音 巫呼",
+        "jp": "天音 巫呼",
+        "zh-CN": "天音 巫呼",
+        "zh-CN-CN": "天音 巫呼"
       },
-      "吉兆之舞": {
-        "value": "吉兆之舞",
-        "names": { "zh-TW": "吉兆之舞", "jp": "吉兆の舞", "zh-CN": "吉兆之舞", "zh-CN-CN": "吉兆之舞" }
-      }
-    }
-  },
-  "天音 巫呼": {
-    "value": "天音 巫呼",
-    "names": { "zh-TW": "天音 巫呼", "jp": "天音 巫呼", "zh-CN": "天音 巫呼", "zh-CN-CN": "天音 巫呼" },
-    "english name": "Miko_Tenne",
-    "style": {
-      "渴望悠久的魔術師": {
-        "value": "渴望悠久的魔術師",
-        "names": {
-          "zh-TW": "渴望悠久的魔術師",
-          "jp": "悠久渇望の魔術師",
-          "zh-CN": "渴望悠久的魔术师",
-          "zh-CN-CN": "追求永恒的魔法师"
-        },
-        "id": "001"
-      },
-      "望紅危渡夢浮橋": {
-        "value": "望紅危渡夢浮橋",
-        "names": {
-          "zh-TW": "望紅危渡夢浮橋",
-          "jp": "夢浮橋辿る赤",
-          "zh-CN": "望红危渡梦浮桥",
-          "zh-CN-CN": "觅红危渡梦浮桥"
-        },
-        "id": "002"
-      },
-      "微光中完成的配方": {
-        "value": "微光中完成的配方",
-        "names": {
-          "zh-TW": "微光中完成的配方",
-          "jp": "薄闇に結ぶ調合式",
-          "zh-CN": "微光中完成的配方",
-          "zh-CN-CN": "微光中完成的配方"
-        },
-        "id": "007"
-      },
-      "神秘莫測的妳": {
-        "value": "神秘莫測的妳",
-        "names": {
-          "zh-TW": "神秘莫測的妳",
-          "jp": "エクスペリメンタルなキミ",
-          "zh-CN": "神秘莫测的妳",
-          "zh-CN-CN": "实验性的你"
-        },
-        "id": "003"
-      },
-      "山脇大人的手下：魔法喵喵": {
-        "value": "山脇大人的手下：魔法喵喵",
-        "names": {
-          "zh-TW": "山脇大人的手下：魔法喵喵",
-          "jp": "山脇様の手下：マジカルにゃん",
-          "zh-CN": "山胁大人的手下：魔法喵喵",
-          "zh-CN-CN": "山胁大人的手下：喵喵法师"
-        },
-        "id": "004"
-      },
-      "最美妙的片刻": {
-        "value": "最美妙的片刻",
-        "names": { "zh-TW": "最美妙的片刻", "jp": "至高のひととき", "zh-CN": "最美妙的片刻", "zh-CN-CN": "最棒的片刻" },
-        "id": "005"
-      },
-      "侍奉魔王的冥界死靈法師": {
-        "value": "侍奉魔王的冥界死靈法師",
-        "names": {
-          "zh-TW": "侍奉魔王的冥界死靈法師",
-          "jp": "魔王に仕えし冥界の死霊使い",
-          "zh-CN": "侍奉魔王的冥界死灵法师",
-          "zh-CN-CN": "侍奉魔王的冥界死灵法师"
-        },
-        "id": "006"
-      },
-      "東奔西走的田野調查": {
-        "value": "東奔西走的田野調查",
-        "names": {
-          "zh-TW": "東奔西走的田野調查",
-          "jp": "東奔西走フィールドワーク",
-          "zh-CN": "东奔西走的田野调查",
-          "zh-CN-CN": "东奔西走的田野调查"
-        },
-        "id": "008"
-      }
-    },
-    "skill": {
-      "common": {
-        "巫師彈": {
-          "value": "巫師彈",
-          "names": { "zh-TW": "巫師彈", "jp": "ウィザードショット", "zh-CN": "巫师弹", "zh-CN-CN": "巫师射击" },
+      "skills": [
+        {
+          "id": "31C:Miko_Tenne:c0",
+          "names": {
+            "zh-TW": "巫師彈",
+            "jp": "ウィザードショット",
+            "zh-CN": "巫师弹",
+            "zh-CN-CN": "巫师射击"
+          },
           "sp": 4
         },
-        "魔莢": {
-          "value": "魔莢",
-          "names": { "zh-TW": "魔莢", "jp": "魔莢", "zh-CN": "魔荚", "zh-CN-CN": "魔荚" },
+        {
+          "id": "31C:Miko_Tenne:c1",
+          "names": {
+            "zh-TW": "魔莢",
+            "jp": "魔莢",
+            "zh-CN": "魔荚",
+            "zh-CN-CN": "魔荚"
+          },
           "sp": 10
         },
-        "盧恩爆裂彈": {
-          "value": "盧恩爆裂彈",
-          "names": { "zh-TW": "盧恩爆裂彈", "jp": "ルーンバースト", "zh-CN": "卢恩爆裂弹", "zh-CN-CN": "符文爆裂" },
+        {
+          "id": "31C:Miko_Tenne:c2",
+          "names": {
+            "zh-TW": "盧恩爆裂彈",
+            "jp": "ルーンバースト",
+            "zh-CN": "卢恩爆裂弹",
+            "zh-CN-CN": "符文爆裂"
+          },
           "sp": 9
         },
-        "毀滅": {
-          "value": "毀滅",
-          "names": { "zh-TW": "毀滅", "jp": "デストロイ", "zh-CN": "毁灭", "zh-CN-CN": "破坏" },
+        {
+          "id": "31C:Miko_Tenne:c3",
+          "names": {
+            "zh-TW": "毀滅",
+            "jp": "デストロイ",
+            "zh-CN": "毁灭",
+            "zh-CN-CN": "破坏"
+          },
           "sp": 14
         },
-        "毀滅+": {
-          "value": "毀滅+",
-          "names": { "zh-TW": "毀滅+", "jp": "デストロイ+", "zh-CN": "毁灭+", "zh-CN-CN": "破坏+" },
+        {
+          "id": "31C:Miko_Tenne:c4",
+          "names": {
+            "zh-TW": "毀滅+",
+            "jp": "デストロイ+",
+            "zh-CN": "毁灭+",
+            "zh-CN-CN": "破坏+"
+          },
           "sp": 14
         },
-        "衝擊零度": {
-          "value": "衝擊零度",
-          "names": { "zh-TW": "衝擊零度", "jp": "衝撃零度", "zh-CN": "冲击零度", "zh-CN-CN": "零度冲击" },
+        {
+          "id": "31C:Miko_Tenne:c5",
+          "names": {
+            "zh-TW": "衝擊零度",
+            "jp": "衝撃零度",
+            "zh-CN": "冲击零度",
+            "zh-CN-CN": "零度冲击"
+          },
           "sp": 9
         },
-        "奇蹟療法": {
-          "value": "奇蹟療法",
-          "names": { "zh-TW": "奇蹟療法", "jp": "奇跡の療術", "zh-CN": "奇迹疗法", "zh-CN-CN": "奇迹的治愈术" },
+        {
+          "id": "31C:Miko_Tenne:c6",
+          "names": {
+            "zh-TW": "奇蹟療法",
+            "jp": "奇跡の療術",
+            "zh-CN": "奇迹疗法",
+            "zh-CN-CN": "奇迹的治愈术"
+          },
           "sp": 5
         },
-        "不死光輝": {
-          "value": "不死光輝",
-          "names": { "zh-TW": "不死光輝", "jp": "アンデッド・ライト", "zh-CN": "不死光辉", "zh-CN-CN": "不死之光" },
+        {
+          "id": "31C:Miko_Tenne:c7",
+          "names": {
+            "zh-TW": "不死光輝",
+            "jp": "アンデッド・ライト",
+            "zh-CN": "不死光辉",
+            "zh-CN-CN": "不死之光"
+          },
           "sp": 8
         },
-        "深夜秘藥": {
-          "value": "深夜秘藥",
-          "names": { "zh-TW": "深夜秘藥", "jp": "夜更けの秘薬", "zh-CN": "深夜秘药", "zh-CN-CN": "深夜秘药" },
+        {
+          "id": "31C:Miko_Tenne:c8",
+          "names": {
+            "zh-TW": "深夜秘藥",
+            "jp": "夜更けの秘薬",
+            "zh-CN": "深夜秘药",
+            "zh-CN-CN": "深夜秘药"
+          },
           "sp": 7
         },
-        "稀世魔藥": {
-          "value": "稀世魔藥",
-          "names": { "zh-TW": "稀世魔藥", "jp": "稀代の魔法薬", "zh-CN": "稀世魔药", "zh-CN-CN": "稀世魔药" },
+        {
+          "id": "31C:Miko_Tenne:c9",
+          "names": {
+            "zh-TW": "稀世魔藥",
+            "jp": "稀代の魔法薬",
+            "zh-CN": "稀世魔药",
+            "zh-CN-CN": "稀世魔药"
+          },
           "sp": 0
         },
-        "臨床試驗": {
-          "value": "臨床試驗",
-          "names": { "zh-TW": "臨床試驗", "jp": "クリニカルテスト", "zh-CN": "临床试验", "zh-CN-CN": "临床试验" },
+        {
+          "id": "31C:Miko_Tenne:c10",
+          "names": {
+            "zh-TW": "臨床試驗",
+            "jp": "クリニカルテスト",
+            "zh-CN": "临床试验",
+            "zh-CN-CN": "临床试验"
+          },
           "sp": 9
         }
-      },
-      "山脇大人的手下：魔法喵喵": {
-        "貓咪大魔法": {
-          "value": "貓咪大魔法",
-          "names": { "zh-TW": "貓咪大魔法", "jp": "にゃんこ大魔法", "zh-CN": "猫咪大魔法", "zh-CN-CN": "猫咪大魔法" },
-          "sp": 14
-        }
-      },
-      "最美妙的片刻": {
-        "胭紅魔女": {
-          "value": "胭紅魔女",
+      ],
+      "styles": [
+        {
+          "id": "31C:Miko_Tenne:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "胭紅魔女",
-            "jp": "ウィッチ・オブ・カーマイン",
-            "zh-CN": "胭红魔女",
-            "zh-CN-CN": "胭红魔女"
-          },
-          "sp": 10
-        }
-      },
-      "侍奉魔王的冥界死靈法師": {
-        "死靈詛咒之舞": {
-          "value": "死靈詛咒之舞",
+            "zh-TW": "渴望悠久的魔術師",
+            "jp": "悠久渇望の魔術師",
+            "zh-CN": "渴望悠久的魔术师",
+            "zh-CN-CN": "追求永恒的魔法师"
+          }
+        },
+        {
+          "id": "31C:Miko_Tenne:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "死靈詛咒之舞",
-            "jp": "レイス・カース・ダンス",
-            "zh-CN": "死灵诅咒之舞",
-            "zh-CN-CN": "死灵诅咒之舞"
-          },
-          "sp": 8
-        }
-      },
-      "東奔西走的田野調查": {
-        "妙藥靈藥化學反應": {
-          "value": "妙藥靈藥化學反應",
+            "zh-TW": "望紅危渡夢浮橋",
+            "jp": "夢浮橋辿る赤",
+            "zh-CN": "望红危渡梦浮桥",
+            "zh-CN-CN": "觅红危渡梦浮桥"
+          }
+        },
+        {
+          "id": "31C:Miko_Tenne:007",
+          "imgId": "007",
           "names": {
-            "zh-TW": "妙藥靈藥化學反應",
-            "jp": "妙薬・霊薬ケミストリー",
-            "zh-CN": "妙药灵药化学反应",
-            "zh-CN-CN": "妙药灵药的化学反应"
+            "zh-TW": "微光中完成的配方",
+            "jp": "薄闇に結ぶ調合式",
+            "zh-CN": "微光中完成的配方",
+            "zh-CN-CN": "微光中完成的配方"
+          }
+        },
+        {
+          "id": "31C:Miko_Tenne:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "神秘莫測的妳",
+            "jp": "エクスペリメンタルなキミ",
+            "zh-CN": "神秘莫测的妳",
+            "zh-CN-CN": "实验性的你"
+          }
+        },
+        {
+          "id": "31C:Miko_Tenne:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "山脇大人的手下：魔法喵喵",
+            "jp": "山脇様の手下：マジカルにゃん",
+            "zh-CN": "山胁大人的手下：魔法喵喵",
+            "zh-CN-CN": "山胁大人的手下：喵喵法师"
           },
-          "sp": 10
+          "skills": [
+            {
+              "id": "31C:Miko_Tenne:004:s0",
+              "names": {
+                "zh-TW": "貓咪大魔法",
+                "jp": "にゃんこ大魔法",
+                "zh-CN": "猫咪大魔法",
+                "zh-CN-CN": "猫咪大魔法"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31C:Miko_Tenne:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "最美妙的片刻",
+            "jp": "至高のひととき",
+            "zh-CN": "最美妙的片刻",
+            "zh-CN-CN": "最棒的片刻"
+          },
+          "skills": [
+            {
+              "id": "31C:Miko_Tenne:005:s0",
+              "names": {
+                "zh-TW": "胭紅魔女",
+                "jp": "ウィッチ・オブ・カーマイン",
+                "zh-CN": "胭红魔女",
+                "zh-CN-CN": "胭红魔女"
+              },
+              "sp": 10
+            }
+          ]
+        },
+        {
+          "id": "31C:Miko_Tenne:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "侍奉魔王的冥界死靈法師",
+            "jp": "魔王に仕えし冥界の死霊使い",
+            "zh-CN": "侍奉魔王的冥界死灵法师",
+            "zh-CN-CN": "侍奉魔王的冥界死灵法师"
+          },
+          "skills": [
+            {
+              "id": "31C:Miko_Tenne:006:s0",
+              "names": {
+                "zh-TW": "死靈詛咒之舞",
+                "jp": "レイス・カース・ダンス",
+                "zh-CN": "死灵诅咒之舞",
+                "zh-CN-CN": "死灵诅咒之舞"
+              },
+              "sp": 8
+            }
+          ]
+        },
+        {
+          "id": "31C:Miko_Tenne:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "東奔西走的田野調查",
+            "jp": "東奔西走フィールドワーク",
+            "zh-CN": "东奔西走的田野调查",
+            "zh-CN-CN": "东奔西走的田野调查"
+          },
+          "skills": [
+            {
+              "id": "31C:Miko_Tenne:008:s0",
+              "names": {
+                "zh-TW": "妙藥靈藥化學反應",
+                "jp": "妙薬・霊薬ケミストリー",
+                "zh-CN": "妙药灵药化学反应",
+                "zh-CN-CN": "妙药灵药的化学反应"
+              },
+              "sp": 10
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": []
-  },
-  "豐後 彌生": {
-    "value": "豐後 彌生",
-    "names": { "zh-TW": "豐後 彌生", "jp": "豊後 弥生", "zh-CN": "丰后 弥生", "zh-CN-CN": "丰后 弥生" },
-    "english name": "Yayoi_Bungo",
-    "style": {
-      "蟹手使魔": {
-        "value": "蟹手使魔",
-        "names": { "zh-TW": "蟹手使魔", "jp": "カニ手の使い魔", "zh-CN": "蟹手使魔", "zh-CN-CN": "蟹钳使魔" },
-        "id": "001"
+    {
+      "id": "31C:Yayoi_Bungo",
+      "folder": "Yayoi_Bungo",
+      "names": {
+        "zh-TW": "豐後 彌生",
+        "jp": "豊後 弥生",
+        "zh-CN": "丰后 弥生",
+        "zh-CN-CN": "丰后 弥生"
       },
-      "掌心上的美好": {
-        "value": "掌心上的美好",
-        "names": {
-          "zh-TW": "掌心上的美好",
-          "jp": "手のひらのパーフェクション",
-          "zh-CN": "掌心上的美好",
-          "zh-CN-CN": "掌心的完美"
-        },
-        "id": "002"
-      },
-      "奴家與歡樂夥伴們": {
-        "value": "奴家與歡樂夥伴們",
-        "names": {
-          "zh-TW": "奴家與歡樂夥伴們",
-          "jp": "あちきと愉快な仲間たち",
-          "zh-CN": "奴家与欢乐伙伴们",
-          "zh-CN-CN": "本使魔和愉快的伙伴们"
-        },
-        "id": "007"
-      },
-      "夜空中的Shining Star": {
-        "value": "夜空中的Shining Star",
-        "names": {
-          "zh-TW": "夜空中的Shining Star",
-          "jp": "夜空のShining Star",
-          "zh-CN": "夜空中的Shining Star",
-          "zh-CN-CN": "夜空的明星"
-        },
-        "id": "003"
-      },
-      "Happy Legion": {
-        "value": "Happy Legion",
-        "names": { "zh-TW": "Happy Legion", "jp": "Happy Legion", "zh-CN": "Happy Legion", "zh-CN-CN": "Happy Legion" },
-        "id": "004"
-      },
-      "賞花怪人糰子串": {
-        "value": "賞花怪人糰子串",
-        "names": {
-          "zh-TW": "賞花怪人糰子串",
-          "jp": "お花見怪人クシダンゴ",
-          "zh-CN": "赏花怪人团子串",
-          "zh-CN-CN": "赏花怪人团子串串"
-        },
-        "id": "005"
-      },
-      "邪惡軍團開始進軍餒！": {
-        "value": "邪惡軍團開始進軍餒！",
-        "names": {
-          "zh-TW": "邪惡軍團開始進軍餒！",
-          "jp": "悪の軍団進軍開始でゲス!",
-          "zh-CN": "邪恶军团开始进军餒！",
-          "zh-CN-CN": "邪恶军团开始进军的说！"
-        },
-        "id": "006"
-      },
-      "征服暑假餒！": {
-        "value": "征服暑假餒！",
-        "names": {
-          "zh-TW": "征服暑假餒！",
-          "jp": "なつやすみを征服でゲス！",
-          "zh-CN": "征服暑假餒！",
-          "zh-CN-CN": "征服暑假餒！"
-        },
-        "id": "008"
-      }
-    },
-    "skill": {
-      "common": {
-        "小鹹餅": {
-          "value": "小鹹餅",
-          "names": { "zh-TW": "小鹹餅", "jp": "クラッカー", "zh-CN": "小咸饼", "zh-CN-CN": "薄脆饼干" },
+      "skills": [
+        {
+          "id": "31C:Yayoi_Bungo:c0",
+          "names": {
+            "zh-TW": "小鹹餅",
+            "jp": "クラッカー",
+            "zh-CN": "小咸饼",
+            "zh-CN-CN": "薄脆饼干"
+          },
           "sp": 5
         },
-        "蝴蝶餅": {
-          "value": "蝴蝶餅",
-          "names": { "zh-TW": "蝴蝶餅", "jp": "プレッツェル", "zh-CN": "蝴蝶饼", "zh-CN-CN": "椒盐卷饼" },
+        {
+          "id": "31C:Yayoi_Bungo:c1",
+          "names": {
+            "zh-TW": "蝴蝶餅",
+            "jp": "プレッツェル",
+            "zh-CN": "蝴蝶饼",
+            "zh-CN-CN": "椒盐卷饼"
+          },
           "sp": 7
         },
-        "義式脆餅": {
-          "value": "義式脆餅",
-          "names": { "zh-TW": "義式脆餅", "jp": "ビスコッティ", "zh-CN": "义式脆饼", "zh-CN-CN": "意式脆饼" },
+        {
+          "id": "31C:Yayoi_Bungo:c2",
+          "names": {
+            "zh-TW": "義式脆餅",
+            "jp": "ビスコッティ",
+            "zh-CN": "义式脆饼",
+            "zh-CN-CN": "意式脆饼"
+          },
           "sp": 9
         },
-        "不給糖就搗蛋": {
-          "value": "不給糖就搗蛋",
+        {
+          "id": "31C:Yayoi_Bungo:c3",
           "names": {
             "zh-TW": "不給糖就搗蛋",
             "jp": "トリック・オア・トリート",
@@ -671,8 +838,8 @@
           },
           "sp": 11
         },
-        "不給糖就搗蛋+": {
-          "value": "不給糖就搗蛋+",
+        {
+          "id": "31C:Yayoi_Bungo:c4",
           "names": {
             "zh-TW": "不給糖就搗蛋+",
             "jp": "トリック・オア・トリート+",
@@ -681,18 +848,28 @@
           },
           "sp": 11
         },
-        "連發煙火": {
-          "value": "連發煙火",
-          "names": { "zh-TW": "連發煙火", "jp": "スターマイン", "zh-CN": "连发烟火", "zh-CN-CN": "烟花连射" },
+        {
+          "id": "31C:Yayoi_Bungo:c5",
+          "names": {
+            "zh-TW": "連發煙火",
+            "jp": "スターマイン",
+            "zh-CN": "连发烟火",
+            "zh-CN-CN": "烟花连射"
+          },
           "sp": 9
         },
-        "ー◯◯◯": {
-          "value": "ー◯◯◯",
-          "names": { "zh-TW": "ー◯◯◯", "jp": "ー◯◯◯", "zh-CN": "ー◯◯◯", "zh-CN-CN": "一〇〇〇" },
+        {
+          "id": "31C:Yayoi_Bungo:c6",
+          "names": {
+            "zh-TW": "ー◯◯◯",
+            "jp": "ー◯◯◯",
+            "zh-CN": "ー◯◯◯",
+            "zh-CN-CN": "一〇〇〇"
+          },
           "sp": 8
         },
-        "泡泡炸裂者": {
-          "value": "泡泡炸裂者",
+        {
+          "id": "31C:Yayoi_Bungo:c7",
           "names": {
             "zh-TW": "泡泡炸裂者",
             "jp": "バブルデストロイヤー",
@@ -701,471 +878,713 @@
           },
           "sp": 0
         },
-        "想像之翼": {
-          "value": "想像之翼",
-          "names": { "zh-TW": "想像之翼", "jp": "想像の翼", "zh-CN": "想象之翼", "zh-CN-CN": "想象之翼" },
+        {
+          "id": "31C:Yayoi_Bungo:c8",
+          "names": {
+            "zh-TW": "想像之翼",
+            "jp": "想像の翼",
+            "zh-CN": "想象之翼",
+            "zh-CN-CN": "想象之翼"
+          },
           "sp": 8
         },
-        "水母火花": {
-          "value": "水母火花",
-          "names": { "zh-TW": "水母火花", "jp": "クラゲスパーク", "zh-CN": "水母火花", "zh-CN-CN": "水母火花" },
-          "sp": 13
-        }
-      },
-      "Happy Legion": {
-        "聖樂合唱團": {
-          "value": "聖樂合唱團",
+        {
+          "id": "31C:Yayoi_Bungo:c9",
           "names": {
-            "zh-TW": "聖樂合唱團",
-            "jp": "セイクリッド・クワイア",
-            "zh-CN": "圣乐合唱团",
-            "zh-CN-CN": "神圣颂歌"
+            "zh-TW": "水母火花",
+            "jp": "クラゲスパーク",
+            "zh-CN": "水母火花",
+            "zh-CN-CN": "水母火花"
           },
           "sp": 13
         }
-      },
-      "賞花怪人糰子串": {
-        "三色糰子亂射": {
-          "value": "三色糰子亂射",
+      ],
+      "styles": [
+        {
+          "id": "31C:Yayoi_Bungo:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "三色糰子亂射",
-            "jp": "三色団子乱れ撃ち",
-            "zh-CN": "三色团子乱射",
-            "zh-CN-CN": "三色团子乱射"
+            "zh-TW": "蟹手使魔",
+            "jp": "カニ手の使い魔",
+            "zh-CN": "蟹手使魔",
+            "zh-CN-CN": "蟹钳使魔"
+          }
+        },
+        {
+          "id": "31C:Yayoi_Bungo:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "掌心上的美好",
+            "jp": "手のひらのパーフェクション",
+            "zh-CN": "掌心上的美好",
+            "zh-CN-CN": "掌心的完美"
+          }
+        },
+        {
+          "id": "31C:Yayoi_Bungo:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "奴家與歡樂夥伴們",
+            "jp": "あちきと愉快な仲間たち",
+            "zh-CN": "奴家与欢乐伙伴们",
+            "zh-CN-CN": "本使魔和愉快的伙伴们"
+          }
+        },
+        {
+          "id": "31C:Yayoi_Bungo:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "夜空中的Shining Star",
+            "jp": "夜空のShining Star",
+            "zh-CN": "夜空中的Shining Star",
+            "zh-CN-CN": "夜空的明星"
+          }
+        },
+        {
+          "id": "31C:Yayoi_Bungo:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "Happy Legion",
+            "jp": "Happy Legion",
+            "zh-CN": "Happy Legion",
+            "zh-CN-CN": "Happy Legion"
           },
-          "sp": 15
-        }
-      },
-      "邪惡軍團開始進軍餒！": {
-        "增加夥伴之舞": {
-          "value": "增加夥伴之舞",
+          "skills": [
+            {
+              "id": "31C:Yayoi_Bungo:004:s0",
+              "names": {
+                "zh-TW": "聖樂合唱團",
+                "jp": "セイクリッド・クワイア",
+                "zh-CN": "圣乐合唱团",
+                "zh-CN-CN": "神圣颂歌"
+              },
+              "sp": 13
+            }
+          ]
+        },
+        {
+          "id": "31C:Yayoi_Bungo:005",
+          "imgId": "005",
           "names": {
-            "zh-TW": "增加夥伴之舞",
-            "jp": "なかまをふやすおどり",
-            "zh-CN": "增加伙伴之舞",
-            "zh-CN-CN": "增加同伴之舞"
+            "zh-TW": "賞花怪人糰子串",
+            "jp": "お花見怪人クシダンゴ",
+            "zh-CN": "赏花怪人团子串",
+            "zh-CN-CN": "赏花怪人团子串串"
+          },
+          "skills": [
+            {
+              "id": "31C:Yayoi_Bungo:005:s0",
+              "names": {
+                "zh-TW": "三色糰子亂射",
+                "jp": "三色団子乱れ撃ち",
+                "zh-CN": "三色团子乱射",
+                "zh-CN-CN": "三色团子乱射"
+              },
+              "sp": 15
+            }
+          ]
+        },
+        {
+          "id": "31C:Yayoi_Bungo:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "邪惡軍團開始進軍餒！",
+            "jp": "悪の軍団進軍開始でゲス!",
+            "zh-CN": "邪恶军团开始进军餒！",
+            "zh-CN-CN": "邪恶军团开始进军的说！"
+          },
+          "skills": [
+            {
+              "id": "31C:Yayoi_Bungo:006:s0",
+              "names": {
+                "zh-TW": "增加夥伴之舞",
+                "jp": "なかまをふやすおどり",
+                "zh-CN": "增加伙伴之舞",
+                "zh-CN-CN": "增加同伴之舞"
+              },
+              "sp": 6
+            },
+            {
+              "id": "31C:Yayoi_Bungo:006:s1",
+              "names": {
+                "zh-TW": "巨大炸裂者",
+                "jp": "メガデストロイヤー",
+                "zh-CN": "巨大炸裂者",
+                "zh-CN-CN": "超强破坏者"
+              },
+              "sp": 16
+            }
+          ]
+        },
+        {
+          "id": "31C:Yayoi_Bungo:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "征服暑假餒！",
+            "jp": "なつやすみを征服でゲス！",
+            "zh-CN": "征服暑假餒！",
+            "zh-CN-CN": "征服暑假餒！"
+          },
+          "skills": [
+            {
+              "id": "31C:Yayoi_Bungo:008:s0",
+              "names": {
+                "zh-TW": "奪命5雷鯊",
+                "jp": "ファイブサンダー・ジョーズ",
+                "zh-CN": "夺命5雷鲨",
+                "zh-CN-CN": "夺命5雷鲨"
+              },
+              "sp": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31C:Adelheid_Kanzaki",
+      "folder": "Adelheid_Kanzaki",
+      "names": {
+        "zh-TW": "神崎 阿黛爾海德",
+        "jp": "神崎 アーデルハイド",
+        "zh-CN": "神崎 阿黛尔海德",
+        "zh-CN-CN": "神崎 阿迪尔海德"
+      },
+      "skills": [
+        {
+          "id": "31C:Adelheid_Kanzaki:c0",
+          "names": {
+            "zh-TW": "旋風",
+            "jp": "旋風",
+            "zh-CN": "旋风",
+            "zh-CN-CN": "旋风"
           },
           "sp": 6
         },
-        "巨大炸裂者": {
-          "value": "巨大炸裂者",
+        {
+          "id": "31C:Adelheid_Kanzaki:c1",
           "names": {
-            "zh-TW": "巨大炸裂者",
-            "jp": "メガデストロイヤー",
-            "zh-CN": "巨大炸裂者",
-            "zh-CN-CN": "超强破坏者"
+            "zh-TW": "心意活性",
+            "jp": "心意活性",
+            "zh-CN": "心意活性",
+            "zh-CN-CN": "意志活化"
           },
-          "sp": 16
-        }
-      },
-      "征服暑假餒！": {
-        "奪命5雷鯊": {
-          "value": "奪命5雷鯊",
-          "names": {
-            "zh-TW": "奪命5雷鯊",
-            "jp": "ファイブサンダー・ジョーズ",
-            "zh-CN": "夺命5雷鲨",
-            "zh-CN-CN": "夺命5雷鲨"
-          },
-          "sp": 0
-        }
-      }
-    },
-    "passive skill": {}
-  },
-  "神崎 阿黛爾海德": {
-    "value": "神崎 阿黛爾海德",
-    "names": {
-      "zh-TW": "神崎 阿黛爾海德",
-      "jp": "神崎 アーデルハイド",
-      "zh-CN": "神崎 阿黛尔海德",
-      "zh-CN-CN": "神崎 阿迪尔海德"
-    },
-    "english name": "Adelheid_Kanzaki",
-    "style": {
-      "碧落的忍者": {
-        "value": "碧落的忍者",
-        "names": { "zh-TW": "碧落的忍者", "jp": "碧落の忍び", "zh-CN": "碧落的忍者", "zh-CN-CN": "苍落潜行" },
-        "id": "001"
-      },
-      "微光的預兆": {
-        "value": "微光的預兆",
-        "names": { "zh-TW": "微光的預兆", "jp": "微光の兆し", "zh-CN": "微光的预兆", "zh-CN-CN": "微光的征兆" },
-        "id": "002"
-      },
-      "感動落淚的片尾": {
-        "value": "感動落淚的片尾",
-        "names": {
-          "zh-TW": "感動落淚的片尾",
-          "jp": "滲むエンドロール",
-          "zh-CN": "感动落泪的片尾",
-          "zh-CN-CN": "感动落泪的片尾"
-        },
-        "id": "008"
-      },
-      "東拼西湊忍法大亂鬥": {
-        "value": "東拼西湊忍法大亂鬥",
-        "names": {
-          "zh-TW": "東拼西湊忍法大亂鬥",
-          "jp": "ごちゃまぜ忍法大乱闘",
-          "zh-CN": "东拼西凑忍法大乱斗",
-          "zh-CN-CN": "忍法大乱炖"
-        },
-        "id": "003"
-      },
-      "雪花的Hexerei": {
-        "value": "雪花的Hexerei",
-        "names": { "zh-TW": "雪花的Hexerei", "jp": "氷花のHexerei", "zh-CN": "雪花的Hexerei", "zh-CN-CN": "飞雪魔法" },
-        "id": "004"
-      },
-      "少女的休息時間": {
-        "value": "少女的休息時間",
-        "names": { "zh-TW": "少女的休息時間", "jp": "少女の休息", "zh-CN": "少女的休息时间", "zh-CN-CN": "少女的休憩" },
-        "id": "005"
-      },
-      "向日葵": {
-        "value": "向日葵",
-        "names": { "zh-TW": "向日葵", "jp": "向日葵", "zh-CN": "向日葵", "zh-CN-CN": "向日葵" },
-        "id": "006"
-      },
-      "侍奉魔王的災禍魔獸馴師": {
-        "value": "侍奉魔王的災禍魔獸馴師",
-        "names": {
-          "zh-TW": "侍奉魔王的災禍魔獸馴師",
-          "jp": "魔王に仕えし災禍の魔獣使い",
-          "zh-CN": "侍奉魔王的灾祸魔兽驯师",
-          "zh-CN-CN": "侍奉魔王的灾祸魔兽驯师"
-        },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "旋風": {
-          "value": "旋風",
-          "names": { "zh-TW": "旋風", "jp": "旋風", "zh-CN": "旋风", "zh-CN-CN": "旋风" },
-          "sp": 6
-        },
-        "心意活性": {
-          "value": "心意活性",
-          "names": { "zh-TW": "心意活性", "jp": "心意活性", "zh-CN": "心意活性", "zh-CN-CN": "意志活化" },
           "sp": 5
         },
-        "一片冰心": {
-          "value": "一片冰心",
-          "names": { "zh-TW": "一片冰心", "jp": "一片氷心", "zh-CN": "一片冰心", "zh-CN-CN": "一片冰心" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c2",
+          "names": {
+            "zh-TW": "一片冰心",
+            "jp": "一片氷心",
+            "zh-CN": "一片冰心",
+            "zh-CN-CN": "一片冰心"
+          },
           "sp": 8
         },
-        "滅殺影分身": {
-          "value": "滅殺影分身",
-          "names": { "zh-TW": "滅殺影分身", "jp": "滅殺影分身", "zh-CN": "灭杀影分身", "zh-CN-CN": "灭杀影分身" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c3",
+          "names": {
+            "zh-TW": "滅殺影分身",
+            "jp": "滅殺影分身",
+            "zh-CN": "灭杀影分身",
+            "zh-CN-CN": "灭杀影分身"
+          },
           "sp": 14
         },
-        "滅殺影分身+": {
-          "value": "滅殺影分身+",
-          "names": { "zh-TW": "滅殺影分身+", "jp": "滅殺影分身+", "zh-CN": "灭杀影分身+", "zh-CN-CN": "灭杀影分身+" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c4",
+          "names": {
+            "zh-TW": "滅殺影分身+",
+            "jp": "滅殺影分身+",
+            "zh-CN": "灭杀影分身+",
+            "zh-CN-CN": "灭杀影分身+"
+          },
           "sp": 14
         },
-        "淡雪": {
-          "value": "淡雪",
-          "names": { "zh-TW": "淡雪", "jp": "淡雪", "zh-CN": "淡雪", "zh-CN-CN": "残雪" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c5",
+          "names": {
+            "zh-TW": "淡雪",
+            "jp": "淡雪",
+            "zh-CN": "淡雪",
+            "zh-CN-CN": "残雪"
+          },
           "sp": 4
         },
-        "日日夜夜": {
-          "value": "日日夜夜",
-          "names": { "zh-TW": "日日夜夜", "jp": "寝ても醒めても", "zh-CN": "日日夜夜", "zh-CN-CN": "时时刻刻" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c6",
+          "names": {
+            "zh-TW": "日日夜夜",
+            "jp": "寝ても醒めても",
+            "zh-CN": "日日夜夜",
+            "zh-CN-CN": "时时刻刻"
+          },
           "sp": 9
         },
-        "盛夏的熱情": {
-          "value": "盛夏的熱情",
-          "names": { "zh-TW": "盛夏的熱情", "jp": "真夏のパッション", "zh-CN": "盛夏的热情", "zh-CN-CN": "盛夏的热情" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c7",
+          "names": {
+            "zh-TW": "盛夏的熱情",
+            "jp": "真夏のパッション",
+            "zh-CN": "盛夏的热情",
+            "zh-CN-CN": "盛夏的热情"
+          },
           "sp": 8
         },
-        "冒險動作大戲": {
-          "value": "冒險動作大戲",
-          "names": { "zh-TW": "冒險動作大戲", "jp": "冒険活劇", "zh-CN": "冒险动作大戏", "zh-CN-CN": "冒险动作大戏" },
+        {
+          "id": "31C:Adelheid_Kanzaki:c8",
+          "names": {
+            "zh-TW": "冒險動作大戲",
+            "jp": "冒険活劇",
+            "zh-CN": "冒险动作大戏",
+            "zh-CN-CN": "冒险动作大戏"
+          },
           "sp": 10
         }
-      },
-      "雪花的Hexerei": {
-        "神崎流忍術‧冰塵": {
-          "value": "神崎流忍術‧冰塵",
+      ],
+      "passives": [
+        {
+          "id": "31C:Adelheid_Kanzaki:p0",
           "names": {
-            "zh-TW": "神崎流忍術‧冰塵",
-            "jp": "神崎流忍術・氷塵",
-            "zh-CN": "神崎流忍术·冰尘",
-            "zh-CN-CN": "神崎流忍术·冰晶"
-          },
-          "sp": 14
-        }
-      },
-      "少女的休息時間": {
-        "神崎流忍術‧散華": {
-          "value": "神崎流忍術‧散華",
-          "names": {
-            "zh-TW": "神崎流忍術‧散華",
-            "jp": "神崎流忍術・散華",
-            "zh-CN": "神崎流忍术·散华",
-            "zh-CN-CN": "神崎流忍术·散华"
-          },
-          "sp": 15
-        }
-      },
-      "向日葵": {
-        "紅球迴旋幻象": {
-          "value": "紅球迴旋幻象",
-          "names": {
-            "zh-TW": "紅球迴旋幻象",
-            "jp": "レッドラウンドイリュージョン",
-            "zh-CN": "红球回旋幻象",
-            "zh-CN-CN": "赤色回旋幻象"
-          },
-          "sp": 14
-        }
-      },
-      "侍奉魔王的災禍魔獸馴師": {
-        "狂野怒嚎": {
-          "value": "狂野怒嚎 ",
-          "names": {
-            "zh-TW": "狂野怒嚎",
-            "jp": "ワイルドハウル",
-            "zh-CN": "狂野怒嚎",
-            "zh-CN-CN": "狂野咆哮"
-          },
-          "sp": 12
+            "zh-TW": "該忍不忍一鳴驚忍",
+            "jp": "忍び忍ばれ忍ばない",
+            "zh-CN": "该忍不忍一鸣惊人",
+            "zh-CN-CN": "一忍再忍忍无可忍"
+          }
         },
-        "災厄閃焰": {
-          "value": "災厄閃焰",
+        {
+          "id": "31C:Adelheid_Kanzaki:p1",
           "names": {
-            "zh-TW": "災厄閃焰",
-            "jp": "フレア・オブ・ディザスター",
-            "zh-CN": "災厄閃焰",
-            "zh-CN-CN": "灾厄之焰"
-          },
-          "sp": 7
+            "zh-TW": "獸牙粉碎",
+            "jp": "獣牙粉砕",
+            "zh-CN": "兽牙粉碎",
+            "zh-CN-CN": "兽牙粉碎"
+          }
         }
-      }
+      ],
+      "styles": [
+        {
+          "id": "31C:Adelheid_Kanzaki:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "碧落的忍者",
+            "jp": "碧落の忍び",
+            "zh-CN": "碧落的忍者",
+            "zh-CN-CN": "苍落潜行"
+          }
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "微光的預兆",
+            "jp": "微光の兆し",
+            "zh-CN": "微光的预兆",
+            "zh-CN-CN": "微光的征兆"
+          }
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "感動落淚的片尾",
+            "jp": "滲むエンドロール",
+            "zh-CN": "感动落泪的片尾",
+            "zh-CN-CN": "感动落泪的片尾"
+          }
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "東拼西湊忍法大亂鬥",
+            "jp": "ごちゃまぜ忍法大乱闘",
+            "zh-CN": "东拼西凑忍法大乱斗",
+            "zh-CN-CN": "忍法大乱炖"
+          }
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "雪花的Hexerei",
+            "jp": "氷花のHexerei",
+            "zh-CN": "雪花的Hexerei",
+            "zh-CN-CN": "飞雪魔法"
+          },
+          "skills": [
+            {
+              "id": "31C:Adelheid_Kanzaki:004:s0",
+              "names": {
+                "zh-TW": "神崎流忍術‧冰塵",
+                "jp": "神崎流忍術・氷塵",
+                "zh-CN": "神崎流忍术·冰尘",
+                "zh-CN-CN": "神崎流忍术·冰晶"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "少女的休息時間",
+            "jp": "少女の休息",
+            "zh-CN": "少女的休息时间",
+            "zh-CN-CN": "少女的休憩"
+          },
+          "skills": [
+            {
+              "id": "31C:Adelheid_Kanzaki:005:s0",
+              "names": {
+                "zh-TW": "神崎流忍術‧散華",
+                "jp": "神崎流忍術・散華",
+                "zh-CN": "神崎流忍术·散华",
+                "zh-CN-CN": "神崎流忍术·散华"
+              },
+              "sp": 15
+            }
+          ]
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "向日葵",
+            "jp": "向日葵",
+            "zh-CN": "向日葵",
+            "zh-CN-CN": "向日葵"
+          },
+          "skills": [
+            {
+              "id": "31C:Adelheid_Kanzaki:006:s0",
+              "names": {
+                "zh-TW": "紅球迴旋幻象",
+                "jp": "レッドラウンドイリュージョン",
+                "zh-CN": "红球回旋幻象",
+                "zh-CN-CN": "赤色回旋幻象"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31C:Adelheid_Kanzaki:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "侍奉魔王的災禍魔獸馴師",
+            "jp": "魔王に仕えし災禍の魔獣使い",
+            "zh-CN": "侍奉魔王的灾祸魔兽驯师",
+            "zh-CN-CN": "侍奉魔王的灾祸魔兽驯师"
+          },
+          "skills": [
+            {
+              "id": "31C:Adelheid_Kanzaki:007:s0",
+              "names": {
+                "zh-TW": "狂野怒嚎",
+                "jp": "ワイルドハウル",
+                "zh-CN": "狂野怒嚎",
+                "zh-CN-CN": "狂野咆哮"
+              },
+              "sp": 12
+            },
+            {
+              "id": "31C:Adelheid_Kanzaki:007:s1",
+              "names": {
+                "zh-TW": "災厄閃焰",
+                "jp": "フレア・オブ・ディザスター",
+                "zh-CN": "災厄閃焰",
+                "zh-CN-CN": "灾厄之焰"
+              },
+              "sp": 7
+            }
+          ]
+        }
+      ]
     },
-    "passive skill": {
-      "該忍不忍一鳴驚忍": {
-        "value": "該忍不忍一鳴驚忍",
-        "names": {
-          "zh-TW": "該忍不忍一鳴驚忍",
-          "jp": "忍び忍ばれ忍ばない",
-          "zh-CN": "该忍不忍一鸣惊人",
-          "zh-CN-CN": "一忍再忍忍无可忍"
-        }
+    {
+      "id": "31C:Mari_Satsuki",
+      "folder": "Mari_Satsuki",
+      "names": {
+        "zh-TW": "佐月 麻里",
+        "jp": "佐月 マリ",
+        "zh-CN": "佐月 麻里",
+        "zh-CN-CN": "佐月 麻里"
       },
-      "獸牙粉碎": {
-        "value": "獸牙粉碎",
-        "names": {
-          "zh-TW": "獸牙粉碎",
-          "jp": "獣牙粉砕",
-          "zh-CN": "兽牙粉碎",
-          "zh-CN-CN": "兽牙粉碎"
-        }
-      }
-    }
-  },
-  "佐月 麻里": {
-    "value": "佐月 麻里",
-    "names": { "zh-TW": "佐月 麻里", "jp": "佐月 マリ", "zh-CN": "佐月 麻里", "zh-CN-CN": "佐月 麻里" },
-    "english name": "Mari_Satsuki",
-    "style": {
-      "生意和微笑": {
-        "value": "生意和微笑",
-        "names": { "zh-TW": "生意和微笑", "jp": "ビジネスとスマイル", "zh-CN": "生意和微笑", "zh-CN-CN": "生意与笑意" },
-        "id": "001"
-      },
-      "嬌滴滴，聚人心": {
-        "value": "嬌滴滴，聚人心",
-        "names": {
-          "zh-TW": "嬌滴滴，聚人心",
-          "jp": "はにかむ、心かき集め",
-          "zh-CN": "娇滴滴，聚人心",
-          "zh-CN-CN": "烟视媚行，海纳人心"
-        },
-        "id": "002"
-      },
-      "無價的微笑": {
-        "value": "無價的微笑",
-        "names": {
-          "zh-TW": "無價的微笑",
-          "jp": "プライスレス・スマイル",
-          "zh-CN": "无价的微笑",
-          "zh-CN-CN": "无价的微笑"
-        },
-        "id": "008"
-      },
-      "甜美的Muzzle": {
-        "value": "甜美的Muzzle",
-        "names": { "zh-TW": "甜美的Muzzle", "jp": "甘美のMuzzle", "zh-CN": "甜美的Muzzle", "zh-CN-CN": "甜美的枪口" },
-        "id": "003"
-      },
-      "暗殺者忍法絡繹不絕": {
-        "value": "暗殺者忍法絡繹不絕",
-        "names": {
-          "zh-TW": "暗殺者忍法絡繹不絕",
-          "jp": "アサシン忍法大繁盛",
-          "zh-CN": "暗杀者忍法络绎不绝",
-          "zh-CN-CN": "暗杀者忍法源源不断"
-        },
-        "id": "004"
-      },
-      "Crying Tears": {
-        "value": "Crying Tears",
-        "names": { "zh-TW": "Crying Tears", "jp": "Crying Tears", "zh-CN": "Crying Tears", "zh-CN-CN": "Crying Tears" },
-        "id": "005"
-      },
-      "高如豔陽": {
-        "value": "高如豔陽",
-        "names": { "zh-TW": "高如豔陽", "jp": "ハイアー・アズ・ザ・サン", "zh-CN": "高如艳阳", "zh-CN-CN": "比肩烈日" },
-        "id": "006"
-      },
-      "侍奉魔王的混世謀臣": {
-        "value": "侍奉魔王的混世謀臣",
-        "names": {
-          "zh-TW": "侍奉魔王的混世謀臣",
-          "jp": "魔王に仕えし混沌の謀臣",
-          "zh-CN": "侍奉魔王的混世谋臣",
-          "zh-CN-CN": "侍奉魔王的混世谋臣"
-        },
-        "id": "007"
-      },
-      "顫慄的護士鈴": {
-        "value": "顫慄的護士鈴",
-        "names": {
-          "zh-TW": "顫慄的護士鈴",
-          "jp": "戦慄のナースコール",
-          "zh-CN": "颤栗的护士铃",
-          "zh-CN-CN": "颤栗的护士铃"
-        },
-        "id": "009"
-      }
-    },
-    "skill": {
-      "common": {
-        "增強": {
-          "value": "增強",
-          "names": { "zh-TW": "增強", "jp": "エンハンス", "zh-CN": "增强", "zh-CN-CN": "强化" },
+      "skills": [
+        {
+          "id": "31C:Mari_Satsuki:c0",
+          "names": {
+            "zh-TW": "增強",
+            "jp": "エンハンス",
+            "zh-CN": "增强",
+            "zh-CN-CN": "强化"
+          },
           "sp": 6
         },
-        "飽和增強": {
-          "value": "飽和增強",
-          "names": { "zh-TW": "飽和增強", "jp": "フィルエンハンス", "zh-CN": "饱和增强", "zh-CN-CN": "饱和强化" },
+        {
+          "id": "31C:Mari_Satsuki:c1",
+          "names": {
+            "zh-TW": "飽和增強",
+            "jp": "フィルエンハンス",
+            "zh-CN": "饱和增强",
+            "zh-CN-CN": "饱和强化"
+          },
           "sp": 9
         },
-        "增幅加農炮": {
-          "value": "增幅加農炮",
-          "names": { "zh-TW": "增幅加農炮", "jp": "ゲインカノン", "zh-CN": "增幅加农炮", "zh-CN-CN": "增幅加农" },
+        {
+          "id": "31C:Mari_Satsuki:c2",
+          "names": {
+            "zh-TW": "增幅加農炮",
+            "jp": "ゲインカノン",
+            "zh-CN": "增幅加农炮",
+            "zh-CN-CN": "增幅加农"
+          },
           "sp": 8
         },
-        "鑽石塵": {
-          "value": "鑽石塵",
-          "names": { "zh-TW": "鑽石塵", "jp": "ダイヤモンド・ダスト", "zh-CN": "钻石尘", "zh-CN-CN": "钻石之尘" },
+        {
+          "id": "31C:Mari_Satsuki:c3",
+          "names": {
+            "zh-TW": "鑽石塵",
+            "jp": "ダイヤモンド・ダスト",
+            "zh-CN": "钻石尘",
+            "zh-CN-CN": "钻石之尘"
+          },
           "sp": 12
         },
-        "鑽石塵+": {
-          "value": "鑽石塵+",
-          "names": { "zh-TW": "鑽石塵+", "jp": "ダイヤモンド・ダスト+", "zh-CN": "钻石尘+", "zh-CN-CN": "钻石之尘+" },
+        {
+          "id": "31C:Mari_Satsuki:c4",
+          "names": {
+            "zh-TW": "鑽石塵+",
+            "jp": "ダイヤモンド・ダスト+",
+            "zh-CN": "钻石尘+",
+            "zh-CN-CN": "钻石之尘+"
+          },
           "sp": 12
         },
-        "撒播": {
-          "value": "撒播",
-          "names": { "zh-TW": "撒播", "jp": "バラ撒き", "zh-CN": "撒播", "zh-CN-CN": "撒菱" },
+        {
+          "id": "31C:Mari_Satsuki:c5",
+          "names": {
+            "zh-TW": "撒播",
+            "jp": "バラ撒き",
+            "zh-CN": "撒播",
+            "zh-CN-CN": "撒菱"
+          },
           "sp": 10
         },
-        "離別的早晨": {
-          "value": "離別的早晨",
-          "names": { "zh-TW": "離別的早晨", "jp": "別れの朝", "zh-CN": "离别的早晨", "zh-CN-CN": "离别之朝" },
+        {
+          "id": "31C:Mari_Satsuki:c6",
+          "names": {
+            "zh-TW": "離別的早晨",
+            "jp": "別れの朝",
+            "zh-CN": "离别的早晨",
+            "zh-CN-CN": "离别之朝"
+          },
           "sp": 9
         },
-        "海市蜃樓": {
-          "value": "海市蜃樓",
-          "names": { "zh-TW": "海市蜃樓", "jp": "蜃気楼", "zh-CN": "海市蜃楼", "zh-CN-CN": "海市蜃楼" },
+        {
+          "id": "31C:Mari_Satsuki:c7",
+          "names": {
+            "zh-TW": "海市蜃樓",
+            "jp": "蜃気楼",
+            "zh-CN": "海市蜃楼",
+            "zh-CN-CN": "海市蜃楼"
+          },
           "sp": 8
         },
-        "謀略": {
-          "value": "謀略",
-          "names": { "zh-TW": "謀略", "jp": "謀略", "zh-CN": "谋略", "zh-CN-CN": "谋略" },
+        {
+          "id": "31C:Mari_Satsuki:c8",
+          "names": {
+            "zh-TW": "謀略",
+            "jp": "謀略",
+            "zh-CN": "谋略",
+            "zh-CN-CN": "谋略"
+          },
           "sp": 6
         },
-        "免疫力下降": {
-          "value": "免疫力下降",
-          "names": { "zh-TW": "免疫力下降", "jp": "免疫低下", "zh-CN": "免疫力下降", "zh-CN-CN": "免疫力下降" },
+        {
+          "id": "31C:Mari_Satsuki:c9",
+          "names": {
+            "zh-TW": "免疫力下降",
+            "jp": "免疫低下",
+            "zh-CN": "免疫力下降",
+            "zh-CN-CN": "免疫力下降"
+          },
           "sp": 8
         }
-      },
-      "暗殺者忍法絡繹不絕": {
-        "廢墟‧幻想": {
-          "value": "廢墟‧幻想",
+      ],
+      "passives": [
+        {
+          "id": "31C:Mari_Satsuki:p0",
           "names": {
-            "zh-TW": "廢墟‧幻想",
-            "jp": "ルーイン・イリュージョン",
-            "zh-CN": "废墟·幻想",
-            "zh-CN-CN": "毁灭幻象"
-          },
-          "sp": 10
-        }
-      },
-      "Crying Tears": {
-        "下一個主角就是你": {
-          "value": "下一個主角就是你",
+            "zh-TW": "暗中支援者",
+            "jp": "影のサポーター",
+            "zh-CN": "暗中支援者",
+            "zh-CN-CN": "幕后英雄"
+          }
+        },
+        {
+          "id": "31C:Mari_Satsuki:p1",
           "names": {
-            "zh-TW": "下一個主角就是你",
-            "jp": "次の主人公は君だ",
-            "zh-CN": "下一个主角就是你",
-            "zh-CN-CN": "下次的主角就是你"
-          },
-          "sp": 14
+            "zh-TW": "顧客開心日",
+            "jp": "お客様ハッピーデー",
+            "zh-CN": "顾客开心日",
+            "zh-CN-CN": "顾客开心日"
+          }
         }
-      },
-      "高如豔陽": {
-        "興高采烈陽光轟炸機": {
-          "value": "興高采烈陽光轟炸機",
+      ],
+      "styles": [
+        {
+          "id": "31C:Mari_Satsuki:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "興高采烈陽光轟炸機",
-            "jp": "浮き浮きサニー・ボマー",
-            "zh-CN": "兴高采烈阳光轰炸机",
-            "zh-CN-CN": "雀跃阳光轰炸机"
-          },
-          "sp": 15
-        }
-      },
-      "侍奉魔王的混世謀臣": {
-        "重力主宰": {
-          "value": "重力主宰",
+            "zh-TW": "生意和微笑",
+            "jp": "ビジネスとスマイル",
+            "zh-CN": "生意和微笑",
+            "zh-CN-CN": "生意与笑意"
+          }
+        },
+        {
+          "id": "31C:Mari_Satsuki:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "重力主宰",
-            "jp": "ドミネーション・グラビティ",
-            "zh-CN": "重力主宰",
-            "zh-CN-CN": "支配重力"
-          },
-          "sp": 10
-        }
-      },
-      "顫慄的護士鈴": {
-        "恐怖的打針時間♪": {
-          "value": "恐怖的打針時間♪",
+            "zh-TW": "嬌滴滴，聚人心",
+            "jp": "はにかむ、心かき集め",
+            "zh-CN": "娇滴滴，聚人心",
+            "zh-CN-CN": "烟视媚行，海纳人心"
+          }
+        },
+        {
+          "id": "31C:Mari_Satsuki:008",
+          "imgId": "008",
           "names": {
-            "zh-TW": "恐怖的打針時間♪",
-            "jp": "恐怖のお注射タイム♪",
-            "zh-CN": "恐怖的打针时间♪",
-            "zh-CN-CN": "恐怖的打针时间♪"
+            "zh-TW": "無價的微笑",
+            "jp": "プライスレス・スマイル",
+            "zh-CN": "无价的微笑",
+            "zh-CN-CN": "无价的微笑"
+          }
+        },
+        {
+          "id": "31C:Mari_Satsuki:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "甜美的Muzzle",
+            "jp": "甘美のMuzzle",
+            "zh-CN": "甜美的Muzzle",
+            "zh-CN-CN": "甜美的枪口"
+          }
+        },
+        {
+          "id": "31C:Mari_Satsuki:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "暗殺者忍法絡繹不絕",
+            "jp": "アサシン忍法大繁盛",
+            "zh-CN": "暗杀者忍法络绎不绝",
+            "zh-CN-CN": "暗杀者忍法源源不断"
           },
-          "sp": 10
+          "skills": [
+            {
+              "id": "31C:Mari_Satsuki:004:s0",
+              "names": {
+                "zh-TW": "廢墟‧幻想",
+                "jp": "ルーイン・イリュージョン",
+                "zh-CN": "废墟·幻想",
+                "zh-CN-CN": "毁灭幻象"
+              },
+              "sp": 10
+            }
+          ]
+        },
+        {
+          "id": "31C:Mari_Satsuki:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "Crying Tears",
+            "jp": "Crying Tears",
+            "zh-CN": "Crying Tears",
+            "zh-CN-CN": "Crying Tears"
+          },
+          "skills": [
+            {
+              "id": "31C:Mari_Satsuki:005:s0",
+              "names": {
+                "zh-TW": "下一個主角就是你",
+                "jp": "次の主人公は君だ",
+                "zh-CN": "下一个主角就是你",
+                "zh-CN-CN": "下次的主角就是你"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31C:Mari_Satsuki:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "高如豔陽",
+            "jp": "ハイアー・アズ・ザ・サン",
+            "zh-CN": "高如艳阳",
+            "zh-CN-CN": "比肩烈日"
+          },
+          "skills": [
+            {
+              "id": "31C:Mari_Satsuki:006:s0",
+              "names": {
+                "zh-TW": "興高采烈陽光轟炸機",
+                "jp": "浮き浮きサニー・ボマー",
+                "zh-CN": "兴高采烈阳光轰炸机",
+                "zh-CN-CN": "雀跃阳光轰炸机"
+              },
+              "sp": 15
+            }
+          ]
+        },
+        {
+          "id": "31C:Mari_Satsuki:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "侍奉魔王的混世謀臣",
+            "jp": "魔王に仕えし混沌の謀臣",
+            "zh-CN": "侍奉魔王的混世谋臣",
+            "zh-CN-CN": "侍奉魔王的混世谋臣"
+          },
+          "skills": [
+            {
+              "id": "31C:Mari_Satsuki:007:s0",
+              "names": {
+                "zh-TW": "重力主宰",
+                "jp": "ドミネーション・グラビティ",
+                "zh-CN": "重力主宰",
+                "zh-CN-CN": "支配重力"
+              },
+              "sp": 10
+            }
+          ]
+        },
+        {
+          "id": "31C:Mari_Satsuki:009",
+          "imgId": "009",
+          "names": {
+            "zh-TW": "顫慄的護士鈴",
+            "jp": "戦慄のナースコール",
+            "zh-CN": "颤栗的护士铃",
+            "zh-CN-CN": "颤栗的护士铃"
+          },
+          "skills": [
+            {
+              "id": "31C:Mari_Satsuki:009:s0",
+              "names": {
+                "zh-TW": "恐怖的打針時間♪",
+                "jp": "恐怖のお注射タイム♪",
+                "zh-CN": "恐怖的打针时间♪",
+                "zh-CN-CN": "恐怖的打针时间♪"
+              },
+              "sp": 10
+            }
+          ]
         }
-      }
-    },
-    "passive skill": {
-      "暗中支援者": {
-        "value": "暗中支援者",
-        "names": { "zh-TW": "暗中支援者", "jp": "影のサポーター", "zh-CN": "暗中支援者", "zh-CN-CN": "幕后英雄" }
-      },
-      "顧客開心日": {
-        "value": "顧客開心日",
-        "names": { "zh-TW": "顧客開心日", "jp": "お客様ハッピーデー", "zh-CN": "顾客开心日", "zh-CN-CN": "顾客开心日" }
-      }
+      ]
     }
-  }
+  ]
 }

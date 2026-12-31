@@ -1,100 +1,137 @@
 {
-  "七瀨 七海": {
-    "value": "七瀨 七海",
-    "names": { "zh-TW": "七瀨 七海", "jp": "七瀬 七海", "zh-CN": "七濑 七海", "zh-CN-CN": "七濑 七海" },
-    "english name": "NNanase",
-    "style": {
-      "天使危機": {
-        "value": "天使危機",
-        "names": { "zh-TW": "天使危機", "jp": "エンジェルクライシス", "zh-CN": "天使危机", "zh-CN-CN": "天使危机" },
-        "id": "001"
+  "squad": "Command",
+  "characters": [
+    {
+      "id": "Command:NNanase",
+      "folder": "NNanase",
+      "names": {
+        "zh-TW": "七瀨 七海",
+        "jp": "七瀬 七海",
+        "zh-CN": "七濑 七海",
+        "zh-CN-CN": "七濑 七海"
       },
-      "約定在晨曦的彼端": {
-        "value": "約定在晨曦的彼端",
-        "names": {
-          "zh-TW": "約定在晨曦的彼端",
-          "jp": "約束は暁の彼方で",
-          "zh-CN": "约定在晨曦的彼端",
-          "zh-CN-CN": "约定在晨曦的彼端"
-        },
-        "id": "002"
-      }
-    },
-    "skill": {
-      "common": {
-        "音速增強": {
-          "value": "音速增強",
-          "names": { "zh-TW": "音速增強", "jp": "ソニックブースト", "zh-CN": "音速增强", "zh-CN-CN": "音速增幅" },
+      "skills": [
+        {
+          "id": "Command:NNanase:c0",
+          "names": {
+            "zh-TW": "音速增強",
+            "jp": "ソニックブースト",
+            "zh-CN": "音速增强",
+            "zh-CN-CN": "音速增幅"
+          },
           "sp": 7
         },
-        "霓虹爆裂": {
-          "value": "霓虹爆裂",
-          "names": { "zh-TW": "霓虹爆裂", "jp": "ネオンバースト", "zh-CN": "霓虹爆裂", "zh-CN-CN": "霓虹爆裂" },
+        {
+          "id": "Command:NNanase:c1",
+          "names": {
+            "zh-TW": "霓虹爆裂",
+            "jp": "ネオンバースト",
+            "zh-CN": "霓虹爆裂",
+            "zh-CN-CN": "霓虹爆裂"
+          },
           "sp": 7
         },
-        "新星肅清": {
-          "value": "新星肅清",
-          "names": { "zh-TW": "新星肅清", "jp": "ノヴァエリミネーション", "zh-CN": "新星肃清", "zh-CN-CN": "新星消除" },
+        {
+          "id": "Command:NNanase:c2",
+          "names": {
+            "zh-TW": "新星肅清",
+            "jp": "ノヴァエリミネーション",
+            "zh-CN": "新星肃清",
+            "zh-CN-CN": "新星消除"
+          },
           "sp": 7
         }
-      },
-      "約定在晨曦的彼端": {
-        "深藏的心意": {
-          "value": "深藏的心意",
-          "names": { "zh-TW": "深藏的心意", "jp": "宿る想い", "zh-CN": "深藏的心意", "zh-CN-CN": "深藏的心意" },
-          "sp": 8
-        },
-        "祈禱之花, 託付風中": {
-          "value": "祈禱之花,託付風中",
+      ],
+      "passives": [
+        {
+          "id": "Command:NNanase:p0",
           "names": {
-            "zh-TW": "祈禱之花,託付風中",
-            "jp": "祈りの花、風に託して",
-            "zh-CN": "祈祷之花,托付风中",
-            "zh-CN-CN": "祈祷之花，托付于风"
-          },
-          "sp": 0
-        },
-        "command action": {
-          "指揮行動": {
-            "value": "指揮行動",
-            "names": { "zh-TW": "指揮行動", "jp": "指揮行動", "zh-CN": "指挥行动", "zh-CN-CN": "指挥行动" },
-            "sp": 0
+            "zh-TW": "盛放的花朵",
+            "jp": "咲き誇る花",
+            "zh-CN": "盛放的花朵",
+            "zh-CN-CN": "盛开的鲜花"
           }
         }
-      }
-    },
-    "passive skill": {
-      "盛放的花朵": {
-        "value": "盛放的花朵",
-        "names": { "zh-TW": "盛放的花朵", "jp": "咲き誇る花", "zh-CN": "盛放的花朵", "zh-CN-CN": "盛开的鲜花" }
-      }
-    }
-  },
-  "手塚": {
-    "value": "手塚",
-    "names": { "zh-TW": "手塚", "jp": "手塚 咲", "zh-CN": "手冢", "zh-CN-CN": "手冢" },
-    "english name": "STezuka",
-    "style": {
-      "希望的晨曦": {
-        "value": "希望的晨曦",
-        "names": {
-          "zh-TW": "希望的晨曦",
-          "jp": "希望の暁",
-          "zh-CN": "希望的晨曦",
-          "zh-CN-CN": "希望的晨曦"
+      ],
+      "styles": [
+        {
+          "id": "Command:NNanase:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "天使危機",
+            "jp": "エンジェルクライシス",
+            "zh-CN": "天使危机",
+            "zh-CN-CN": "天使危机"
+          }
         },
-        "id": "001"
-      }
+        {
+          "id": "Command:NNanase:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "約定在晨曦的彼端",
+            "jp": "約束は暁の彼方で",
+            "zh-CN": "约定在晨曦的彼端",
+            "zh-CN-CN": "约定在晨曦的彼端"
+          },
+          "skills": [
+            {
+              "id": "Command:NNanase:002:s0",
+              "names": {
+                "zh-TW": "深藏的心意",
+                "jp": "宿る想い",
+                "zh-CN": "深藏的心意",
+                "zh-CN-CN": "深藏的心意"
+              },
+              "sp": 8
+            },
+            {
+              "id": "Command:NNanase:002:s1",
+              "names": {
+                "zh-TW": "祈禱之花,託付風中",
+                "jp": "祈りの花、風に託して",
+                "zh-CN": "祈祷之花,托付风中",
+                "zh-CN-CN": "祈祷之花，托付于风"
+              },
+              "sp": 0
+            }
+          ],
+          "commandActions": [
+            {
+              "id": "Command:NNanase:002:cmd0",
+              "names": {
+                "zh-TW": "指揮行動",
+                "jp": "指揮行動",
+                "zh-CN": "指挥行动",
+                "zh-CN-CN": "指挥行动"
+              },
+              "sp": 0
+            }
+          ]
+        }
+      ]
     },
-    "skill": {
-      "common": {
-        "重點突破": {
-          "value": "重點突破",
-          "names": { "zh-TW": "重點突破", "jp": "一点突破", "zh-CN": "重点突破", "zh-CN-CN": "一点突破" },
+    {
+      "id": "Command:STezuka",
+      "folder": "STezuka",
+      "names": {
+        "zh-TW": "手塚",
+        "jp": "手塚 咲",
+        "zh-CN": "手冢",
+        "zh-CN-CN": "手冢"
+      },
+      "skills": [
+        {
+          "id": "Command:STezuka:c0",
+          "names": {
+            "zh-TW": "重點突破",
+            "jp": "一点突破",
+            "zh-CN": "重点突破",
+            "zh-CN-CN": "一点突破"
+          },
           "sp": 10
         },
-        "三槍狂襲": {
-          "value": "三槍狂襲",
+        {
+          "id": "Command:STezuka:c1",
           "names": {
             "zh-TW": "三槍狂襲",
             "jp": "トリニティ・ブレイジング",
@@ -103,19 +140,43 @@
           },
           "sp": "ALL"
         }
-      },
-      "希望的晨曦": {
-        "鬼神化": {
-          "value": "鬼神化",
-          "names": { "zh-TW": "鬼神化", "jp": "鬼神化", "zh-CN": "鬼神化", "zh-CN-CN": "鬼神化" },
-          "sp": 0
-        },
-        "凌霄的鐵鎚": {
-          "value": "凌霄的鐵鎚",
-          "names": { "zh-TW": "凌霄的鐵鎚", "jp": "天駆の鉄槌", "zh-CN": "凌霄的铁锤", "zh-CN-CN": "凌空铁锤" },
-          "sp": 12
+      ],
+      "styles": [
+        {
+          "id": "Command:STezuka:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "希望的晨曦",
+            "jp": "希望の暁",
+            "zh-CN": "希望的晨曦",
+            "zh-CN-CN": "希望的晨曦"
+          },
+          "skills": [
+            {
+              "id": "Command:STezuka:001:s0",
+              "names": {
+                "zh-TW": "凌霄的鐵鎚",
+                "jp": "天駆の鉄槌",
+                "zh-CN": "凌霄的铁锤",
+                "zh-CN-CN": "凌空铁锤"
+              },
+              "sp": 12
+            }
+          ],
+          "states": [
+            {
+              "id": "Command:STezuka:001:st0",
+              "names": {
+                "zh-TW": "鬼神化",
+                "jp": "鬼神化",
+                "zh-CN": "鬼神化",
+                "zh-CN-CN": "鬼神化"
+              },
+              "sp": 0
+            }
+          ]
         }
-      }
+      ]
     }
-  }
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["vue", "unicorn", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "import/no-unassigned-import": "off",
+    "unicorn/no-null": "off",
+    "unicorn/prefer-query-selector": "off"
+  },
+  "ignorePatterns": ["dist/**", "node_modules/**", "src/assets/fonts/**", "scripts/**"]
+}

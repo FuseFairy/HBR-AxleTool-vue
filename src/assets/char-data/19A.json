@@ -1,61 +1,92 @@
 {
-  "成瀨 光": {
-    "value": "成瀨 光",
-    "names": { "zh-TW": "成瀨 光", "jp": "成瀬 ヒカリ", "zh-CN": "成濑 光", "zh-CN-CN": "成濑 光" },
-    "english name": "Hikari_Naruse",
-    "style": {
-      "泰然自若的獵人": {
-        "value": "泰然自若的獵人",
-        "names": {
-          "zh-TW": "泰然自若的獵人",
-          "jp": "泰然たる狩人",
-          "zh-CN": "泰然自若的猎人",
-          "zh-CN-CN": "泰然自若的猎人"
-        },
-        "id": "001"
-      }
-    },
-    "skill": {
-      "common": {
-        "技術射擊": {
-          "value": "技術射擊",
-          "names": { "zh-TW": "技術射擊", "jp": "テクニカルショット", "zh-CN": "技术射击", "zh-CN-CN": "技术射击" },
+  "squad": "19A",
+  "characters": [
+    {
+      "id": "19A:Hikari_Naruse",
+      "folder": "Hikari_Naruse",
+      "names": {
+        "zh-TW": "成瀨 光",
+        "jp": "成瀬 ヒカリ",
+        "zh-CN": "成濑 光",
+        "zh-CN-CN": "成濑 光"
+      },
+      "skills": [
+        {
+          "id": "19A:Hikari_Naruse:c0",
+          "names": {
+            "zh-TW": "技術射擊",
+            "jp": "テクニカルショット",
+            "zh-CN": "技术射击",
+            "zh-CN-CN": "技术射击"
+          },
           "sp": 11
         }
-      },
-      "泰然自若的獵人": {
-        "沉侵-雷": {
-          "value": "沉侵-雷",
-          "names": { "zh-TW": "沉侵-雷", "jp": "没入-雷", "zh-CN": "沉侵-雷", "zh-CN-CN": "沉侵-雷" },
-          "sp": 0
-        },
-        "沉侵-光": {
-          "value": "沉侵-光",
-          "names": { "zh-TW": "沉侵-光", "jp": "没入-光", "zh-CN": "沉侵-光", "zh-CN-CN": "沉侵-光" },
-          "sp": 0
-        },
-        "沉侵-闇": {
-          "value": "沉侵-闇",
-          "names": { "zh-TW": "沉侵-闇", "jp": "没入-闇", "zh-CN": "沉侵-闇", "zh-CN-CN": "沉侵-闇" },
-          "sp": 0
-        },
-        "虛心‧百步穿楊": {
-          "value": "虛心‧百步穿楊",
+      ],
+      "passives": [
+        {
+          "id": "19A:Hikari_Naruse:p0",
           "names": {
-            "zh-TW": "虛心‧百步穿楊",
-            "jp": "虚心・百歩穿楊",
-            "zh-CN": "虚心·百步穿杨",
-            "zh-CN-CN": "虚心·百步穿杨"
-          },
-          "sp": 13
+            "zh-TW": "求生戰略",
+            "jp": "サバイブストラテジー",
+            "zh-CN": "求生战略",
+            "zh-CN-CN": "求生战略"
+          }
         }
-      }
-    },
-    "passive skill": {
-      "求生戰略": {
-        "value": "求生戰略",
-        "names": { "zh-TW": "求生戰略", "jp": "サバイブストラテジー", "zh-CN": "求生战略", "zh-CN-CN": "求生战略" }
-      }
+      ],
+      "styles": [
+        {
+          "id": "19A:Hikari_Naruse:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "泰然自若的獵人",
+            "jp": "泰然たる狩人",
+            "zh-CN": "泰然自若的猎人",
+            "zh-CN-CN": "泰然自若的猎人"
+          },
+          "skills": [
+            {
+              "id": "19A:Hikari_Naruse:001:s0",
+              "names": {
+                "zh-TW": "沉侵-雷",
+                "jp": "没入-雷",
+                "zh-CN": "沉侵-雷",
+                "zh-CN-CN": "沉侵-雷"
+              },
+              "sp": 0
+            },
+            {
+              "id": "19A:Hikari_Naruse:001:s1",
+              "names": {
+                "zh-TW": "沉侵-光",
+                "jp": "没入-光",
+                "zh-CN": "沉侵-光",
+                "zh-CN-CN": "沉侵-光"
+              },
+              "sp": 0
+            },
+            {
+              "id": "19A:Hikari_Naruse:001:s2",
+              "names": {
+                "zh-TW": "沉侵-闇",
+                "jp": "没入-闇",
+                "zh-CN": "沉侵-闇",
+                "zh-CN-CN": "沉侵-闇"
+              },
+              "sp": 0
+            },
+            {
+              "id": "19A:Hikari_Naruse:001:s3",
+              "names": {
+                "zh-TW": "虛心‧百步穿楊",
+                "jp": "虚心・百歩穿楊",
+                "zh-CN": "虚心·百步穿杨",
+                "zh-CN-CN": "虚心·百步穿杨"
+              },
+              "sp": 13
+            }
+          ]
+        }
+      ]
     }
-  }
+  ]
 }

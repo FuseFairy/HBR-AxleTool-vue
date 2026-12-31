@@ -1,105 +1,205 @@
 {
-  "defaultCommandSkill": [
+  "commandActions": [
     {
-      "value": "普攻",
-      "names": { "zh-TW": "普通攻擊", "jp": "通常攻撃", "zh-CN": "普通攻击", "zh-CN-CN": "通常攻击" },
+      "id": "common:cmd:normal_attack",
+      "names": {
+        "zh-TW": "普通攻擊",
+        "jp": "通常攻撃",
+        "zh-CN": "普通攻击",
+        "zh-CN-CN": "通常攻击"
+      },
       "sp": 0
     }
   ],
-  "defaultPassiveSkill": [
+  "passives": [
     {
-      "value": "防禦增強",
-      "names": { "zh-TW": "防禦增強", "jp": "ディフェンスブースト", "zh-CN": "防御增强", "zh-CN-CN": "防御提升" }
+      "id": "common:passive:defense_boost",
+      "names": {
+        "zh-TW": "防禦增強",
+        "jp": "ディフェンスブースト",
+        "zh-CN": "防御增强",
+        "zh-CN-CN": "防御提升"
+      }
     },
     {
-      "value": "傷害值限制",
-      "names": { "zh-TW": "傷害值限制", "jp": "ダメージリミッター", "zh-CN": "伤害值限制", "zh-CN-CN": "伤害值限制" }
+      "id": "common:passive:damage_limit",
+      "names": {
+        "zh-TW": "傷害值限制",
+        "jp": "ダメージリミッター",
+        "zh-CN": "伤害值限制",
+        "zh-CN-CN": "伤害值限制"
+      }
     }
   ],
-  "defaultSkills": [
+  "skills": [
     {
-      "value": "批判性思考",
-      "names": { "zh-TW": "批判性思考", "jp": "クリティカルシンキング", "zh-CN": "批判性思考", "zh-CN-CN": "暴击冥想" },
+      "id": "common:skill:0",
+      "names": {
+        "zh-TW": "批判性思考",
+        "jp": "クリティカルシンキング",
+        "zh-CN": "批判性思考",
+        "zh-CN-CN": "暴击冥想"
+      },
       "sp": 5
     },
     {
-      "value": "修復之光",
-      "names": { "zh-TW": "修復之光", "jp": "リペアライト", "zh-CN": "修复之光", "zh-CN-CN": "修缮之光" },
+      "id": "common:skill:1",
+      "names": {
+        "zh-TW": "修復之光",
+        "jp": "リペアライト",
+        "zh-CN": "修复之光",
+        "zh-CN-CN": "修缮之光"
+      },
       "sp": 9
     },
     {
-      "value": "DRIVE增幅",
-      "names": { "zh-TW": "DRIVE增幅", "jp": "ドライブゲイン", "zh-CN": "DRIVE增幅", "zh-CN-CN": "驱动增益" },
+      "id": "common:skill:2",
+      "names": {
+        "zh-TW": "DRIVE增幅",
+        "jp": "ドライブゲイン",
+        "zh-CN": "DRIVE增幅",
+        "zh-CN-CN": "驱动增益"
+      },
       "sp": 6
     },
     {
-      "value": "防護罩",
-      "names": { "zh-TW": "防護罩", "jp": "プロテクション", "zh-CN": "防护罩", "zh-CN-CN": "保护" },
+      "id": "common:skill:3",
+      "names": {
+        "zh-TW": "防護罩",
+        "jp": "プロテクション",
+        "zh-CN": "防护罩",
+        "zh-CN-CN": "保护"
+      },
       "sp": 0
     },
     {
-      "value": "進攻上升",
-      "names": { "zh-TW": "進攻上升", "jp": "アタックライズ", "zh-CN": "进攻上升", "zh-CN-CN": "攻击增进" },
+      "id": "common:skill:4",
+      "names": {
+        "zh-TW": "進攻上升",
+        "jp": "アタックライズ",
+        "zh-CN": "进攻上升",
+        "zh-CN-CN": "攻击增进"
+      },
       "sp": 4
     },
     {
-      "value": "專注力",
-      "names": { "zh-TW": "專注力", "jp": "コンセントレーション", "zh-CN": "专注力", "zh-CN-CN": "专注" },
+      "id": "common:skill:5",
+      "names": {
+        "zh-TW": "專注力",
+        "jp": "コンセントレーション",
+        "zh-CN": "专注力",
+        "zh-CN-CN": "专注"
+      },
       "sp": 4
     },
     {
-      "value": "重點保養",
-      "names": { "zh-TW": "重點保養", "jp": "ポイントケア", "zh-CN": "重点保养", "zh-CN-CN": "点数援助" },
+      "id": "common:skill:6",
+      "names": {
+        "zh-TW": "重點保養",
+        "jp": "ポイントケア",
+        "zh-CN": "重点保养",
+        "zh-CN-CN": "点数援助"
+      },
       "sp": 1
     },
     {
-      "value": "自我療癒",
-      "names": { "zh-TW": "自我療癒", "jp": "セルフエイド", "zh-CN": "自我疗愈", "zh-CN-CN": "自我复原" },
+      "id": "common:skill:7",
+      "names": {
+        "zh-TW": "自我療癒",
+        "jp": "セルフエイド",
+        "zh-CN": "自我疗愈",
+        "zh-CN-CN": "自我复原"
+      },
       "sp": 4
     },
     {
-      "value": "軟化",
-      "names": { "zh-TW": "軟化", "jp": "ソフニング", "zh-CN": "软化", "zh-CN-CN": "软体化" },
+      "id": "common:skill:8",
+      "names": {
+        "zh-TW": "軟化",
+        "jp": "ソフニング",
+        "zh-CN": "软化",
+        "zh-CN-CN": "软体化"
+      },
       "sp": 9
     },
     {
-      "value": "衰減之力",
-      "names": { "zh-TW": "衰減之力", "jp": "ウィークンパワー", "zh-CN": "衰减之力", "zh-CN-CN": "衰灭之力" },
+      "id": "common:skill:9",
+      "names": {
+        "zh-TW": "衰減之力",
+        "jp": "ウィークンパワー",
+        "zh-CN": "衰减之力",
+        "zh-CN-CN": "衰灭之力"
+      },
       "sp": 6
     },
     {
-      "value": "火焰重力子",
-      "names": { "zh-TW": "火焰重力子", "jp": "ファイアグラビトン", "zh-CN": "火焰重力子", "zh-CN-CN": "火焰重力子" },
+      "id": "common:skill:10",
+      "names": {
+        "zh-TW": "火焰重力子",
+        "jp": "ファイアグラビトン",
+        "zh-CN": "火焰重力子",
+        "zh-CN-CN": "火焰重力子"
+      },
       "sp": 6
     },
     {
-      "value": "雷霆重力子",
-      "names": { "zh-TW": "雷霆重力子", "jp": "サンダーグラビトン", "zh-CN": "雷霆重力子", "zh-CN-CN": "雷电重力子" },
+      "id": "common:skill:11",
+      "names": {
+        "zh-TW": "雷霆重力子",
+        "jp": "サンダーグラビトン",
+        "zh-CN": "雷霆重力子",
+        "zh-CN-CN": "雷电重力子"
+      },
       "sp": 6
     },
     {
-      "value": "暗黑重力子",
-      "names": { "zh-TW": "暗黑重力子", "jp": "ダークグラビトン", "zh-CN": "暗黑重力子", "zh-CN-CN": "暗黑重力子" },
+      "id": "common:skill:12",
+      "names": {
+        "zh-TW": "暗黑重力子",
+        "jp": "ダークグラビトン",
+        "zh-CN": "暗黑重力子",
+        "zh-CN-CN": "暗黑重力子"
+      },
       "sp": 6
     },
     {
-      "value": "光明重力子",
-      "names": { "zh-TW": "光明重力子", "jp": "ライトグラビトン", "zh-CN": "光明重力子", "zh-CN-CN": "明光重力子" },
+      "id": "common:skill:13",
+      "names": {
+        "zh-TW": "光明重力子",
+        "jp": "ライトグラビトン",
+        "zh-CN": "光明重力子",
+        "zh-CN-CN": "明光重力子"
+      },
       "sp": 6
     },
     {
-      "value": "寒冰重力子",
-      "names": { "zh-TW": "寒冰重力子", "jp": "アイスグラビトン", "zh-CN": "寒冰重力子", "zh-CN-CN": "冰霜重力子" },
+      "id": "common:skill:14",
+      "names": {
+        "zh-TW": "寒冰重力子",
+        "jp": "アイスグラビトン",
+        "zh-CN": "寒冰重力子",
+        "zh-CN-CN": "冰霜重力子"
+      },
       "sp": 6
     },
     {
-      "value": "蓄力注入",
-      "names": { "zh-TW": "蓄力注入", "jp": "チャージインジェクション", "zh-CN": "蓄力注入", "zh-CN-CN": "充能注入" },
+      "id": "common:skill:15",
+      "names": {
+        "zh-TW": "蓄力注入",
+        "jp": "チャージインジェクション",
+        "zh-CN": "蓄力注入",
+        "zh-CN-CN": "充能注入"
+      },
       "sp": 5
     },
     {
-      "value": "振奮",
-      "names": { "zh-TW": "振奮", "jp": "チアーアップ", "zh-CN": "振奋", "zh-CN-CN": "加油助威" },
+      "id": "common:skill:16",
+      "names": {
+        "zh-TW": "振奮",
+        "jp": "チアーアップ",
+        "zh-CN": "振奋",
+        "zh-CN-CN": "加油助威"
+      },
       "sp": 6
     }
   ]

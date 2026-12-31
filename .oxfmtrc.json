@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 110,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "vueIndentScriptAndStyle": false,
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "package-lock.json",
+    "src/assets/fonts/**",
+    "src/assets/char-data/**"
+  ]
+}

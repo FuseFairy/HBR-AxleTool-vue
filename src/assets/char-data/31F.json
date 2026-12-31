@@ -1,369 +1,448 @@
 {
-  "柳 美音": {
-    "value": "柳 美音",
-    "names": { "zh-TW": "柳 美音", "jp": "柳 美音", "zh-CN": "柳 美音", "zh-CN-CN": "柳 美音" },
-    "english name": "Mion_Yanagi",
-    "style": {
-      "皇室級管家": {
-        "value": "皇室級管家",
-        "names": { "zh-TW": "皇室級管家", "jp": "ロイヤルバトラー", "zh-CN": "皇室级管家", "zh-CN-CN": "皇室管家" },
-        "id": "001"
+  "squad": "31F",
+  "characters": [
+    {
+      "id": "31F:Mion_Yanagi",
+      "folder": "Mion_Yanagi",
+      "names": {
+        "zh-TW": "柳 美音",
+        "jp": "柳 美音",
+        "zh-CN": "柳 美音",
+        "zh-CN-CN": "柳 美音"
       },
-      "滅私奉公的誠信": {
-        "value": "滅私奉公的誠信",
-        "names": {
-          "zh-TW": "滅私奉公的誠信",
-          "jp": "滅私奉公のトラスト",
-          "zh-CN": "灭私奉公的诚信",
-          "zh-CN-CN": "灭私奉公的信任"
-        },
-        "id": "002"
-      },
-      "管家的素養": {
-        "value": "管家的素養",
-        "names": { "zh-TW": "管家的素養", "jp": "執事の嗜み", "zh-CN": "管家的素养", "zh-CN-CN": "身为管家的素养" },
-        "id": "003"
-      },
-      "Wild Rose": {
-        "value": "Wild Rose",
-        "names": { "zh-TW": "Wild Rose", "jp": "Wild Rose", "zh-CN": "Wild Rose", "zh-CN-CN": "Wild Rose" },
-        "id": "004"
-      },
-      "夜風中的Chill Time": {
-        "value": "夜風中的Chill Time",
-        "names": {
-          "zh-TW": "夜風中的Chill Time",
-          "jp": "夜風のChill Time",
-          "zh-CN": "夜风中的Chill Time",
-          "zh-CN-CN": "深夜疾风拂面时"
-        },
-        "id": "005"
-      },
-      "夜晚的香氣，薔薇的音調": {
-        "value": "夜晚的香氣，薔薇的音調",
-        "names": {
-          "zh-TW": "夜晚的香氣，薔薇的音調",
-          "jp": "夜の香り、薔薇の調べ",
-          "zh-CN": "夜晚的香气，蔷薇的音调",
-          "zh-CN-CN": "夜晚的香气，蔷薇的韵律"
-        },
-        "id": "006"
-      }
-    },
-    "skill": {
-      "common": {
-        "回復": {
-          "value": "回復",
-          "names": { "zh-TW": "回復", "jp": "リカバー", "zh-CN": "回复", "zh-CN-CN": "恢复" },
+      "skills": [
+        {
+          "id": "31F:Mion_Yanagi:c0",
+          "names": {
+            "zh-TW": "回復",
+            "jp": "リカバー",
+            "zh-CN": "回复",
+            "zh-CN-CN": "恢复"
+          },
           "sp": 5
         },
-        "華麗的掃除": {
-          "value": "華麗的掃除",
-          "names": { "zh-TW": "華麗的掃除", "jp": "華麗なる清掃", "zh-CN": "华丽的扫除", "zh-CN-CN": "华丽清扫" },
+        {
+          "id": "31F:Mion_Yanagi:c1",
+          "names": {
+            "zh-TW": "華麗的掃除",
+            "jp": "華麗なる清掃",
+            "zh-CN": "华丽的扫除",
+            "zh-CN-CN": "华丽清扫"
+          },
           "sp": 6
         },
-        "飽和回復": {
-          "value": "飽和回復",
-          "names": { "zh-TW": "飽和回復", "jp": "フィルリカバー", "zh-CN": "饱和回复", "zh-CN-CN": "饱和恢复" },
+        {
+          "id": "31F:Mion_Yanagi:c2",
+          "names": {
+            "zh-TW": "飽和回復",
+            "jp": "フィルリカバー",
+            "zh-CN": "饱和回复",
+            "zh-CN-CN": "饱和恢复"
+          },
           "sp": 8
         },
-        "優雅殼層": {
-          "value": "優雅殼層",
-          "names": { "zh-TW": "優雅殼層", "jp": "エレガンス・シェル", "zh-CN": "优雅壳层", "zh-CN-CN": "高雅屏障" },
+        {
+          "id": "31F:Mion_Yanagi:c3",
+          "names": {
+            "zh-TW": "優雅殼層",
+            "jp": "エレガンス・シェル",
+            "zh-CN": "优雅壳层",
+            "zh-CN-CN": "高雅屏障"
+          },
           "sp": 11
         },
-        "優雅殼層+": {
-          "value": "優雅殼層+",
-          "names": { "zh-TW": "優雅殼層+", "jp": "エレガンス・シェル+", "zh-CN": "优雅壳层+", "zh-CN-CN": "高雅屏障+" },
+        {
+          "id": "31F:Mion_Yanagi:c4",
+          "names": {
+            "zh-TW": "優雅殼層+",
+            "jp": "エレガンス・シェル+",
+            "zh-CN": "优雅壳层+",
+            "zh-CN-CN": "高雅屏障+"
+          },
           "sp": 11
         },
-        "排氣聲浪": {
-          "value": "排氣聲浪",
-          "names": { "zh-TW": "排氣聲浪", "jp": "エキゾーストノート", "zh-CN": "排气声浪", "zh-CN-CN": "排气声浪" },
+        {
+          "id": "31F:Mion_Yanagi:c5",
+          "names": {
+            "zh-TW": "排氣聲浪",
+            "jp": "エキゾーストノート",
+            "zh-CN": "排气声浪",
+            "zh-CN-CN": "排气声浪"
+          },
           "sp": 10
         },
-        "每日檢修": {
-          "value": "每日檢修",
-          "names": { "zh-TW": "每日檢修", "jp": "日々のメンテナンス", "zh-CN": "每日检修", "zh-CN-CN": "日常维护" },
+        {
+          "id": "31F:Mion_Yanagi:c6",
+          "names": {
+            "zh-TW": "每日檢修",
+            "jp": "日々のメンテナンス",
+            "zh-CN": "每日检修",
+            "zh-CN-CN": "日常维护"
+          },
           "sp": 6
         },
-        "柳眉到主": {
-          "value": "柳眉到主",
-          "names": { "zh-TW": "柳眉到主", "jp": "柳眉到主", "zh-CN": "柳眉到主", "zh-CN-CN": "柳眉倒竖" },
+        {
+          "id": "31F:Mion_Yanagi:c7",
+          "names": {
+            "zh-TW": "柳眉到主",
+            "jp": "柳眉到主",
+            "zh-CN": "柳眉到主",
+            "zh-CN-CN": "柳眉倒竖"
+          },
           "sp": 0
         }
-      },
-      "夜風中的Chill Time": {
-        "遠光燈飾": {
-          "value": "遠光燈飾",
+      ],
+      "styles": [
+        {
+          "id": "31F:Mion_Yanagi:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "遠光燈飾",
-            "jp": "ハイビーム・イルミネーション",
-            "zh-CN": "远光灯饰",
-            "zh-CN-CN": "远光灯饰"
+            "zh-TW": "皇室級管家",
+            "jp": "ロイヤルバトラー",
+            "zh-CN": "皇室级管家",
+            "zh-CN-CN": "皇室管家"
+          }
+        },
+        {
+          "id": "31F:Mion_Yanagi:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "滅私奉公的誠信",
+            "jp": "滅私奉公のトラスト",
+            "zh-CN": "灭私奉公的诚信",
+            "zh-CN-CN": "灭私奉公的信任"
+          }
+        },
+        {
+          "id": "31F:Mion_Yanagi:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "管家的素養",
+            "jp": "執事の嗜み",
+            "zh-CN": "管家的素养",
+            "zh-CN-CN": "身为管家的素养"
+          }
+        },
+        {
+          "id": "31F:Mion_Yanagi:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "Wild Rose",
+            "jp": "Wild Rose",
+            "zh-CN": "Wild Rose",
+            "zh-CN-CN": "Wild Rose"
+          }
+        },
+        {
+          "id": "31F:Mion_Yanagi:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "夜風中的Chill Time",
+            "jp": "夜風のChill Time",
+            "zh-CN": "夜风中的Chill Time",
+            "zh-CN-CN": "深夜疾风拂面时"
           },
-          "sp": 11
+          "skills": [
+            {
+              "id": "31F:Mion_Yanagi:005:s0",
+              "names": {
+                "zh-TW": "遠光燈飾",
+                "jp": "ハイビーム・イルミネーション",
+                "zh-CN": "远光灯饰",
+                "zh-CN-CN": "远光灯饰"
+              },
+              "sp": 11
+            }
+          ]
+        },
+        {
+          "id": "31F:Mion_Yanagi:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "夜晚的香氣，薔薇的音調",
+            "jp": "夜の香り、薔薇の調べ",
+            "zh-CN": "夜晚的香气，蔷薇的音调",
+            "zh-CN-CN": "夜晚的香气，蔷薇的韵律"
+          },
+          "skills": [
+            {
+              "id": "31F:Mion_Yanagi:006:s0",
+              "names": {
+                "zh-TW": "伊甸園",
+                "jp": "ガーデン·オブ·エデン",
+                "zh-CN": "伊甸园",
+                "zh-CN-CN": "伊甸园"
+              },
+              "sp": 18
+            }
+          ],
+          "commandActions": [
+            {
+              "id": "31F:Mion_Yanagi:006:cmd0",
+              "names": {
+                "zh-TW": "指揮行動",
+                "jp": "指揮行動",
+                "zh-CN": "指挥行动",
+                "zh-CN-CN": "指挥行动"
+              },
+              "sp": 0
+            }
+          ],
+          "passives": [
+            {
+              "id": "31F:Mion_Yanagi:006:p0",
+              "names": {
+                "zh-TW": "深紅芳香",
+                "jp": "ルビー·パフューム",
+                "zh-CN": "深红芳香",
+                "zh-CN-CN": "红宝石香水"
+              }
+            }
+          ]
         }
-      },
-      "夜晚的香氣，薔薇的音調": {
-        "玫瑰之夜": {
-          "value": "伊甸園",
-          "names": { "zh-TW": "伊甸園", "jp": "ガーデン·オブ·エデン", "zh-CN": "伊甸园", "zh-CN-CN": "伊甸园" },
-          "sp": 18
-        },
-        "command action": {
-          "指揮行動": {
-            "value": "指揮行動",
-            "names": { "zh-TW": "指揮行動", "jp": "指揮行動", "zh-CN": "指挥行动", "zh-CN-CN": "指挥行动" },
-            "sp": 0
-          }
-        },
-        "passive skill": {
-          "深紅芳香": {
-            "value": "深紅芳香",
-            "names": { "zh-TW": "深紅芳香", "jp": "ルビー·パフューム", "zh-CN": "深红芳香", "zh-CN-CN": "红宝石香水" }
-          }
-        }
-      }
+      ]
     },
-    "passive skill": {}
-  },
-  "丸山 奏多": {
-    "value": "丸山 奏多",
-    "names": { "zh-TW": "丸山 奏多", "jp": "丸山 奏多", "zh-CN": "丸山 奏多", "zh-CN-CN": "丸山 奏多" },
-    "english name": "Kanata_Maruyama",
-    "style": {
-      "小巧高尚": {
-        "value": "小巧高尚",
-        "names": { "zh-TW": "小巧高尚", "jp": "リトルハイセンス", "zh-CN": "小巧高尚", "zh-CN-CN": "小小高品位" },
-        "id": "001"
+    {
+      "id": "31F:Kanata_Maruyama",
+      "folder": "Kanata_Maruyama",
+      "names": {
+        "zh-TW": "丸山 奏多",
+        "jp": "丸山 奏多",
+        "zh-CN": "丸山 奏多",
+        "zh-CN-CN": "丸山 奏多"
       },
-      "端麗的大小姐": {
-        "value": "端麗的大小姐",
-        "names": { "zh-TW": "端麗的大小姐", "jp": "お嬢様は端麗", "zh-CN": "端丽的大小姐", "zh-CN-CN": "端庄大小姐" },
-        "id": "002"
-      },
-      "林間隙光的庭院": {
-        "value": "林間隙光的庭院",
-        "names": {
-          "zh-TW": "林間隙光的庭院",
-          "jp": "木漏れ日の庭",
-          "zh-CN": "林间隙光的庭院",
-          "zh-CN-CN": "树隙阳光下的庭院"
-        },
-        "id": "003"
-      },
-      "將死是敗北的滋味": {
-        "value": "將死是敗北的滋味",
-        "names": {
-          "zh-TW": "將死是敗北的滋味",
-          "jp": "チェックメイトは敗北の味",
-          "zh-CN": "将死是败北的滋味",
-          "zh-CN-CN": "将死是败北的滋味"
-        },
-        "id": "006"
-      },
-      "持續進化的感知能力": {
-        "value": "持續進化的感知能力",
-        "names": {
-          "zh-TW": "持續進化的感知能力",
-          "jp": "エボリューションな感受性",
-          "zh-CN": "持续进化的感知能力",
-          "zh-CN-CN": "不断进化的敏感性"
-        },
-        "id": "004"
-      },
-      "微笑綻放": {
-        "value": "微笑綻放",
-        "names": { "zh-TW": "微笑綻放", "jp": "スマイリー・ブルーム", "zh-CN": "微笑绽放", "zh-CN-CN": "微笑绽放" },
-        "id": "005"
-      },
-      "奮起的王者象徵": {
-        "value": "奮起的王者象徵",
-        "names": {
-          "zh-TW": "奮起的王者象徵",
-          "jp": "決起のレガリア",
-          "zh-CN": "奋起的王者象征",
-          "zh-CN-CN": "奋起的王者象征"
-        },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "巨型加農炮": {
-          "value": "巨型加農炮",
-          "names": { "zh-TW": "巨型加農炮", "jp": "ラージ・カノン", "zh-CN": "巨型加农炮", "zh-CN-CN": "巨型加农" },
+      "skills": [
+        {
+          "id": "31F:Kanata_Maruyama:c0",
+          "names": {
+            "zh-TW": "巨型加農炮",
+            "jp": "ラージ・カノン",
+            "zh-CN": "巨型加农炮",
+            "zh-CN-CN": "巨型加农"
+          },
           "sp": 4
         },
-        "暗影洞察力": {
-          "value": "暗影洞察力",
-          "names": { "zh-TW": "暗影洞察力", "jp": "シャドウインサイト", "zh-CN": "暗影洞察力", "zh-CN-CN": "暗影洞悉" },
+        {
+          "id": "31F:Kanata_Maruyama:c1",
+          "names": {
+            "zh-TW": "暗影洞察力",
+            "jp": "シャドウインサイト",
+            "zh-CN": "暗影洞察力",
+            "zh-CN-CN": "暗影洞悉"
+          },
           "sp": 7
         },
-        "主人的職責": {
-          "value": "主人的職責",
-          "names": { "zh-TW": "主人的職責", "jp": "主君の努め", "zh-CN": "主人的职责", "zh-CN-CN": "主人的使命" },
+        {
+          "id": "31F:Kanata_Maruyama:c2",
+          "names": {
+            "zh-TW": "主人的職責",
+            "jp": "主君の努め",
+            "zh-CN": "主人的职责",
+            "zh-CN-CN": "主人的使命"
+          },
           "sp": 7
         },
-        "精巧彈": {
-          "value": "精巧彈",
-          "names": { "zh-TW": "精巧彈", "jp": "ハイセンス・ショット", "zh-CN": "精巧弹", "zh-CN-CN": "高品位射击" },
+        {
+          "id": "31F:Kanata_Maruyama:c3",
+          "names": {
+            "zh-TW": "精巧彈",
+            "jp": "ハイセンス・ショット",
+            "zh-CN": "精巧弹",
+            "zh-CN-CN": "高品位射击"
+          },
           "sp": 6
         },
-        "虛空風暴": {
-          "value": "虛空風暴",
-          "names": { "zh-TW": "虛空風暴", "jp": "ヴォイドストーム", "zh-CN": "虚空风暴", "zh-CN-CN": "虚空风暴" },
+        {
+          "id": "31F:Kanata_Maruyama:c4",
+          "names": {
+            "zh-TW": "虛空風暴",
+            "jp": "ヴォイドストーム",
+            "zh-CN": "虚空风暴",
+            "zh-CN-CN": "虚空风暴"
+          },
           "sp": 13
         },
-        "虛空風暴+": {
-          "value": "虛空風暴+",
-          "names": { "zh-TW": "虛空風暴+", "jp": "ヴォイドストーム+", "zh-CN": "虚空风暴+", "zh-CN-CN": "虚空风暴+" },
+        {
+          "id": "31F:Kanata_Maruyama:c5",
+          "names": {
+            "zh-TW": "虛空風暴+",
+            "jp": "ヴォイドストーム+",
+            "zh-CN": "虚空风暴+",
+            "zh-CN-CN": "虚空风暴+"
+          },
           "sp": 11
         },
-        "春暖花開": {
-          "value": "春暖花開",
-          "names": { "zh-TW": "春暖花開", "jp": "春爛漫", "zh-CN": "春暖花开", "zh-CN-CN": "春花烂漫" },
+        {
+          "id": "31F:Kanata_Maruyama:c6",
+          "names": {
+            "zh-TW": "春暖花開",
+            "jp": "春爛漫",
+            "zh-CN": "春暖花开",
+            "zh-CN-CN": "春花烂漫"
+          },
           "sp": 6
         },
-        "光子子彈": {
-          "value": "光子子彈",
-          "names": { "zh-TW": "光子子彈", "jp": "フォトン・バレット", "zh-CN": "光子子弹", "zh-CN-CN": "光子子弹" },
+        {
+          "id": "31F:Kanata_Maruyama:c7",
+          "names": {
+            "zh-TW": "光子子彈",
+            "jp": "フォトン・バレット",
+            "zh-CN": "光子子弹",
+            "zh-CN-CN": "光子子弹"
+          },
           "sp": 9
         },
-        "勇氣燈火": {
-          "value": "勇氣燈火",
-          "names": { "zh-TW": "勇氣燈火", "jp": "勇気の灯火", "zh-CN": "勇气灯火", "zh-CN-CN": "勇气之灯火" },
-          "sp": 0
-        }
-      },
-      "微笑綻放": {
-        "轉呀轉！咚咚花吹雪": {
-          "value": "轉呀轉！咚咚花吹雪",
+        {
+          "id": "31F:Kanata_Maruyama:c8",
           "names": {
-            "zh-TW": "轉呀轉！咚咚花吹雪",
-            "jp": "回る！ぽんぽこ花吹雪",
-            "zh-CN": "转呀转！咚咚花吹雪",
-            "zh-CN-CN": "旋转吧！咚咚漫天花雨"
-          },
-          "sp": 18
-        }
-      },
-      "奮起的王者象徵": {
-        "王之激勵": {
-          "value": "王之激勵",
-          "names": {
-            "zh-TW": "王之激勵",
-            "jp": "王の激励",
-            "zh-CN": "王之激励",
-            "zh-CN-CN": "王之激励"
+            "zh-TW": "勇氣燈火",
+            "jp": "勇気の灯火",
+            "zh-CN": "勇气灯火",
+            "zh-CN-CN": "勇气之灯火"
           },
           "sp": 0
+        }
+      ],
+      "passives": [
+        {
+          "id": "31F:Kanata_Maruyama:p0",
+          "names": {
+            "zh-TW": "出發吧! 丸山部隊!",
+            "jp": "行くぞ！丸山部隊",
+            "zh-CN": "出发吧! 丸山部队!",
+            "zh-CN-CN": "出发吧！丸山部队！"
+          }
+        }
+      ],
+      "styles": [
+        {
+          "id": "31F:Kanata_Maruyama:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "小巧高尚",
+            "jp": "リトルハイセンス",
+            "zh-CN": "小巧高尚",
+            "zh-CN-CN": "小小高品位"
+          }
         },
-        "照耀行軍的霸光": {
-          "value": "照耀行軍的霸光",
+        {
+          "id": "31F:Kanata_Maruyama:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "照耀行軍的霸光",
-            "jp": "進軍を照らす覇光",
-            "zh-CN": "照耀行军的霸光",
-            "zh-CN-CN": "照耀进军的霸光"
+            "zh-TW": "端麗的大小姐",
+            "jp": "お嬢様は端麗",
+            "zh-CN": "端丽的大小姐",
+            "zh-CN-CN": "端庄大小姐"
+          }
+        },
+        {
+          "id": "31F:Kanata_Maruyama:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "林間隙光的庭院",
+            "jp": "木漏れ日の庭",
+            "zh-CN": "林间隙光的庭院",
+            "zh-CN-CN": "树隙阳光下的庭院"
+          }
+        },
+        {
+          "id": "31F:Kanata_Maruyama:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "將死是敗北的滋味",
+            "jp": "チェックメイトは敗北の味",
+            "zh-CN": "将死是败北的滋味",
+            "zh-CN-CN": "将死是败北的滋味"
+          }
+        },
+        {
+          "id": "31F:Kanata_Maruyama:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "持續進化的感知能力",
+            "jp": "エボリューションな感受性",
+            "zh-CN": "持续进化的感知能力",
+            "zh-CN-CN": "不断进化的敏感性"
+          }
+        },
+        {
+          "id": "31F:Kanata_Maruyama:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "微笑綻放",
+            "jp": "スマイリー・ブルーム",
+            "zh-CN": "微笑绽放",
+            "zh-CN-CN": "微笑绽放"
           },
-          "sp": 0
+          "skills": [
+            {
+              "id": "31F:Kanata_Maruyama:005:s0",
+              "names": {
+                "zh-TW": "轉呀轉！咚咚花吹雪",
+                "jp": "回る！ぽんぽこ花吹雪",
+                "zh-CN": "转呀转！咚咚花吹雪",
+                "zh-CN-CN": "旋转吧！咚咚漫天花雨"
+              },
+              "sp": 18
+            }
+          ]
+        },
+        {
+          "id": "31F:Kanata_Maruyama:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "奮起的王者象徵",
+            "jp": "決起のレガリア",
+            "zh-CN": "奋起的王者象征",
+            "zh-CN-CN": "奋起的王者象征"
+          },
+          "skills": [
+            {
+              "id": "31F:Kanata_Maruyama:007:s0",
+              "names": {
+                "zh-TW": "王之激勵",
+                "jp": "王の激励",
+                "zh-CN": "王之激励",
+                "zh-CN-CN": "王之激励"
+              },
+              "sp": 0
+            },
+            {
+              "id": "31F:Kanata_Maruyama:007:s1",
+              "names": {
+                "zh-TW": "照耀行軍的霸光",
+                "jp": "進軍を照らす覇光",
+                "zh-CN": "照耀行军的霸光",
+                "zh-CN-CN": "照耀进军的霸光"
+              },
+              "sp": 0
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {
-      "出發吧! 丸山部隊!": {
-        "value": "出發吧! 丸山部隊!",
-        "names": {
-          "zh-TW": "出發吧! 丸山部隊!",
-          "jp": "行くぞ！丸山部隊",
-          "zh-CN": "出发吧! 丸山部队!",
-          "zh-CN-CN": "出发吧！丸山部队！"
-        }
-      }
-    }
-  },
-  "華村 詩紀": {
-    "value": "華村 詩紀",
-    "names": { "zh-TW": "華村 詩紀", "jp": "華村 詩紀", "zh-CN": "华村 诗纪", "zh-CN-CN": "华村 诗纪" },
-    "english name": "Shiki_Hanamura",
-    "style": {
-      "危險戀愛指揮家": {
-        "value": "危險戀愛指揮家",
-        "names": {
-          "zh-TW": "危險戀愛指揮家",
-          "jp": "アバンチュールコンダクター",
-          "zh-CN": "危险恋爱指挥家",
-          "zh-CN-CN": "恋爱冒险指挥家"
-        },
-        "id": "001"
+    {
+      "id": "31F:Shiki_Hanamura",
+      "folder": "Shiki_Hanamura",
+      "names": {
+        "zh-TW": "華村 詩紀",
+        "jp": "華村 詩紀",
+        "zh-CN": "华村 诗纪",
+        "zh-CN-CN": "华村 诗纪"
       },
-      "林間隙光的奏鳴曲": {
-        "value": "林間隙光的奏鳴曲",
-        "names": {
-          "zh-TW": "林間隙光的奏鳴曲",
-          "jp": "木漏れ日のソナタ",
-          "zh-CN": "林间隙光的奏鸣曲",
-          "zh-CN-CN": "树隙阳光下的奏鸣曲"
-        },
-        "id": "002"
-      },
-      "早晨的總譜閱讀": {
-        "value": "早晨的總譜閱讀",
-        "names": {
-          "zh-TW": "早晨的總譜閱讀",
-          "jp": "早朝のスコアリーディング",
-          "zh-CN": "早晨的总谱阅读",
-          "zh-CN-CN": "早晨的总谱阅读"
-        },
-        "id": "005"
-      },
-      "妳的Unisono": {
-        "value": "妳的Unisono",
-        "names": { "zh-TW": "妳的Unisono", "jp": "君のUnisono", "zh-CN": "你的Unisono", "zh-CN-CN": "与你齐奏" },
-        "id": "003"
-      },
-      "再耀的CANTABILE": {
-        "value": "再耀的CANTABILE",
-        "names": {
-          "zh-TW": "再耀的CANTABILE",
-          "jp": "再耀のカンタービレ",
-          "zh-CN": "再耀的CANTABILE",
-          "zh-CN-CN": "如歌再耀"
-        },
-        "id": "004"
-      },
-      "夜綻煙火的NOCTURNE": {
-        "value": "夜綻煙火的NOCTURNE",
-        "names": {
-          "zh-TW": "夜綻煙火的NOCTURNE",
-          "jp": "宵花火のノクターン",
-          "zh-CN": "夜绽烟火的NOCTURNE",
-          "zh-CN-CN": "夜绽烟火的NOCTURNE"
-        },
-        "id": "006"
-      },
-      "熱情的指揮女傑": {
-        "value": "熱情的指揮女傑",
-        "names": {
-          "zh-TW": "熱情的指揮女傑",
-          "jp": "熱情のマエストラ",
-          "zh-CN": "热情的指挥女杰",
-          "zh-CN-CN": "热情的指挥女杰"
-        },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "增強": {
-          "value": "增強",
-          "names": { "zh-TW": "增強", "jp": "エンハンス", "zh-CN": "增强", "zh-CN-CN": "强化" },
+      "skills": [
+        {
+          "id": "31F:Shiki_Hanamura:c0",
+          "names": {
+            "zh-TW": "增強",
+            "jp": "エンハンス",
+            "zh-CN": "增强",
+            "zh-CN-CN": "强化"
+          },
           "sp": 6
         },
-        "聖域的清唱劇": {
-          "value": "聖域的清唱劇",
+        {
+          "id": "31F:Shiki_Hanamura:c1",
           "names": {
             "zh-TW": "聖域的清唱劇",
             "jp": "聖域のカンタータ",
@@ -372,8 +451,8 @@
           },
           "sp": 7
         },
-        "別有居心的詠嘆調": {
-          "value": "別有居心的詠嘆調",
+        {
+          "id": "31F:Shiki_Hanamura:c2",
           "names": {
             "zh-TW": "別有居心的詠嘆調",
             "jp": "不純なアリア",
@@ -382,8 +461,8 @@
           },
           "sp": 8
         },
-        "獻給鳥兒的交響曲": {
-          "value": "獻給鳥兒的交響曲",
+        {
+          "id": "31F:Shiki_Hanamura:c3",
           "names": {
             "zh-TW": "獻給鳥兒的交響曲",
             "jp": "小鳥たちへのシンフォニー",
@@ -392,8 +471,8 @@
           },
           "sp": 11
         },
-        "獻給鳥兒的交響曲+": {
-          "value": "獻給鳥兒的交響曲+",
+        {
+          "id": "31F:Shiki_Hanamura:c4",
           "names": {
             "zh-TW": "獻給鳥兒的交響曲+",
             "jp": "小鳥たちへのシンフォニー+",
@@ -402,8 +481,8 @@
           },
           "sp": 9
         },
-        "引導的指揮棒": {
-          "value": "引導的指揮棒",
+        {
+          "id": "31F:Shiki_Hanamura:c5",
           "names": {
             "zh-TW": "引導的指揮棒",
             "jp": "導きのタクト",
@@ -412,8 +491,8 @@
           },
           "sp": 7
         },
-        "涼風RISOLUTO": {
-          "value": "涼風RISOLUTO",
+        {
+          "id": "31F:Shiki_Hanamura:c6",
           "names": {
             "zh-TW": "涼風RISOLUTO",
             "jp": "涼風リゾルート",
@@ -422,141 +501,198 @@
           },
           "sp": 9
         },
-        "冷奏": {
-          "value": "冷奏",
-          "names": { "zh-TW": "冷奏", "jp": "フレッダメンテ", "zh-CN": "冷奏", "zh-CN-CN": "冷奏" },
+        {
+          "id": "31F:Shiki_Hanamura:c7",
+          "names": {
+            "zh-TW": "冷奏",
+            "jp": "フレッダメンテ",
+            "zh-CN": "冷奏",
+            "zh-CN-CN": "冷奏"
+          },
           "sp": 11
         },
-        "調音": {
-          "value": "調音",
-          "names": { "zh-TW": "調音", "jp": "チューニング", "zh-CN": "调音", "zh-CN-CN": "调音" },
+        {
+          "id": "31F:Shiki_Hanamura:c8",
+          "names": {
+            "zh-TW": "調音",
+            "jp": "チューニング",
+            "zh-CN": "调音",
+            "zh-CN-CN": "调音"
+          },
           "sp": 0
         }
-      },
-      "再耀的CANTABILE": {
-        "星輝的交響曲": {
-          "value": "星輝的交響曲",
+      ],
+      "styles": [
+        {
+          "id": "31F:Shiki_Hanamura:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "星輝的交響曲",
-            "jp": "星煌のシンフォニア",
-            "zh-CN": "星辉的交响曲",
-            "zh-CN-CN": "星煌交响曲"
-          },
-          "sp": 12
-        }
-      },
-      "夜綻煙火的NOCTURNE": {
-        "祭典樂聲的斷奏": {
-          "value": "祭典樂聲的斷奏",
-          "names": {
-            "zh-TW": "祭典樂聲的斷奏",
-            "jp": "祭囃子のスタッカート",
-            "zh-CN": "祭典乐声的断奏",
-            "zh-CN-CN": "祭典乐声的断奏"
-          },
-          "sp": 12
+            "zh-TW": "危險戀愛指揮家",
+            "jp": "アバンチュールコンダクター",
+            "zh-CN": "危险恋爱指挥家",
+            "zh-CN-CN": "恋爱冒险指挥家"
+          }
         },
-        "泡幻柔情": {
-          "value": "泡幻柔情",
-          "names": { "zh-TW": "泡幻柔情", "jp": "泡沫アフェトゥオーソ", "zh-CN": "泡幻柔情", "zh-CN-CN": "泡幻柔情" },
-          "sp": 0
-        }
-      },
-      "熱情的指揮女傑": {
-        "打破沉默的EINSATZ": {
-          "value": "打破沉默的EINSATZ",
+        {
+          "id": "31F:Shiki_Hanamura:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "打破沉默的EINSATZ",
-            "jp": "沈黙を破るアインザッツ",
-            "zh-CN": "打破沉默的EINSATZ",
-            "zh-CN-CN": "打破沉默的EINSATZ"
-          },
-          "sp": 13
+            "zh-TW": "林間隙光的奏鳴曲",
+            "jp": "木漏れ日のソナタ",
+            "zh-CN": "林间隙光的奏鸣曲",
+            "zh-CN-CN": "树隙阳光下的奏鸣曲"
+          }
         },
-        "ENSEMBLE": {
-          "value": "ENSEMBLE",
-          "names": { "zh-TW": "ENSEMBLE", "jp": "アンサンブル", "zh-CN": "ENSEMBLE", "zh-CN-CN": "ENSEMBLE" },
-          "sp": 13
+        {
+          "id": "31F:Shiki_Hanamura:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "早晨的總譜閱讀",
+            "jp": "早朝のスコアリーディング",
+            "zh-CN": "早晨的总谱阅读",
+            "zh-CN-CN": "早晨的总谱阅读"
+          }
+        },
+        {
+          "id": "31F:Shiki_Hanamura:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "妳的Unisono",
+            "jp": "君のUnisono",
+            "zh-CN": "你的Unisono",
+            "zh-CN-CN": "与你齐奏"
+          }
+        },
+        {
+          "id": "31F:Shiki_Hanamura:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "再耀的CANTABILE",
+            "jp": "再耀のカンタービレ",
+            "zh-CN": "再耀的CANTABILE",
+            "zh-CN-CN": "如歌再耀"
+          },
+          "skills": [
+            {
+              "id": "31F:Shiki_Hanamura:004:s0",
+              "names": {
+                "zh-TW": "星輝的交響曲",
+                "jp": "星煌のシンフォニア",
+                "zh-CN": "星辉的交响曲",
+                "zh-CN-CN": "星煌交响曲"
+              },
+              "sp": 12
+            }
+          ]
+        },
+        {
+          "id": "31F:Shiki_Hanamura:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "夜綻煙火的NOCTURNE",
+            "jp": "宵花火のノクターン",
+            "zh-CN": "夜绽烟火的NOCTURNE",
+            "zh-CN-CN": "夜绽烟火的NOCTURNE"
+          },
+          "skills": [
+            {
+              "id": "31F:Shiki_Hanamura:006:s0",
+              "names": {
+                "zh-TW": "祭典樂聲的斷奏",
+                "jp": "祭囃子のスタッカート",
+                "zh-CN": "祭典乐声的断奏",
+                "zh-CN-CN": "祭典乐声的断奏"
+              },
+              "sp": 12
+            },
+            {
+              "id": "31F:Shiki_Hanamura:006:s1",
+              "names": {
+                "zh-TW": "泡幻柔情",
+                "jp": "泡沫アフェトゥオーソ",
+                "zh-CN": "泡幻柔情",
+                "zh-CN-CN": "泡幻柔情"
+              },
+              "sp": 0
+            }
+          ]
+        },
+        {
+          "id": "31F:Shiki_Hanamura:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "熱情的指揮女傑",
+            "jp": "熱情のマエストラ",
+            "zh-CN": "热情的指挥女杰",
+            "zh-CN-CN": "热情的指挥女杰"
+          },
+          "skills": [
+            {
+              "id": "31F:Shiki_Hanamura:007:s0",
+              "names": {
+                "zh-TW": "打破沉默的EINSATZ",
+                "jp": "沈黙を破るアインザッツ",
+                "zh-CN": "打破沉默的EINSATZ",
+                "zh-CN-CN": "打破沉默的EINSATZ"
+              },
+              "sp": 13
+            },
+            {
+              "id": "31F:Shiki_Hanamura:007:s1",
+              "names": {
+                "zh-TW": "ENSEMBLE",
+                "jp": "アンサンブル",
+                "zh-CN": "ENSEMBLE",
+                "zh-CN-CN": "ENSEMBLE"
+              },
+              "sp": 13
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {}
-  },
-  "松岡 綺羅路": {
-    "value": "松岡 綺羅路",
-    "names": { "zh-TW": "松岡 綺羅路", "jp": "松岡 チロル", "zh-CN": "松冈 纪罗路", "zh-CN-CN": "松冈 千吕瑠" },
-    "english name": "Chiroru_Matsuoka",
-    "style": {
-      "天才炮灰": {
-        "value": "天才炮灰",
-        "names": { "zh-TW": "天才炮灰", "jp": "天才かませ犬", "zh-CN": "天才炮灰", "zh-CN-CN": "天才配角" },
-        "id": "001"
+    {
+      "id": "31F:Chiroru_Matsuoka",
+      "folder": "Chiroru_Matsuoka",
+      "names": {
+        "zh-TW": "松岡 綺羅路",
+        "jp": "松岡 チロル",
+        "zh-CN": "松冈 纪罗路",
+        "zh-CN-CN": "松冈 千吕瑠"
       },
-      "暗地裡的努力": {
-        "value": "暗地裡的努力",
-        "names": { "zh-TW": "暗地裡的努力", "jp": "秘めたる努力", "zh-CN": "暗地里的努力", "zh-CN-CN": "暗自拼搏" },
-        "id": "002"
-      },
-      "名配角全力以赴": {
-        "value": "名配角全力以赴",
-        "names": {
-          "zh-TW": "名配角全力以赴",
-          "jp": "名脇役は全身全霊",
-          "zh-CN": "名配角全力以赴",
-          "zh-CN-CN": "名配角全力以赴"
-        },
-        "id": "006"
-      },
-      "追風逐電，滅亡的狼煙": {
-        "value": "追風逐電，滅亡的狼煙",
-        "names": {
-          "zh-TW": "追風逐電，滅亡的狼煙",
-          "jp": "疾風迅速滅亡の狼煙",
-          "zh-CN": "追风逐电，灭亡的狼烟",
-          "zh-CN-CN": "急速消失的烽火"
-        },
-        "id": "003"
-      },
-      "秘密的咖啡小憩": {
-        "value": "秘密的咖啡小憩",
-        "names": {
-          "zh-TW": "秘密的咖啡小憩",
-          "jp": "内緒のコーヒーブレイク",
-          "zh-CN": "秘密的咖啡小憩",
-          "zh-CN-CN": "秘密的咖啡时间"
-        },
-        "id": "004"
-      },
-      "懲惡的英勇動作戲": {
-        "value": "懲惡的英勇動作戲",
-        "names": {
-          "zh-TW": "懲惡的英勇動作戲",
-          "jp": "悪を討つヒロイックアクション",
-          "zh-CN": "惩恶的英雄动作戏",
-          "zh-CN-CN": "惩恶的英勇动作戏"
-        },
-        "id": "005"
-      }
-    },
-    "skill": {
-      "common": {
-        "匯聚重擊": {
-          "value": "匯聚重擊",
-          "names": { "zh-TW": "匯聚重擊", "jp": "ギャザー・バッシュ", "zh-CN": "汇聚重击", "zh-CN-CN": "收束猛击" },
+      "skills": [
+        {
+          "id": "31F:Chiroru_Matsuoka:c0",
+          "names": {
+            "zh-TW": "匯聚重擊",
+            "jp": "ギャザー・バッシュ",
+            "zh-CN": "汇聚重击",
+            "zh-CN-CN": "收束猛击"
+          },
           "sp": 4
         },
-        "後方準備": {
-          "value": "後方準備",
-          "names": { "zh-TW": "後方準備", "jp": "バックラッシュ", "zh-CN": "后方准备", "zh-CN-CN": "争分夺秒" },
+        {
+          "id": "31F:Chiroru_Matsuoka:c1",
+          "names": {
+            "zh-TW": "後方準備",
+            "jp": "バックラッシュ",
+            "zh-CN": "后方准备",
+            "zh-CN-CN": "争分夺秒"
+          },
           "sp": 5
         },
-        "疾黑破彈": {
-          "value": "疾黑破彈",
-          "names": { "zh-TW": "疾黑破彈", "jp": "疾黒破弾", "zh-CN": "疾黑破弹", "zh-CN-CN": "疾黑炸裂弹" },
+        {
+          "id": "31F:Chiroru_Matsuoka:c2",
+          "names": {
+            "zh-TW": "疾黑破彈",
+            "jp": "疾黒破弾",
+            "zh-CN": "疾黑破弹",
+            "zh-CN-CN": "疾黑炸裂弹"
+          },
           "sp": 10
         },
-        "滅！徒然飛踢": {
-          "value": "滅！徒然飛踢",
+        {
+          "id": "31F:Chiroru_Matsuoka:c3",
           "names": {
             "zh-TW": "滅！徒然飛踢",
             "jp": "必滅！ヴェインキック",
@@ -565,8 +701,8 @@
           },
           "sp": 14
         },
-        "必滅！徒然飛踢+": {
-          "value": "滅！徒然飛踢+",
+        {
+          "id": "31F:Chiroru_Matsuoka:c4",
           "names": {
             "zh-TW": "滅！徒然飛踢+",
             "jp": "必滅！ヴェインキック+",
@@ -575,139 +711,216 @@
           },
           "sp": 14
         },
-        "微風吹拂": {
-          "value": "微風吹拂",
-          "names": { "zh-TW": "微風吹拂", "jp": "そよ風に吹かれて", "zh-CN": "微风吹拂", "zh-CN-CN": "微风轻拂" },
+        {
+          "id": "31F:Chiroru_Matsuoka:c5",
+          "names": {
+            "zh-TW": "微風吹拂",
+            "jp": "そよ風に吹かれて",
+            "zh-CN": "微风吹拂",
+            "zh-CN-CN": "微风轻拂"
+          },
           "sp": 12
         },
-        "星路": {
-          "value": "星路",
-          "names": { "zh-TW": "星路", "jp": "スターダムロード", "zh-CN": "星路", "zh-CN-CN": "明星之路" },
+        {
+          "id": "31F:Chiroru_Matsuoka:c6",
+          "names": {
+            "zh-TW": "星路",
+            "jp": "スターダムロード",
+            "zh-CN": "星路",
+            "zh-CN-CN": "明星之路"
+          },
           "sp": 7
         },
-        "護身倒法": {
-          "value": "護身倒法",
-          "names": { "zh-TW": "護身倒法", "jp": "ブレイクフォール", "zh-CN": "护身倒法", "zh-CN-CN": "护身倒法" },
+        {
+          "id": "31F:Chiroru_Matsuoka:c7",
+          "names": {
+            "zh-TW": "護身倒法",
+            "jp": "ブレイクフォール",
+            "zh-CN": "护身倒法",
+            "zh-CN-CN": "护身倒法"
+          },
           "sp": 9
         }
-      },
-      "秘密的咖啡小憩": {
-        "煥然一新聲援！": {
-          "value": "煥然一新聲援！",
+      ],
+      "styles": [
+        {
+          "id": "31F:Chiroru_Matsuoka:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "煥然一新聲援！",
-            "jp": "リフレッシング・チアーズ！",
-            "zh-CN": "焕然一新声援！",
-            "zh-CN-CN": "提神·干杯！"
-          },
-          "sp": 12
-        }
-      },
-      "懲惡的英勇動作戲": {
-        "超新星動作演員": {
-          "value": "超新星動作演員",
-          "names": {
-            "zh-TW": "超新星動作演員",
-            "jp": "アクターズ·スーパーノヴァ",
-            "zh-CN": "超新星动作演员",
-            "zh-CN-CN": "超新星演员"
-          },
-          "sp": 15
-        }
-      }
-    },
-    "passive skill": {}
-  },
-  "夏目 祈": {
-    "value": "夏目 祈",
-    "names": { "zh-TW": "夏目 祈", "jp": "夏目 祈", "zh-CN": "夏目 祈", "zh-CN-CN": "夏目 祈" },
-    "english name": "Inori_Natsume",
-    "style": {
-      "天誅斬影": {
-        "value": "天誅斬影",
-        "names": { "zh-TW": "天誅斬影", "jp": "天誅斬影", "zh-CN": "天诛斩影", "zh-CN-CN": "天诛斩影" },
-        "id": "001"
-      },
-      "彼岸的劊子手": {
-        "value": "彼岸的劊子手",
-        "names": { "zh-TW": "彼岸的劊子手", "jp": "彼岸の人斬り", "zh-CN": "彼岸的刽子手", "zh-CN-CN": "彼岸的处刑者" },
-        "id": "002"
-      },
-      "安寧的歸途": {
-        "value": "安寧的歸途",
-        "names": { "zh-TW": "安寧的歸途", "jp": "安寧の帰り道", "zh-CN": "安宁的归途", "zh-CN-CN": "安宁的归途" },
-        "id": "007"
-      },
-      "寒光劍影": {
-        "value": "寒光劍影",
-        "names": { "zh-TW": "寒光劍影", "jp": "剣の冷徹", "zh-CN": "寒光剑影", "zh-CN-CN": "刀光凛冽" },
-        "id": "003"
-      },
-      "衣香夢蝶": {
-        "value": "衣香夢蝶",
-        "names": { "zh-TW": "衣香夢蝶", "jp": "薫衣香る夢見鳥", "zh-CN": "衣香梦蝶", "zh-CN-CN": "衣香犹记化梦蝶" },
-        "id": "004"
-      },
-      "芳華青金石": {
-        "value": "芳華青金石",
-        "names": { "zh-TW": "芳華青金石", "jp": "青春ラピスラズリ", "zh-CN": "芳华青金石", "zh-CN-CN": "青春的青金石" },
-        "id": "005"
-      },
-      "花影，舞之架式": {
-        "value": "花影，舞之架式",
-        "names": {
-          "zh-TW": "花影，舞之架式",
-          "jp": "花影、舞の構え",
-          "zh-CN": "花影，舞之架式",
-          "zh-CN-CN": "花影，舞之架式"
+            "zh-TW": "天才炮灰",
+            "jp": "天才かませ犬",
+            "zh-CN": "天才炮灰",
+            "zh-CN-CN": "天才配角"
+          }
         },
-        "id": "006"
-      }
+        {
+          "id": "31F:Chiroru_Matsuoka:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "暗地裡的努力",
+            "jp": "秘めたる努力",
+            "zh-CN": "暗地里的努力",
+            "zh-CN-CN": "暗自拼搏"
+          }
+        },
+        {
+          "id": "31F:Chiroru_Matsuoka:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "名配角全力以赴",
+            "jp": "名脇役は全身全霊",
+            "zh-CN": "名配角全力以赴",
+            "zh-CN-CN": "名配角全力以赴"
+          }
+        },
+        {
+          "id": "31F:Chiroru_Matsuoka:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "追風逐電，滅亡的狼煙",
+            "jp": "疾風迅速滅亡の狼煙",
+            "zh-CN": "追风逐电，灭亡的狼烟",
+            "zh-CN-CN": "急速消失的烽火"
+          }
+        },
+        {
+          "id": "31F:Chiroru_Matsuoka:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "秘密的咖啡小憩",
+            "jp": "内緒のコーヒーブレイク",
+            "zh-CN": "秘密的咖啡小憩",
+            "zh-CN-CN": "秘密的咖啡时间"
+          },
+          "skills": [
+            {
+              "id": "31F:Chiroru_Matsuoka:004:s0",
+              "names": {
+                "zh-TW": "煥然一新聲援！",
+                "jp": "リフレッシング・チアーズ！",
+                "zh-CN": "焕然一新声援！",
+                "zh-CN-CN": "提神·干杯！"
+              },
+              "sp": 12
+            }
+          ]
+        },
+        {
+          "id": "31F:Chiroru_Matsuoka:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "懲惡的英勇動作戲",
+            "jp": "悪を討つヒロイックアクション",
+            "zh-CN": "惩恶的英雄动作戏",
+            "zh-CN-CN": "惩恶的英勇动作戏"
+          },
+          "skills": [
+            {
+              "id": "31F:Chiroru_Matsuoka:005:s0",
+              "names": {
+                "zh-TW": "超新星動作演員",
+                "jp": "アクターズ·スーパーノヴァ",
+                "zh-CN": "超新星动作演员",
+                "zh-CN-CN": "超新星演员"
+              },
+              "sp": 15
+            }
+          ]
+        }
+      ]
     },
-    "skill": {
-      "common": {
-        "殘心": {
-          "value": "殘心",
-          "names": { "zh-TW": "殘心", "jp": "残心", "zh-CN": "残心", "zh-CN-CN": "残心" },
+    {
+      "id": "31F:Inori_Natsume",
+      "folder": "Inori_Natsume",
+      "names": {
+        "zh-TW": "夏目 祈",
+        "jp": "夏目 祈",
+        "zh-CN": "夏目 祈",
+        "zh-CN-CN": "夏目 祈"
+      },
+      "skills": [
+        {
+          "id": "31F:Inori_Natsume:c0",
+          "names": {
+            "zh-TW": "殘心",
+            "jp": "残心",
+            "zh-CN": "残心",
+            "zh-CN-CN": "残心"
+          },
           "sp": 6
         },
-        "瞬刃": {
-          "value": "瞬刃",
-          "names": { "zh-TW": "瞬刃", "jp": "瞬刃", "zh-CN": "瞬刃", "zh-CN-CN": "瞬刃" },
+        {
+          "id": "31F:Inori_Natsume:c1",
+          "names": {
+            "zh-TW": "瞬刃",
+            "jp": "瞬刃",
+            "zh-CN": "瞬刃",
+            "zh-CN-CN": "瞬刃"
+          },
           "sp": 8
         },
-        "冷卻": {
-          "value": "冷卻",
-          "names": { "zh-TW": "冷卻", "jp": "クールダウン", "zh-CN": "冷却", "zh-CN-CN": "冷却" },
+        {
+          "id": "31F:Inori_Natsume:c2",
+          "names": {
+            "zh-TW": "冷卻",
+            "jp": "クールダウン",
+            "zh-CN": "冷却",
+            "zh-CN-CN": "冷却"
+          },
           "sp": 5
         },
-        "夜晚的強風": {
-          "value": "夜晚的強風",
-          "names": { "zh-TW": "夜晚的強風", "jp": "夜嵐", "zh-CN": "夜晚的强风", "zh-CN-CN": "夜风暴" },
+        {
+          "id": "31F:Inori_Natsume:c3",
+          "names": {
+            "zh-TW": "夜晚的強風",
+            "jp": "夜嵐",
+            "zh-CN": "夜晚的强风",
+            "zh-CN-CN": "夜风暴"
+          },
           "sp": 13
         },
-        "夜晚的強風+": {
-          "value": "夜晚的強風+",
-          "names": { "zh-TW": "夜晚的強風+", "jp": "夜嵐+", "zh-CN": "夜晚的强风+", "zh-CN-CN": "夜风暴+" },
+        {
+          "id": "31F:Inori_Natsume:c4",
+          "names": {
+            "zh-TW": "夜晚的強風+",
+            "jp": "夜嵐+",
+            "zh-CN": "夜晚的强风+",
+            "zh-CN-CN": "夜风暴+"
+          },
           "sp": 13
         },
-        "冀望": {
-          "value": "冀望",
-          "names": { "zh-TW": "冀望", "jp": "冀望", "zh-CN": "希望", "zh-CN-CN": "希冀" },
+        {
+          "id": "31F:Inori_Natsume:c5",
+          "names": {
+            "zh-TW": "冀望",
+            "jp": "冀望",
+            "zh-CN": "希望",
+            "zh-CN-CN": "希冀"
+          },
           "sp": 7
         },
-        "青夏之夢": {
-          "value": "青夏之夢",
-          "names": { "zh-TW": "青夏之夢", "jp": "アオナツの夢", "zh-CN": "青夏之梦", "zh-CN-CN": "青夏之梦" },
+        {
+          "id": "31F:Inori_Natsume:c6",
+          "names": {
+            "zh-TW": "青夏之夢",
+            "jp": "アオナツの夢",
+            "zh-CN": "青夏之梦",
+            "zh-CN-CN": "青夏之梦"
+          },
           "sp": 0
         },
-        "起舞慰神": {
-          "value": "起舞慰神",
-          "names": { "zh-TW": "起舞慰神", "jp": "神遊", "zh-CN": "起舞慰神", "zh-CN-CN": "起舞慰神" },
+        {
+          "id": "31F:Inori_Natsume:c7",
+          "names": {
+            "zh-TW": "起舞慰神",
+            "jp": "神遊",
+            "zh-CN": "起舞慰神",
+            "zh-CN-CN": "起舞慰神"
+          },
           "sp": 6
         },
-        "黃昏時刻的殘影": {
-          "value": "黃昏時刻的殘影",
+        {
+          "id": "31F:Inori_Natsume:c8",
           "names": {
             "zh-TW": "黃昏時刻的殘影",
             "jp": "夕暮れの残影",
@@ -716,111 +929,149 @@
           },
           "sp": 8
         }
-      },
-      "衣香夢蝶": {
-        "優雅嚴明": {
-          "value": "優雅嚴明",
-          "names": { "zh-TW": "優雅嚴明", "jp": "唯雅粛正", "zh-CN": "优雅严明", "zh-CN-CN": "优雅整肃" },
-          "sp": 18
-        }
-      },
-      "芳華青金石": {
-        "疾如風": {
-          "value": "疾如風",
-          "names": { "zh-TW": "疾如風", "jp": "疾きこと風の如し", "zh-CN": "疾如风", "zh-CN-CN": "疾如风" },
-          "sp": "ALL"
-        }
-      },
-      "花影，舞之架式": {
-        "花影舞架式": {
-          "value": "凍暮劍舞",
+      ],
+      "passives": [
+        {
+          "id": "31F:Inori_Natsume:p0",
           "names": {
-            "zh-TW": "凍暮劍舞",
-            "jp": "凍てつく宵の剣舞",
-            "zh-CN": "冻暮剑舞",
-            "zh-CN-CN": "冻暮剑舞"
-          },
-          "sp": 18
+            "zh-TW": "慈悲之劍",
+            "jp": "慈悲の剣",
+            "zh-CN": "慈悲之剑",
+            "zh-CN-CN": "慈悲之剑"
+          }
         }
-      }
+      ],
+      "styles": [
+        {
+          "id": "31F:Inori_Natsume:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "天誅斬影",
+            "jp": "天誅斬影",
+            "zh-CN": "天诛斩影",
+            "zh-CN-CN": "天诛斩影"
+          }
+        },
+        {
+          "id": "31F:Inori_Natsume:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "彼岸的劊子手",
+            "jp": "彼岸の人斬り",
+            "zh-CN": "彼岸的刽子手",
+            "zh-CN-CN": "彼岸的处刑者"
+          }
+        },
+        {
+          "id": "31F:Inori_Natsume:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "安寧的歸途",
+            "jp": "安寧の帰り道",
+            "zh-CN": "安宁的归途",
+            "zh-CN-CN": "安宁的归途"
+          }
+        },
+        {
+          "id": "31F:Inori_Natsume:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "寒光劍影",
+            "jp": "剣の冷徹",
+            "zh-CN": "寒光剑影",
+            "zh-CN-CN": "刀光凛冽"
+          }
+        },
+        {
+          "id": "31F:Inori_Natsume:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "衣香夢蝶",
+            "jp": "薫衣香る夢見鳥",
+            "zh-CN": "衣香梦蝶",
+            "zh-CN-CN": "衣香犹记化梦蝶"
+          },
+          "skills": [
+            {
+              "id": "31F:Inori_Natsume:004:s0",
+              "names": {
+                "zh-TW": "優雅嚴明",
+                "jp": "唯雅粛正",
+                "zh-CN": "优雅严明",
+                "zh-CN-CN": "优雅整肃"
+              },
+              "sp": 18
+            }
+          ]
+        },
+        {
+          "id": "31F:Inori_Natsume:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "芳華青金石",
+            "jp": "青春ラピスラズリ",
+            "zh-CN": "芳华青金石",
+            "zh-CN-CN": "青春的青金石"
+          },
+          "skills": [
+            {
+              "id": "31F:Inori_Natsume:005:s0",
+              "names": {
+                "zh-TW": "疾如風",
+                "jp": "疾きこと風の如し",
+                "zh-CN": "疾如风",
+                "zh-CN-CN": "疾如风"
+              },
+              "sp": "ALL"
+            }
+          ]
+        },
+        {
+          "id": "31F:Inori_Natsume:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "花影，舞之架式",
+            "jp": "花影、舞の構え",
+            "zh-CN": "花影，舞之架式",
+            "zh-CN-CN": "花影，舞之架式"
+          },
+          "skills": [
+            {
+              "id": "31F:Inori_Natsume:006:s0",
+              "names": {
+                "zh-TW": "凍暮劍舞",
+                "jp": "凍てつく宵の剣舞",
+                "zh-CN": "冻暮剑舞",
+                "zh-CN-CN": "冻暮剑舞"
+              },
+              "sp": 18
+            }
+          ]
+        }
+      ]
     },
-    "passive skill": {
-      "慈悲之劍": {
-        "value": "慈悲之劍",
-        "names": { "zh-TW": "慈悲之劍", "jp": "慈悲の剣", "zh-CN": "慈悲之剑", "zh-CN-CN": "慈悲之剑" }
-      }
-    }
-  },
-  "黑澤 真希": {
-    "value": "黑澤 真希",
-    "names": { "zh-TW": "黑澤 真希", "jp": "黒沢 真希", "zh-CN": "黑泽 真希", "zh-CN-CN": "黑泽 真希" },
-    "english name": "Maki_Kurosawa",
-    "style": {
-      "Highway of Angels": {
-        "value": "Highway of Angels",
-        "names": {
-          "zh-TW": "Highway of Angels",
-          "jp": "Highway of Angels",
-          "zh-CN": "Highway of Angels",
-          "zh-CN-CN": "Highway of Angels"
-        },
-        "id": "001"
+    {
+      "id": "31F:Maki_Kurosawa",
+      "folder": "Maki_Kurosawa",
+      "names": {
+        "zh-TW": "黑澤 真希",
+        "jp": "黒沢 真希",
+        "zh-CN": "黑泽 真希",
+        "zh-CN-CN": "黑泽 真希"
       },
-      "唯我獨尊": {
-        "value": "唯我獨尊",
-        "names": { "zh-TW": "唯我獨尊", "jp": "唯我独尊", "zh-CN": "唯我独尊", "zh-CN-CN": "唯我独尊" },
-        "id": "002"
-      },
-      "總長喜歡讀書": {
-        "value": "總長喜歡讀書",
-        "names": {
-          "zh-TW": "總長喜歡讀書",
-          "jp": "総長は読書がお好き",
-          "zh-CN": "总长喜欢读书",
-          "zh-CN-CN": "老大喜欢读书"
-        },
-        "id": "005"
-      },
-      "紀念日的風馳電掣": {
-        "value": "紀念日的風馳電掣",
-        "names": {
-          "zh-TW": "紀念日的風馳電掣",
-          "jp": "ハレの日の仏恥義理",
-          "zh-CN": "纪念日的风驰电掣",
-          "zh-CN-CN": "特别之日鬼舞狂刀"
-        },
-        "id": "003"
-      },
-      "青翠疾風走死走愛": {
-        "value": "青翠疾風走死走愛",
-        "names": {
-          "zh-TW": "青翠疾風走死走愛",
-          "jp": "青あらし走死走愛",
-          "zh-CN": "青翠疾风走死走爱",
-          "zh-CN-CN": "初夏风中纵情疾驰"
-        },
-        "id": "004"
-      },
-      "賭場的女帝": {
-        "value": "賭場的女帝",
-        "names": {
-          "zh-TW": "賭場的女帝",
-          "jp": "鉄火場の女帝",
-          "zh-CN": "赌场的女帝",
-          "zh-CN-CN": "赌场的女帝"
-        },
-        "id": "006"
-      }
-    },
-    "skill": {
-      "common": {
-        "一發入魂": {
-          "value": "一發入魂",
-          "names": { "zh-TW": "一發入魂", "jp": "一発入魂", "zh-CN": "一发入魂", "zh-CN-CN": "一击入魂" },
+      "skills": [
+        {
+          "id": "31F:Maki_Kurosawa:c0",
+          "names": {
+            "zh-TW": "一發入魂",
+            "jp": "一発入魂",
+            "zh-CN": "一发入魂",
+            "zh-CN-CN": "一击入魂"
+          },
           "sp": 5
         },
-        "喧嘩上等！！": {
-          "value": "喧嘩上等！！",
+        {
+          "id": "31F:Maki_Kurosawa:c1",
           "names": {
             "zh-TW": "喧嘩上等！！",
             "jp": "喧嘩上等！！",
@@ -829,13 +1080,18 @@
           },
           "sp": 9
         },
-        "猛力橫掃": {
-          "value": "猛力橫掃",
-          "names": { "zh-TW": "猛力橫掃", "jp": "武血伽魔死", "zh-CN": "猛烈横扫", "zh-CN-CN": "横扫千军" },
+        {
+          "id": "31F:Maki_Kurosawa:c2",
+          "names": {
+            "zh-TW": "猛力橫掃",
+            "jp": "武血伽魔死",
+            "zh-CN": "猛烈横扫",
+            "zh-CN-CN": "横扫千军"
+          },
           "sp": 8
         },
-        "霸道妄執我突邁進": {
-          "value": "霸道妄執我突邁進",
+        {
+          "id": "31F:Maki_Kurosawa:c3",
           "names": {
             "zh-TW": "霸道妄執我突邁進",
             "jp": "覇道妄執我突邁進",
@@ -844,67 +1100,144 @@
           },
           "sp": 14
         },
-        "覇道妄執我突邁進+": {
-          "value": "霸道妄執我突邁進+",
+        {
+          "id": "31F:Maki_Kurosawa:c4",
           "names": {
-            "zh-TW": "霸道妄執我突邁進+  ",
+            "zh-TW": "霸道妄執我突邁進+",
             "jp": "覇道妄執我突邁進+",
             "zh-CN": "霸道偏执我突破进+",
             "zh-CN-CN": "霸道妄执我突迈进+"
           },
           "sp": 14
         },
-        "油門全開": {
-          "value": "油門全開",
-          "names": { "zh-TW": "油門全開", "jp": "アクセル全開", "zh-CN": "油门全开", "zh-CN-CN": "油门全开" },
+        {
+          "id": "31F:Maki_Kurosawa:c5",
+          "names": {
+            "zh-TW": "油門全開",
+            "jp": "アクセル全開",
+            "zh-CN": "油门全开",
+            "zh-CN-CN": "油门全开"
+          },
           "sp": 7
         },
-        "專心一意": {
-          "value": "專心一意",
-          "names": { "zh-TW": "專心一意", "jp": "一意専心", "zh-CN": "专心一意", "zh-CN-CN": "专心一意" },
+        {
+          "id": "31F:Maki_Kurosawa:c6",
+          "names": {
+            "zh-TW": "專心一意",
+            "jp": "一意専心",
+            "zh-CN": "专心一意",
+            "zh-CN-CN": "专心一意"
+          },
           "sp": 8
         },
-        "優勢開局": {
-          "value": "優勢開局",
-          "names": { "zh-TW": "優勢開局", "jp": "配牌上々", "zh-CN": "优势开局", "zh-CN-CN": "优势开局" },
+        {
+          "id": "31F:Maki_Kurosawa:c7",
+          "names": {
+            "zh-TW": "優勢開局",
+            "jp": "配牌上々",
+            "zh-CN": "优势开局",
+            "zh-CN-CN": "优势开局"
+          },
           "sp": 11
         }
-      },
-      "青翠疾風走死走愛": {
-        "對飆仔說聲夜露死苦": {
-          "value": "對飆仔說聲夜露死苦",
+      ],
+      "passives": [
+        {
+          "id": "31F:Maki_Kurosawa:p0",
           "names": {
-            "zh-TW": "對飆仔說聲夜露死苦",
-            "jp": "走り屋に夜露死苦",
-            "zh-CN": "对飙仔说声夜露死苦",
-            "zh-CN-CN": "飙车族，请多指教"
-          },
-          "sp": 18
+            "zh-TW": "特攻暴走連鎖",
+            "jp": "特攻暴走連鎖",
+            "zh-CN": "特攻暴走连锁",
+            "zh-CN-CN": "特攻暴走连锁"
+          }
         }
-      },
-      "賭場的女帝": {
-        "黑蝶霹靂制裁": {
-          "value": "黑蝶霹靂制裁",
+      ],
+      "styles": [
+        {
+          "id": "31F:Maki_Kurosawa:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "黑蝶霹靂制裁",
-            "jp": "黒蝶霹靂制裁",
-            "zh-CN": "黑蝶霹雳制裁",
-            "zh-CN-CN": "黑蝶霹雳制裁"
+            "zh-TW": "Highway of Angels",
+            "jp": "Highway of Angels",
+            "zh-CN": "Highway of Angels",
+            "zh-CN-CN": "Highway of Angels"
+          }
+        },
+        {
+          "id": "31F:Maki_Kurosawa:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "唯我獨尊",
+            "jp": "唯我独尊",
+            "zh-CN": "唯我独尊",
+            "zh-CN-CN": "唯我独尊"
+          }
+        },
+        {
+          "id": "31F:Maki_Kurosawa:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "總長喜歡讀書",
+            "jp": "総長は読書がお好き",
+            "zh-CN": "总长喜欢读书",
+            "zh-CN-CN": "老大喜欢读书"
+          }
+        },
+        {
+          "id": "31F:Maki_Kurosawa:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "紀念日的風馳電掣",
+            "jp": "ハレの日の仏恥義理",
+            "zh-CN": "纪念日的风驰电掣",
+            "zh-CN-CN": "特别之日鬼舞狂刀"
+          }
+        },
+        {
+          "id": "31F:Maki_Kurosawa:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "青翠疾風走死走愛",
+            "jp": "青あらし走死走愛",
+            "zh-CN": "青翠疾风走死走爱",
+            "zh-CN-CN": "初夏风中纵情疾驰"
           },
-          "sp": 16
+          "skills": [
+            {
+              "id": "31F:Maki_Kurosawa:004:s0",
+              "names": {
+                "zh-TW": "對飆仔說聲夜露死苦",
+                "jp": "走り屋に夜露死苦",
+                "zh-CN": "对飙仔说声夜露死苦",
+                "zh-CN-CN": "飙车族，请多指教"
+              },
+              "sp": 18
+            }
+          ]
+        },
+        {
+          "id": "31F:Maki_Kurosawa:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "賭場的女帝",
+            "jp": "鉄火場の女帝",
+            "zh-CN": "赌场的女帝",
+            "zh-CN-CN": "赌场的女帝"
+          },
+          "skills": [
+            {
+              "id": "31F:Maki_Kurosawa:006:s0",
+              "names": {
+                "zh-TW": "黑蝶霹靂制裁",
+                "jp": "黒蝶霹靂制裁",
+                "zh-CN": "黑蝶霹雳制裁",
+                "zh-CN-CN": "黑蝶霹雳制裁"
+              },
+              "sp": 16
+            }
+          ]
         }
-      }
-    },
-    "passive skill": {
-      "特攻暴走連鎖": {
-        "value": "特攻暴走連鎖",
-        "names": {
-          "zh-TW": "特攻暴走連鎖",
-          "jp": "特攻暴走連鎖",
-          "zh-CN": "特攻暴走连锁",
-          "zh-CN-CN": "特攻暴走连锁"
-        }
-      }
+      ]
     }
-  }
+  ]
 }

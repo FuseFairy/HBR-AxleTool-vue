@@ -1,26 +1,84 @@
-@import './variables.css';
-@import './global.css';
+@import '@/assets/fonts/LXGWWenKaiMonoTC-Regular/result.css';
+@import '@/assets/fonts/Gugi-Regular/result.css';
+@import '@/assets/fonts/Xiaolai-Regular/result.css';
 
-* {
-  margin: 0;
-  padding: 0;
-  user-select: none;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+html {
+  color-scheme: dark;
+  background-color: #000;
 }
 
 body {
-  font-family: var(--font-family-sans);
-  font-weight: 400;
-  font-style: normal;
-  background-color: black;
+  margin: 0;
+  min-height: 100dvh;
+  background-color: #000;
+  color: #fff;
+  font-family: 'LXGW WenKai Mono TC', 'Noto Sans TC', sans-serif;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
 }
 
 img {
   -webkit-user-drag: none;
-  pointer-events: none;
+}
+
+/* Subtle native scrollbars (replaces overlayscrollbars-vue) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 107, 224, 0.45) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(180, 107, 224, 0.42);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 107, 224, 0.72);
+}
+
+/* Shared Vue transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.modal-enter-active .modal-panel,
+.modal-leave-active .modal-panel {
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .modal-panel,
+.modal-leave-to .modal-panel {
+  opacity: 0;
+  transform: scale(0.95) translateY(8px);
 }

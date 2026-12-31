@@ -1,13 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
-
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import legacy from '@vitejs/plugin-legacy'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import { visualizer } from 'rollup-plugin-visualizer'
-import externalGlobals from 'rollup-plugin-external-globals'
+import UnoCSS from 'unocss/vite'
 
-// https://vitejs.dev/config/
 export default defineConfig({
   server: {
     port: 5160,
@@ -16,44 +11,22 @@ export default defineConfig({
   preview: {
     cors: true,
   },
-  plugins: [
-    vue(),
-    vueDevTools(),
-    visualizer({
-      emitFile: true,
-      filename: 'stats.html',
-    }),
-    legacy({
-      targets: ['defaults'],
-    }),
-  ],
+  plugins: [vue(), UnoCSS()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   build: {
-    rollupOptions: {
-      external: ['vue'],
+    cssMinify: 'esbuild',
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          const extensions = ['.js', '.ts', '.mjs']
-          if (id.includes('node_modules') && extensions.some((ext) => id.endsWith(ext))) {
-            return 'packages'
-          }
+        codeSplitting: {
+          groups: [
+            { name: 'char-data', test: /src[\\/]assets[\\/]char-data/ },
+            { name: 'vendor', test: /node_modules[\\/](vue|@vue|pinia|lz-string)/ },
+          ],
         },
-      },
-      plugins: [
-        externalGlobals({
-          vue: 'Vue',
-        }),
-      ],
-    },
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
       },
     },
   },

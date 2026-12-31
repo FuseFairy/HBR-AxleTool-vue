@@ -1,114 +1,78 @@
 {
-  "二階堂 三鄉": {
-    "value": "二階堂 三鄉",
-    "names": { "zh-TW": "二階堂 三鄉", "jp": "二階堂 三郷", "zh-CN": "二阶堂 三乡", "zh-CN-CN": "二阶堂 三乡" },
-    "english name": "Misato_Nikaido",
-    "style": {
-      "最年少名人": {
-        "value": "最年少名人",
-        "names": { "zh-TW": "最年少名人", "jp": "最年少名人", "zh-CN": "最年少名人", "zh-CN-CN": "最年轻名人" },
-        "id": "001"
+  "squad": "31D",
+  "characters": [
+    {
+      "id": "31D:Misato_Nikaido",
+      "folder": "Misato_Nikaido",
+      "names": {
+        "zh-TW": "二階堂 三鄉",
+        "jp": "二階堂 三郷",
+        "zh-CN": "二阶堂 三乡",
+        "zh-CN-CN": "二阶堂 三乡"
       },
-      "今昔之感，思緒萬千": {
-        "value": "今昔之感，思緒萬千",
-        "names": {
-          "zh-TW": "今昔之感，思緒萬千",
-          "jp": "今昔の感、想いは往きて",
-          "zh-CN": "今昔之感，思绪万千",
-          "zh-CN-CN": "古今杂感忆犹存"
-        },
-        "id": "002"
-      },
-      "甜蜜的悠閒時光": {
-        "value": "甜蜜的悠閒時光",
-        "names": {
-          "zh-TW": "甜蜜的悠閒時光",
-          "jp": "甘い悠々時光",
-          "zh-CN": "甜蜜的悠闲时光",
-          "zh-CN-CN": "甜美的悠闲时光"
-        },
-        "id": "004"
-      },
-      "對朋友的探究心 ": {
-        "value": "對朋友的探究心 ",
-        "names": {
-          "zh-TW": "對朋友的探究心 ",
-          "jp": "友への探究心",
-          "zh-CN": "对朋友的探究心",
-          "zh-CN-CN": "对朋友的探究心"
-        },
-        "id": "008"
-      },
-      "至高無上的終局": {
-        "value": "至高無上的終局",
-        "names": { "zh-TW": "至高無上的終局", "jp": "無上の終局", "zh-CN": "至高无上的终局", "zh-CN-CN": "无上的终局" },
-        "id": "003"
-      },
-      "Holiday Ring a Bell": {
-        "value": "Holiday Ring a Bell",
-        "names": {
-          "zh-TW": "Holiday Ring a Bell",
-          "jp": "Holiday Ring a Bell",
-          "zh-CN": "Holiday Ring a Bell",
-          "zh-CN-CN": "Holiday Ring a Bell"
-        },
-        "id": "005"
-      },
-      "Lead by Example": {
-        "value": "Lead by Example",
-        "names": {
-          "zh-TW": "Lead by Example",
-          "jp": "Lead by Example",
-          "zh-CN": "Lead by Example",
-          "zh-CN-CN": "Lead by Example"
-        },
-        "id": "006"
-      },
-      "藍天全力應援歌": {
-        "value": "藍天全力應援歌",
-        "names": {
-          "zh-TW": "藍天全力應援歌",
-          "jp": "アオゾラ全力応援歌",
-          "zh-CN": "蓝天全力应援歌",
-          "zh-CN-CN": "蓝天全力应援歌"
-        },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "扳殺": {
-          "value": "扳殺",
-          "names": { "zh-TW": "扳殺", "jp": "ハネ殺し", "zh-CN": "扳杀", "zh-CN-CN": "扳杀棋" },
+      "skills": [
+        {
+          "id": "31D:Misato_Nikaido:c0",
+          "names": {
+            "zh-TW": "扳殺",
+            "jp": "ハネ殺し",
+            "zh-CN": "扳杀",
+            "zh-CN-CN": "扳杀棋"
+          },
           "sp": 5
         },
-        "冷卻": {
-          "value": "冷卻",
-          "names": { "zh-TW": "冷卻", "jp": "クールダウン", "zh-CN": "冷却", "zh-CN-CN": "冷却" },
+        {
+          "id": "31D:Misato_Nikaido:c1",
+          "names": {
+            "zh-TW": "冷卻",
+            "jp": "クールダウン",
+            "zh-CN": "冷却",
+            "zh-CN-CN": "冷却"
+          },
           "sp": 5
         },
-        "究極的一手": {
-          "value": "究極的一手",
-          "names": { "zh-TW": "究極的一手", "jp": "極点の一手", "zh-CN": "究极的一手", "zh-CN-CN": "究极的一手" },
+        {
+          "id": "31D:Misato_Nikaido:c2",
+          "names": {
+            "zh-TW": "究極的一手",
+            "jp": "極点の一手",
+            "zh-CN": "究极的一手",
+            "zh-CN-CN": "究极的一手"
+          },
           "sp": 8
         },
-        "石塔的手筋": {
-          "value": "石塔的手筋",
-          "names": { "zh-TW": "石塔的手筋", "jp": "石塔の手筋", "zh-CN": "石塔的手筋", "zh-CN-CN": "石塔的手筋" },
+        {
+          "id": "31D:Misato_Nikaido:c3",
+          "names": {
+            "zh-TW": "石塔的手筋",
+            "jp": "石塔の手筋",
+            "zh-CN": "石塔的手筋",
+            "zh-CN-CN": "石塔的手筋"
+          },
           "sp": 11
         },
-        "石塔的手筋+": {
-          "value": "石塔的手筋+",
-          "names": { "zh-TW": "石塔的手筋+", "jp": "石塔の手筋+", "zh-CN": "石塔的手筋+", "zh-CN-CN": "石塔的手筋+" },
+        {
+          "id": "31D:Misato_Nikaido:c4",
+          "names": {
+            "zh-TW": "石塔的手筋+",
+            "jp": "石塔の手筋+",
+            "zh-CN": "石塔的手筋+",
+            "zh-CN-CN": "石塔的手筋+"
+          },
           "sp": 11
         },
-        "北風的昴星": {
-          "value": "北風的昴星",
-          "names": { "zh-TW": "北風的昴星", "jp": "北風のスバル", "zh-CN": "北风的昴星", "zh-CN-CN": "北风之昴宿" },
+        {
+          "id": "31D:Misato_Nikaido:c5",
+          "names": {
+            "zh-TW": "北風的昴星",
+            "jp": "北風のスバル",
+            "zh-CN": "北风的昴星",
+            "zh-CN-CN": "北风之昴宿"
+          },
           "sp": 4
         },
-        "補充甜點！": {
-          "value": "補充甜點！",
+        {
+          "id": "31D:Misato_Nikaido:c6",
           "names": {
             "zh-TW": "補充甜點！",
             "jp": "スイーツチャージ！",
@@ -117,131 +81,208 @@
           },
           "sp": 5
         },
-        "優勢": {
-          "value": "優勢",
-          "names": { "zh-TW": "優勢", "jp": "追風", "zh-CN": "优势", "zh-CN-CN": "顺风" },
+        {
+          "id": "31D:Misato_Nikaido:c7",
+          "names": {
+            "zh-TW": "優勢",
+            "jp": "追風",
+            "zh-CN": "优势",
+            "zh-CN-CN": "顺风"
+          },
           "sp": 12
         },
-        "理解的喜悅": {
-          "value": "理解的喜悅",
-          "names": { "zh-TW": "理解的喜悅", "jp": "理解する喜び", "zh-CN": "理解的喜悦", "zh-CN-CN": "理解的喜悦" },
-          "sp": 8
-        }
-      },
-      "Holiday Ring a Bell": {
-        "冰凍圓舞曲": {
-          "value": "冰凍圓舞曲",
+        {
+          "id": "31D:Misato_Nikaido:c8",
           "names": {
-            "zh-TW": "冰凍圓舞曲",
-            "jp": "フローズン・ワルツ",
-            "zh-CN": "冷冻圆舞曲",
-            "zh-CN-CN": "冰雪华尔兹"
+            "zh-TW": "理解的喜悅",
+            "jp": "理解する喜び",
+            "zh-CN": "理解的喜悦",
+            "zh-CN-CN": "理解的喜悦"
           },
-          "sp": 14
-        }
-      },
-      "Lead by Example": {
-        "國士無雙": {
-          "value": "國士無雙",
-          "names": { "zh-TW": "國士無雙", "jp": "国士無双", "zh-CN": "国士无双", "zh-CN-CN": "国士无双" },
-          "sp": 13
-        }
-      },
-      "藍天全力應援歌": {
-        "三三七拍": {
-          "value": "三三七拍",
-          "names": { "zh-TW": "三三七拍", "jp": "三三七拍子", "zh-CN": "三三七拍", "zh-CN-CN": "三三七拍子" },
           "sp": 8
-        },
-        "活力聲援": {
-          "value": "活力聲援",
-          "names": { "zh-TW": "活力聲援", "jp": "チアフル・エール", "zh-CN": "活力声援", "zh-CN-CN": "活力应援" },
-          "sp": 14
         }
-      }
+      ],
+      "styles": [
+        {
+          "id": "31D:Misato_Nikaido:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "最年少名人",
+            "jp": "最年少名人",
+            "zh-CN": "最年少名人",
+            "zh-CN-CN": "最年轻名人"
+          }
+        },
+        {
+          "id": "31D:Misato_Nikaido:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "今昔之感，思緒萬千",
+            "jp": "今昔の感、想いは往きて",
+            "zh-CN": "今昔之感，思绪万千",
+            "zh-CN-CN": "古今杂感忆犹存"
+          }
+        },
+        {
+          "id": "31D:Misato_Nikaido:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "甜蜜的悠閒時光",
+            "jp": "甘い悠々時光",
+            "zh-CN": "甜蜜的悠闲时光",
+            "zh-CN-CN": "甜美的悠闲时光"
+          }
+        },
+        {
+          "id": "31D:Misato_Nikaido:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "對朋友的探究心",
+            "jp": "友への探究心",
+            "zh-CN": "对朋友的探究心",
+            "zh-CN-CN": "对朋友的探究心"
+          }
+        },
+        {
+          "id": "31D:Misato_Nikaido:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "至高無上的終局",
+            "jp": "無上の終局",
+            "zh-CN": "至高无上的终局",
+            "zh-CN-CN": "无上的终局"
+          }
+        },
+        {
+          "id": "31D:Misato_Nikaido:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "Holiday Ring a Bell",
+            "jp": "Holiday Ring a Bell",
+            "zh-CN": "Holiday Ring a Bell",
+            "zh-CN-CN": "Holiday Ring a Bell"
+          },
+          "skills": [
+            {
+              "id": "31D:Misato_Nikaido:005:s0",
+              "names": {
+                "zh-TW": "冰凍圓舞曲",
+                "jp": "フローズン・ワルツ",
+                "zh-CN": "冷冻圆舞曲",
+                "zh-CN-CN": "冰雪华尔兹"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31D:Misato_Nikaido:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "Lead by Example",
+            "jp": "Lead by Example",
+            "zh-CN": "Lead by Example",
+            "zh-CN-CN": "Lead by Example"
+          },
+          "skills": [
+            {
+              "id": "31D:Misato_Nikaido:006:s0",
+              "names": {
+                "zh-TW": "國士無雙",
+                "jp": "国士無双",
+                "zh-CN": "国士无双",
+                "zh-CN-CN": "国士无双"
+              },
+              "sp": 13
+            }
+          ]
+        },
+        {
+          "id": "31D:Misato_Nikaido:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "藍天全力應援歌",
+            "jp": "アオゾラ全力応援歌",
+            "zh-CN": "蓝天全力应援歌",
+            "zh-CN-CN": "蓝天全力应援歌"
+          },
+          "skills": [
+            {
+              "id": "31D:Misato_Nikaido:007:s0",
+              "names": {
+                "zh-TW": "三三七拍",
+                "jp": "三三七拍子",
+                "zh-CN": "三三七拍",
+                "zh-CN-CN": "三三七拍子"
+              },
+              "sp": 8
+            },
+            {
+              "id": "31D:Misato_Nikaido:007:s1",
+              "names": {
+                "zh-TW": "活力聲援",
+                "jp": "チアフル・エール",
+                "zh-CN": "活力声援",
+                "zh-CN-CN": "活力应援"
+              },
+              "sp": 14
+            }
+          ]
+        }
+      ]
     },
-    "passive skill": {}
-  },
-  "石井 色葉": {
-    "value": "石井 色葉",
-    "names": { "zh-TW": "石井 色葉", "jp": "石井 色葉", "zh-CN": "石井 色叶", "zh-CN-CN": "石井 色叶" },
-    "english name": "Iroha_Ishii",
-    "style": {
-      "輕鬆多彩": {
-        "value": "輕鬆多彩",
-        "names": { "zh-TW": "輕鬆多彩", "jp": "お気楽カラフル", "zh-CN": "轻松多彩", "zh-CN-CN": "轻松多彩" },
-        "id": "001"
+    {
+      "id": "31D:Iroha_Ishii",
+      "folder": "Iroha_Ishii",
+      "names": {
+        "zh-TW": "石井 色葉",
+        "jp": "石井 色葉",
+        "zh-CN": "石井 色叶",
+        "zh-CN-CN": "石井 色叶"
       },
-      "色彩繽紛的靈感": {
-        "value": "色彩繽紛的靈感",
-        "names": {
-          "zh-TW": "色彩繽紛的靈感",
-          "jp": "多彩なるインスピレーション",
-          "zh-CN": "色彩缤纷的灵感",
-          "zh-CN-CN": "多样的灵感"
-        },
-        "id": "002"
-      },
-      "純粹情感": {
-        "value": "純粹情感",
-        "names": { "zh-TW": "純粹情感", "jp": "ピュア・エモーション", "zh-CN": "纯粹情感", "zh-CN-CN": "纯粹的心绪" },
-        "id": "003"
-      },
-      "破壞無彩色之牆": {
-        "value": "破壞無彩色之牆",
-        "names": {
-          "zh-TW": "破壞無彩色之牆",
-          "jp": "撃砕の無彩色",
-          "zh-CN": "破坏无彩色之墙",
-          "zh-CN-CN": "击碎无彩色"
-        },
-        "id": "004"
-      },
-      "滿溢的情感": {
-        "value": "滿溢的情感",
-        "names": {
-          "zh-TW": "滿溢的情感",
-          "jp": "センシティビティ・オーバーフロー",
-          "zh-CN": "满溢的情感",
-          "zh-CN-CN": "满溢的情感"
-        },
-        "id": "005"
-      },
-      "幸福彩度": {
-        "value": "幸福彩度",
-        "names": { "zh-TW": "幸福彩度", "jp": "ハピネス・クロマ", "zh-CN": "幸福彩度", "zh-CN-CN": "幸福彩度" },
-        "id": "006"
-      },
-      "禁忌的組合": {
-        "value": "禁忌的組合",
-        "names": { "zh-TW": "禁忌的組合", "jp": "禁忌のシンセサイズ", "zh-CN": "禁忌的组合", "zh-CN-CN": "禁忌的组合" },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "增強": {
-          "value": "增強",
-          "names": { "zh-TW": "增強", "jp": "エンハンス", "zh-CN": "增强", "zh-CN-CN": "强化" },
+      "skills": [
+        {
+          "id": "31D:Iroha_Ishii:c0",
+          "names": {
+            "zh-TW": "增強",
+            "jp": "エンハンス",
+            "zh-CN": "增强",
+            "zh-CN-CN": "强化"
+          },
           "sp": 6
         },
-        "極彩射擊": {
-          "value": "極彩射擊",
-          "names": { "zh-TW": "極彩射擊", "jp": "ヴィヴィットシュート", "zh-CN": "极彩射击", "zh-CN-CN": "极彩色射击" },
+        {
+          "id": "31D:Iroha_Ishii:c1",
+          "names": {
+            "zh-TW": "極彩射擊",
+            "jp": "ヴィヴィットシュート",
+            "zh-CN": "极彩射击",
+            "zh-CN-CN": "极彩色射击"
+          },
           "sp": 5
         },
-        "戰鬥熱情": {
-          "value": "戰鬥熱情",
-          "names": { "zh-TW": "戰鬥熱情", "jp": "ファイトパッション", "zh-CN": "战斗热情", "zh-CN-CN": "斗志昂扬" },
+        {
+          "id": "31D:Iroha_Ishii:c2",
+          "names": {
+            "zh-TW": "戰鬥熱情",
+            "jp": "ファイトパッション",
+            "zh-CN": "战斗热情",
+            "zh-CN-CN": "斗志昂扬"
+          },
           "sp": 7
         },
-        "飽和增強": {
-          "value": "飽和增強",
-          "names": { "zh-TW": "飽和增強", "jp": "フィルエンハンス", "zh-CN": "饱和增强", "zh-CN-CN": "饱和强化" },
+        {
+          "id": "31D:Iroha_Ishii:c3",
+          "names": {
+            "zh-TW": "飽和增強",
+            "jp": "フィルエンハンス",
+            "zh-CN": "饱和增强",
+            "zh-CN-CN": "饱和强化"
+          },
           "sp": 9
         },
-        "無色子彈": {
-          "value": "無色子彈",
+        {
+          "id": "31D:Iroha_Ishii:c4",
           "names": {
             "zh-TW": "無色子彈",
             "jp": "アクロマティックバレット",
@@ -250,8 +291,8 @@
           },
           "sp": 12
         },
-        "無色子彈+": {
-          "value": "無色子彈+",
+        {
+          "id": "31D:Iroha_Ishii:c5",
           "names": {
             "zh-TW": "無色子彈+",
             "jp": "アクロマティックバレット+",
@@ -260,136 +301,189 @@
           },
           "sp": 12
         },
-        "五彩繽紛": {
-          "value": "五彩繽紛",
-          "names": { "zh-TW": "五彩繽紛", "jp": "極彩色", "zh-CN": "五彩缤纷", "zh-CN-CN": "极致色彩" },
+        {
+          "id": "31D:Iroha_Ishii:c6",
+          "names": {
+            "zh-TW": "五彩繽紛",
+            "jp": "極彩色",
+            "zh-CN": "五彩缤纷",
+            "zh-CN-CN": "极致色彩"
+          },
           "sp": 10
         },
-        "雷光": {
-          "value": "雷光",
-          "names": { "zh-TW": "雷光", "jp": "レビン", "zh-CN": "雷光", "zh-CN-CN": "雷光" },
+        {
+          "id": "31D:Iroha_Ishii:c7",
+          "names": {
+            "zh-TW": "雷光",
+            "jp": "レビン",
+            "zh-CN": "雷光",
+            "zh-CN-CN": "雷光"
+          },
           "sp": 14
         },
-        "瘋狂鍊金術": {
-          "value": "瘋狂鍊金術",
-          "names": { "zh-TW": "瘋狂鍊金術", "jp": "マッドアルケミー", "zh-CN": "疯狂炼金术", "zh-CN-CN": "疯狂炼金术" },
+        {
+          "id": "31D:Iroha_Ishii:c8",
+          "names": {
+            "zh-TW": "瘋狂鍊金術",
+            "jp": "マッドアルケミー",
+            "zh-CN": "疯狂炼金术",
+            "zh-CN-CN": "疯狂炼金术"
+          },
           "sp": 10
         }
-      },
-      "滿溢的情感": {
-        "奇觀藝術": {
-          "value": "奇觀藝術",
-          "names": { "zh-TW": "奇觀藝術", "jp": "スペクタクルアート", "zh-CN": "奇观艺术", "zh-CN-CN": "奇观艺术" },
-          "sp": 14
-        }
-      },
-      "幸福彩度": {
-        "晴空捧花彈": {
-          "value": "晴空捧花彈",
+      ],
+      "passives": [
+        {
+          "id": "31D:Iroha_Ishii:p0",
           "names": {
-            "zh-TW": "晴空捧花彈",
-            "jp": "ファーマメントブーケショット",
-            "zh-CN": "晴空捧花弹",
-            "zh-CN-CN": "天穹捧花射击"
-          },
-          "sp": 13
+            "zh-TW": "光彩絢爛的光譜",
+            "jp": "光彩陸離のスペクトル",
+            "zh-CN": "光彩绚烂的光谱",
+            "zh-CN-CN": "光怪陆离的光谱"
+          }
         }
-      },
-      "禁忌的組合": {
-        "死亡科學怪人": {
-          "value": "死亡科學怪人",
+      ],
+      "styles": [
+        {
+          "id": "31D:Iroha_Ishii:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "死亡科學怪人",
-            "jp": "フランケン・オブ・ザ・デッド",
-            "zh-CN": "死亡科学怪人",
-            "zh-CN-CN": "死亡科学怪人"
+            "zh-TW": "輕鬆多彩",
+            "jp": "お気楽カラフル",
+            "zh-CN": "轻松多彩",
+            "zh-CN-CN": "轻松多彩"
+          }
+        },
+        {
+          "id": "31D:Iroha_Ishii:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "色彩繽紛的靈感",
+            "jp": "多彩なるインスピレーション",
+            "zh-CN": "色彩缤纷的灵感",
+            "zh-CN-CN": "多样的灵感"
+          }
+        },
+        {
+          "id": "31D:Iroha_Ishii:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "純粹情感",
+            "jp": "ピュア・エモーション",
+            "zh-CN": "纯粹情感",
+            "zh-CN-CN": "纯粹的心绪"
+          }
+        },
+        {
+          "id": "31D:Iroha_Ishii:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "破壞無彩色之牆",
+            "jp": "撃砕の無彩色",
+            "zh-CN": "破坏无彩色之墙",
+            "zh-CN-CN": "击碎无彩色"
+          }
+        },
+        {
+          "id": "31D:Iroha_Ishii:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "滿溢的情感",
+            "jp": "センシティビティ・オーバーフロー",
+            "zh-CN": "满溢的情感",
+            "zh-CN-CN": "满溢的情感"
           },
-          "sp": 14
+          "skills": [
+            {
+              "id": "31D:Iroha_Ishii:005:s0",
+              "names": {
+                "zh-TW": "奇觀藝術",
+                "jp": "スペクタクルアート",
+                "zh-CN": "奇观艺术",
+                "zh-CN-CN": "奇观艺术"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31D:Iroha_Ishii:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "幸福彩度",
+            "jp": "ハピネス・クロマ",
+            "zh-CN": "幸福彩度",
+            "zh-CN-CN": "幸福彩度"
+          },
+          "skills": [
+            {
+              "id": "31D:Iroha_Ishii:006:s0",
+              "names": {
+                "zh-TW": "晴空捧花彈",
+                "jp": "ファーマメントブーケショット",
+                "zh-CN": "晴空捧花弹",
+                "zh-CN-CN": "天穹捧花射击"
+              },
+              "sp": 13
+            }
+          ]
+        },
+        {
+          "id": "31D:Iroha_Ishii:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "禁忌的組合",
+            "jp": "禁忌のシンセサイズ",
+            "zh-CN": "禁忌的组合",
+            "zh-CN-CN": "禁忌的组合"
+          },
+          "skills": [
+            {
+              "id": "31D:Iroha_Ishii:007:s0",
+              "names": {
+                "zh-TW": "死亡科學怪人",
+                "jp": "フランケン・オブ・ザ・デッド",
+                "zh-CN": "死亡科学怪人",
+                "zh-CN-CN": "死亡科学怪人"
+              },
+              "sp": 14
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {
-      "光彩絢爛的光譜": {
-        "value": "光彩絢爛的光譜",
-        "names": {
-          "zh-TW": "光彩絢爛的光譜",
-          "jp": "光彩陸離のスペクトル",
-          "zh-CN": "光彩绚烂的光谱",
-          "zh-CN-CN": "光怪陆离的光谱"
-        }
-      }
-    }
-  },
-  "命 吹雪": {
-    "value": "命 吹雪",
-    "names": { "zh-TW": "命 吹雪", "jp": "命 吹雪", "zh-CN": "命 吹雪", "zh-CN-CN": "命 吹雪" },
-    "english name": "Fubuki_Mikoto",
-    "style": {
-      "Metal Crazy": {
-        "value": "Metal Crazy",
-        "names": { "zh-TW": "Metal Crazy", "jp": "Metal Crazy", "zh-CN": "Metal Crazy", "zh-CN-CN": "Metal Crazy" },
-        "id": "001"
+    {
+      "id": "31D:Fubuki_Mikoto",
+      "folder": "Fubuki_Mikoto",
+      "names": {
+        "zh-TW": "命 吹雪",
+        "jp": "命 吹雪",
+        "zh-CN": "命 吹雪",
+        "zh-CN-CN": "命 吹雪"
       },
-      "Silent Reverberations": {
-        "value": "Silent Reverberations",
-        "names": {
-          "zh-TW": "Silent Reverberations",
-          "jp": "Silent Reverberations",
-          "zh-CN": "Silent Reverberations",
-          "zh-CN-CN": "Silent Reverberations"
-        },
-        "id": "002"
-      },
-      "擺脫束縛": {
-        "value": "擺脫束縛",
-        "names": { "zh-TW": "擺脫束縛", "jp": "しがらみからの解放", "zh-CN": "摆脱束缚", "zh-CN-CN": "摆脱束缚" },
-        "id": "006"
-      },
-      "末日要幹嘛？": {
-        "value": "末日要幹嘛？",
-        "names": {
-          "zh-TW": "末日要幹嘛？",
-          "jp": "終末なにする？",
-          "zh-CN": "末日要干嘛？",
-          "zh-CN-CN": "末日要干嘛？"
-        },
-        "id": "003"
-      },
-      "Frozen Moon, Melting Heart": {
-        "value": "Frozen Moon, Melting Heart",
-        "names": {
-          "zh-TW": "Frozen Moon, Melting Heart",
-          "jp": "Frozen Moon, Melting Heart",
-          "zh-CN": "Frozen Moon, Melting Heart",
-          "zh-CN-CN": "Frozen Moon, Melting Heart"
-        },
-        "id": "004"
-      },
-      "崩壞之夜的繆思": {
-        "value": "崩壞之夜的繆思",
-        "names": {
-          "zh-TW": "崩壞之夜的繆思",
-          "jp": "壊れた夜のミューズ",
-          "zh-CN": "崩坏之夜的缪斯",
-          "zh-CN-CN": "崩坏之夜的缪斯"
-        },
-        "id": "005"
-      }
-    },
-    "skill": {
-      "common": {
-        "狂怒嘶吼": {
-          "value": "狂怒嘶吼",
-          "names": { "zh-TW": "狂怒嘶吼", "jp": "レイジングシャウト", "zh-CN": "狂怒嘶吼", "zh-CN-CN": "怒吼" },
+      "skills": [
+        {
+          "id": "31D:Fubuki_Mikoto:c0",
+          "names": {
+            "zh-TW": "狂怒嘶吼",
+            "jp": "レイジングシャウト",
+            "zh-CN": "狂怒嘶吼",
+            "zh-CN-CN": "怒吼"
+          },
           "sp": 5
         },
-        "R.I.P.": {
-          "value": "R.I.P.",
-          "names": { "zh-TW": "R.I.P.", "jp": "R.I.P.", "zh-CN": "R.I.P.", "zh-CN-CN": "R.I.P." },
+        {
+          "id": "31D:Fubuki_Mikoto:c1",
+          "names": {
+            "zh-TW": "R.I.P.",
+            "jp": "R.I.P.",
+            "zh-CN": "R.I.P.",
+            "zh-CN-CN": "R.I.P."
+          },
           "sp": 7
         },
-        "可別先掛點了啊": {
-          "value": "可別先掛點了啊",
+        {
+          "id": "31D:Fubuki_Mikoto:c2",
           "names": {
             "zh-TW": "可別先掛點了啊",
             "jp": "先に逝くなよ",
@@ -398,8 +492,8 @@
           },
           "sp": 6
         },
-        "以破滅道晚安": {
-          "value": "以破滅道晚安",
+        {
+          "id": "31D:Fubuki_Mikoto:c3",
           "names": {
             "zh-TW": "以破滅道晚安",
             "jp": "破滅でおやすみ",
@@ -408,8 +502,8 @@
           },
           "sp": 13
         },
-        "以破滅道晚安+": {
-          "value": "以破滅道晚安+",
+        {
+          "id": "31D:Fubuki_Mikoto:c4",
           "names": {
             "zh-TW": "以破滅道晚安+",
             "jp": "破滅でおやすみ+",
@@ -418,154 +512,186 @@
           },
           "sp": 12
         },
-        "補償": {
-          "value": "補償",
-          "names": { "zh-TW": "補償", "jp": "コンペンセーション", "zh-CN": "补偿", "zh-CN-CN": "补偿" },
+        {
+          "id": "31D:Fubuki_Mikoto:c5",
+          "names": {
+            "zh-TW": "補償",
+            "jp": "コンペンセーション",
+            "zh-CN": "补偿",
+            "zh-CN-CN": "补偿"
+          },
           "sp": 5
         },
-        "孤獨之刃": {
-          "value": "孤獨之刃",
-          "names": { "zh-TW": "孤獨之刃", "jp": "ロンリーブレード", "zh-CN": "孤独之刃", "zh-CN-CN": "孤独之刃" },
+        {
+          "id": "31D:Fubuki_Mikoto:c6",
+          "names": {
+            "zh-TW": "孤獨之刃",
+            "jp": "ロンリーブレード",
+            "zh-CN": "孤独之刃",
+            "zh-CN-CN": "孤独之刃"
+          },
           "sp": 10
         },
-        "心靈重置": {
-          "value": "心靈重置",
-          "names": { "zh-TW": "心靈重置", "jp": "メンタルリセット", "zh-CN": "心灵重置", "zh-CN-CN": "心灵重置" },
+        {
+          "id": "31D:Fubuki_Mikoto:c7",
+          "names": {
+            "zh-TW": "心靈重置",
+            "jp": "メンタルリセット",
+            "zh-CN": "心灵重置",
+            "zh-CN-CN": "心灵重置"
+          },
           "sp": 4
         }
-      },
-      "Frozen Moon, Melting Heart": {
-        "給你的禮物": {
-          "value": "給你的禮物",
+      ],
+      "styles": [
+        {
+          "id": "31D:Fubuki_Mikoto:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "給你的禮物",
-            "jp": "プレゼント・フォー・ユー",
-            "zh-CN": "给你的礼物",
-            "zh-CN-CN": "给你的礼物"
-          },
-          "sp": 16
-        }
-      },
-      "崩壞之夜的繆思": {
-        "奏響終焉業火": {
-          "value": "奏響終焉業火",
+            "zh-TW": "Metal Crazy",
+            "jp": "Metal Crazy",
+            "zh-CN": "Metal Crazy",
+            "zh-CN-CN": "Metal Crazy"
+          }
+        },
+        {
+          "id": "31D:Fubuki_Mikoto:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "奏響終焉業火",
-            "jp": "奏でられし終焉の業火",
-            "zh-CN": "奏响终焉业火",
-            "zh-CN-CN": "奏响终焉业火"
+            "zh-TW": "Silent Reverberations",
+            "jp": "Silent Reverberations",
+            "zh-CN": "Silent Reverberations",
+            "zh-CN-CN": "Silent Reverberations"
+          }
+        },
+        {
+          "id": "31D:Fubuki_Mikoto:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "擺脫束縛",
+            "jp": "しがらみからの解放",
+            "zh-CN": "摆脱束缚",
+            "zh-CN-CN": "摆脱束缚"
+          }
+        },
+        {
+          "id": "31D:Fubuki_Mikoto:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "末日要幹嘛？",
+            "jp": "終末なにする？",
+            "zh-CN": "末日要干嘛？",
+            "zh-CN-CN": "末日要干嘛？"
+          }
+        },
+        {
+          "id": "31D:Fubuki_Mikoto:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "Frozen Moon, Melting Heart",
+            "jp": "Frozen Moon, Melting Heart",
+            "zh-CN": "Frozen Moon, Melting Heart",
+            "zh-CN-CN": "Frozen Moon, Melting Heart"
           },
-          "sp": 0
+          "skills": [
+            {
+              "id": "31D:Fubuki_Mikoto:004:s0",
+              "names": {
+                "zh-TW": "給你的禮物",
+                "jp": "プレゼント・フォー・ユー",
+                "zh-CN": "给你的礼物",
+                "zh-CN-CN": "给你的礼物"
+              },
+              "sp": 16
+            }
+          ]
+        },
+        {
+          "id": "31D:Fubuki_Mikoto:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "崩壞之夜的繆思",
+            "jp": "壊れた夜のミューズ",
+            "zh-CN": "崩坏之夜的缪斯",
+            "zh-CN-CN": "崩坏之夜的缪斯"
+          },
+          "skills": [
+            {
+              "id": "31D:Fubuki_Mikoto:005:s0",
+              "names": {
+                "zh-TW": "奏響終焉業火",
+                "jp": "奏でられし終焉の業火",
+                "zh-CN": "奏响终焉业火",
+                "zh-CN-CN": "奏响终焉业火"
+              },
+              "sp": 0
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {}
-  },
-  "室伏 理沙": {
-    "value": "室伏 理沙",
-    "names": { "zh-TW": "室伏 理沙", "jp": "室伏 理沙", "zh-CN": "室伏 理沙", "zh-CN-CN": "室伏 理沙" },
-    "english name": "Risa_Murofushi",
-    "style": {
-      "母愛的接球手": {
-        "value": "母愛的接球手",
-        "names": {
-          "zh-TW": "母愛的接球手",
-          "jp": "親愛のレシーバー",
-          "zh-CN": "母爱的接球手",
-          "zh-CN-CN": "亲爱的垫球手"
-        },
-        "id": "001"
+    {
+      "id": "31D:Risa_Murofushi",
+      "folder": "Risa_Murofushi",
+      "names": {
+        "zh-TW": "室伏 理沙",
+        "jp": "室伏 理沙",
+        "zh-CN": "室伏 理沙",
+        "zh-CN-CN": "室伏 理沙"
       },
-      "痛痛飛走～♪": {
-        "value": "痛痛飛走～♪",
-        "names": {
-          "zh-TW": "痛痛飛走～♪",
-          "jp": "痛いの痛いの飛んでけ〜♪",
-          "zh-CN": "痛痛飞走～♪",
-          "zh-CN-CN": "痛痛全都飞走吧♪"
-        },
-        "id": "002"
-      },
-      "蔚藍之花": {
-        "value": "蔚藍之花",
-        "names": { "zh-TW": "蔚藍之花", "jp": "あまいろの花", "zh-CN": "蔚蓝之花", "zh-CN-CN": "蔚蓝之花" },
-        "id": "003"
-      },
-      "溫馨時光": {
-        "value": "溫馨時光",
-        "names": { "zh-TW": "溫馨時光", "jp": "ハートフルデイズ", "zh-CN": "温馨时光", "zh-CN-CN": "温馨时光" },
-        "id": "006"
-      },
-      "趕快回家吧": {
-        "value": "趕快回家吧",
-        "names": {
-          "zh-TW": "趕快回家吧",
-          "jp": "早くおうちに帰りましょ",
-          "zh-CN": "赶快回家吧",
-          "zh-CN-CN": "早点回家吧"
-        },
-        "id": "004"
-      },
-      "潛入，面帶笑容參加技術交流會": {
-        "value": "潛入，面帶笑容參加技術交流會",
-        "names": {
-          "zh-TW": "潛入，面帶笑容參加技術交流會",
-          "jp": "潜入、笑顔で技術交流会",
-          "zh-CN": "潜入，面带笑容参加技术交流会",
-          "zh-CN-CN": "潜入，面带笑容参加技术交流会"
-        },
-        "id": "005"
-      },
-      "今晚，在櫻花照映之下": {
-        "value": "今晚，在櫻花照映之下",
-        "names": {
-          "zh-TW": "今晚，在櫻花照映之下",
-          "jp": "今宵、花明かりの下で",
-          "zh-CN": "今晚，在樱花照映之下",
-          "zh-CN-CN": "今夜，于摇曳花影之下"
-        },
-        "id": "007"
-      },
-      "療癒大腿枕": {
-        "value": "療癒大腿枕",
-        "names": {
-          "zh-TW": "療癒大腿枕",
-          "jp": "ヒーリング・ラップピロー",
-          "zh-CN": "疗愈大腿枕",
-          "zh-CN-CN": "疗愈大腿枕"
-        },
-        "id": "008"
-      }
-    },
-    "skill": {
-      "common": {
-        "回復": {
-          "value": "回復",
-          "names": { "zh-TW": "回復", "jp": "リカバー", "zh-CN": "回复", "zh-CN-CN": "恢复" },
+      "skills": [
+        {
+          "id": "31D:Risa_Murofushi:c0",
+          "names": {
+            "zh-TW": "回復",
+            "jp": "リカバー",
+            "zh-CN": "回复",
+            "zh-CN-CN": "恢复"
+          },
           "sp": 5
         },
-        "重生彈": {
-          "value": "重生彈",
-          "names": { "zh-TW": "重生彈", "jp": "リバースショット", "zh-CN": "重生弹", "zh-CN-CN": "逆转射击" },
+        {
+          "id": "31D:Risa_Murofushi:c1",
+          "names": {
+            "zh-TW": "重生彈",
+            "jp": "リバースショット",
+            "zh-CN": "重生弹",
+            "zh-CN-CN": "逆转射击"
+          },
           "sp": 5
         },
-        "淒美覺醒": {
-          "value": "淒美覺醒",
-          "names": { "zh-TW": "淒美覺醒", "jp": "儚き目覚め", "zh-CN": "凄美觉醒", "zh-CN-CN": "如梦的觉醒" },
+        {
+          "id": "31D:Risa_Murofushi:c2",
+          "names": {
+            "zh-TW": "淒美覺醒",
+            "jp": "儚き目覚め",
+            "zh-CN": "凄美觉醒",
+            "zh-CN-CN": "如梦的觉醒"
+          },
           "sp": 7
         },
-        "飽和回復": {
-          "value": "飽和回復",
-          "names": { "zh-TW": "飽和回復", "jp": "フィルリカバー", "zh-CN": "饱和回复", "zh-CN-CN": "饱和恢复" },
+        {
+          "id": "31D:Risa_Murofushi:c3",
+          "names": {
+            "zh-TW": "飽和回復",
+            "jp": "フィルリカバー",
+            "zh-CN": "饱和回复",
+            "zh-CN-CN": "饱和恢复"
+          },
           "sp": 8
         },
-        "暖心轟炸機": {
-          "value": "暖心轟炸機",
-          "names": { "zh-TW": "暖心轟炸機", "jp": "ハートフル・ボマー", "zh-CN": "暖心轰炸机", "zh-CN-CN": "爱心爆破" },
+        {
+          "id": "31D:Risa_Murofushi:c4",
+          "names": {
+            "zh-TW": "暖心轟炸機",
+            "jp": "ハートフル・ボマー",
+            "zh-CN": "暖心轰炸机",
+            "zh-CN-CN": "爱心爆破"
+          },
           "sp": 14
         },
-        "暖心轟炸機+": {
-          "value": "暖心轟炸機+",
+        {
+          "id": "31D:Risa_Murofushi:c5",
           "names": {
             "zh-TW": "暖心轟炸機+",
             "jp": "ハートフル・ボマー",
@@ -574,140 +700,218 @@
           },
           "sp": 14
         },
-        "療癒微笑": {
-          "value": "療癒微笑",
-          "names": { "zh-TW": "療癒微笑", "jp": "癒やされスマイル", "zh-CN": "疗愈微笑", "zh-CN-CN": "治愈微笑" },
+        {
+          "id": "31D:Risa_Murofushi:c6",
+          "names": {
+            "zh-TW": "療癒微笑",
+            "jp": "癒やされスマイル",
+            "zh-CN": "疗愈微笑",
+            "zh-CN-CN": "治愈微笑"
+          },
           "sp": 5
         },
-        "活力綻放": {
-          "value": "活力綻放",
-          "names": { "zh-TW": "活力綻放", "jp": "バウンシー・ブルーミー", "zh-CN": "活力绽放", "zh-CN-CN": "活力绽放" },
+        {
+          "id": "31D:Risa_Murofushi:c7",
+          "names": {
+            "zh-TW": "活力綻放",
+            "jp": "バウンシー・ブルーミー",
+            "zh-CN": "活力绽放",
+            "zh-CN-CN": "活力绽放"
+          },
           "sp": 8
         },
-        "天之微笑": {
-          "value": "天之微笑",
-          "names": { "zh-TW": "天之微笑", "jp": "天の微笑み", "zh-CN": "天之微笑", "zh-CN-CN": "上天的微笑" },
+        {
+          "id": "31D:Risa_Murofushi:c8",
+          "names": {
+            "zh-TW": "天之微笑",
+            "jp": "天の微笑み",
+            "zh-CN": "天之微笑",
+            "zh-CN-CN": "上天的微笑"
+          },
           "sp": 4
         }
-      },
-      "潛入，面帶笑容參加技術交流會": {
-        "智慧的恩賜": {
-          "value": "智慧的恩賜",
-          "names": { "zh-TW": "智慧的恩賜", "jp": "叡智の賜物", "zh-CN": "智慧的恩赐", "zh-CN-CN": "智慧的恩赐" },
-          "sp": 14
-        }
-      },
-      "今晚，在櫻花照映之下": {
-        "蝶之邀約，照耀初旭": {
-          "value": "蝶之邀約，照耀初旭",
+      ],
+      "passives": [
+        {
+          "id": "31D:Risa_Murofushi:p0",
           "names": {
-            "zh-TW": "蝶之邀約，照耀初旭",
-            "jp": "胡蝶のいざない、照る初旭",
-            "zh-CN": "蝶之邀约，照耀初旭",
-            "zh-CN-CN": "蝴蝶邀约，初旭映照"
-          },
-          "sp": 9
-        }
-      },
-      "療癒大腿枕": {
-        "好孩子們，集合囉！": {
-          "value": "好孩子們，集合囉！",
+            "zh-TW": "真心款待",
+            "jp": "ふるまうまごころ",
+            "zh-CN": "真心款待",
+            "zh-CN-CN": "真心款待"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:p1",
           "names": {
-            "zh-TW": "好孩子們，集合囉！",
-            "jp": "よいこのみんな、あつまれ！",
-            "zh-CN": "好孩子们，集合囉！",
-            "zh-CN-CN": "好孩子们，集合囉!"
+            "zh-TW": "無限散發的母性",
+            "jp": "溢れ出る母性",
+            "zh-CN": "无限散发的母性",
+            "zh-CN-CN": "无限散发的母性"
+          }
+        }
+      ],
+      "styles": [
+        {
+          "id": "31D:Risa_Murofushi:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "母愛的接球手",
+            "jp": "親愛のレシーバー",
+            "zh-CN": "母爱的接球手",
+            "zh-CN-CN": "亲爱的垫球手"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "痛痛飛走～♪",
+            "jp": "痛いの痛いの飛んでけ〜♪",
+            "zh-CN": "痛痛飞走～♪",
+            "zh-CN-CN": "痛痛全都飞走吧♪"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "蔚藍之花",
+            "jp": "あまいろの花",
+            "zh-CN": "蔚蓝之花",
+            "zh-CN-CN": "蔚蓝之花"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "溫馨時光",
+            "jp": "ハートフルデイズ",
+            "zh-CN": "温馨时光",
+            "zh-CN-CN": "温馨时光"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "趕快回家吧",
+            "jp": "早くおうちに帰りましょ",
+            "zh-CN": "赶快回家吧",
+            "zh-CN-CN": "早点回家吧"
+          }
+        },
+        {
+          "id": "31D:Risa_Murofushi:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "潛入，面帶笑容參加技術交流會",
+            "jp": "潜入、笑顔で技術交流会",
+            "zh-CN": "潜入，面带笑容参加技术交流会",
+            "zh-CN-CN": "潜入，面带笑容参加技术交流会"
           },
-          "sp": 10
+          "skills": [
+            {
+              "id": "31D:Risa_Murofushi:005:s0",
+              "names": {
+                "zh-TW": "智慧的恩賜",
+                "jp": "叡智の賜物",
+                "zh-CN": "智慧的恩赐",
+                "zh-CN-CN": "智慧的恩赐"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31D:Risa_Murofushi:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "今晚，在櫻花照映之下",
+            "jp": "今宵、花明かりの下で",
+            "zh-CN": "今晚，在樱花照映之下",
+            "zh-CN-CN": "今夜，于摇曳花影之下"
+          },
+          "skills": [
+            {
+              "id": "31D:Risa_Murofushi:007:s0",
+              "names": {
+                "zh-TW": "蝶之邀約，照耀初旭",
+                "jp": "胡蝶のいざない、照る初旭",
+                "zh-CN": "蝶之邀约，照耀初旭",
+                "zh-CN-CN": "蝴蝶邀约，初旭映照"
+              },
+              "sp": 9
+            }
+          ]
+        },
+        {
+          "id": "31D:Risa_Murofushi:008",
+          "imgId": "008",
+          "names": {
+            "zh-TW": "療癒大腿枕",
+            "jp": "ヒーリング・ラップピロー",
+            "zh-CN": "疗愈大腿枕",
+            "zh-CN-CN": "疗愈大腿枕"
+          },
+          "skills": [
+            {
+              "id": "31D:Risa_Murofushi:008:s0",
+              "names": {
+                "zh-TW": "好孩子們，集合囉！",
+                "jp": "よいこのみんな、あつまれ！",
+                "zh-CN": "好孩子们，集合囉！",
+                "zh-CN-CN": "好孩子们，集合囉!"
+              },
+              "sp": 10
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {
-      "真心款待": {
-        "value": "真心款待",
-        "names": { "zh-TW": "真心款待", "jp": "ふるまうまごころ", "zh-CN": "真心款待", "zh-CN-CN": "真心款待" }
+    {
+      "id": "31D:Akari_Date",
+      "folder": "Akari_Date",
+      "names": {
+        "zh-TW": "伊達 朱里",
+        "jp": "伊達 朱里",
+        "zh-CN": "伊达 朱里",
+        "zh-CN-CN": "伊达 朱里"
       },
-      "無限散發的母性": {
-        "value": "無限散發的母性",
-        "names": {
-          "zh-TW": "無限散發的母性",
-          "jp": "溢れ出る母性",
-          "zh-CN": "无限散发的母性",
-          "zh-CN-CN": "无限散发的母性"
-        }
-      }
-    }
-  },
-  "伊達 朱里": {
-    "value": "伊達 朱里",
-    "names": { "zh-TW": "伊達 朱里", "jp": "伊達 朱里", "zh-CN": "伊达 朱里", "zh-CN-CN": "伊达 朱里" },
-    "english name": "Akari_Date",
-    "style": {
-      "悲觀王牌": {
-        "value": "悲觀王牌",
-        "names": { "zh-TW": "悲觀王牌", "jp": "ネガティブエース", "zh-CN": "悲观王牌", "zh-CN-CN": "消极的王牌" },
-        "id": "001"
-      },
-      "完美接招": {
-        "value": "完美接招",
-        "names": { "zh-TW": "完美接招", "jp": "マーベルアプローチ", "zh-CN": "完美接招", "zh-CN-CN": "惊奇接触" },
-        "id": "002"
-      },
-      "網球場惡魔": {
-        "value": "網球場惡魔",
-        "names": {
-          "zh-TW": "網球場惡魔",
-          "jp": "テニスコートの悪魔",
-          "zh-CN": "网球场恶魔",
-          "zh-CN-CN": "网球场的恶魔"
-        },
-        "id": "003"
-      },
-      "Holiday Star Night": {
-        "value": "Holiday Star Night",
-        "names": {
-          "zh-TW": "Holiday Star Night",
-          "jp": "Holiday Star Night",
-          "zh-CN": "Holiday Star Night",
-          "zh-CN-CN": "Holiday Star Night"
-        },
-        "id": "004"
-      },
-      "幸運冬麗": {
-        "value": "幸運冬麗",
-        "names": { "zh-TW": "幸運冬麗", "jp": "幸運ふゆうらら", "zh-CN": "幸运冬丽", "zh-CN-CN": "幸运晴冬" },
-        "id": "005"
-      },
-      "勇往直前永不放棄！": {
-        "value": "勇往直前永不放棄！",
-        "names": {
-          "zh-TW": "勇往直前永不放棄！",
-          "jp": "前進ネバーギブアップ！ ",
-          "zh-CN": "勇往直前永不放弃！",
-          "zh-CN-CN": "勇往直前永不放弃！"
-        },
-        "id": "006"
-      }
-    },
-    "skill": {
-      "common": {
-        "發球得分": {
-          "value": "發球得分",
-          "names": { "zh-TW": "發球得分", "jp": "サービス・エース", "zh-CN": "发球得分", "zh-CN-CN": "发球得分" },
+      "skills": [
+        {
+          "id": "31D:Akari_Date:c0",
+          "names": {
+            "zh-TW": "發球得分",
+            "jp": "サービス・エース",
+            "zh-CN": "发球得分",
+            "zh-CN-CN": "发球得分"
+          },
           "sp": 5
         },
-        "切削球": {
-          "value": "切削球",
-          "names": { "zh-TW": "切削球", "jp": "スライスショット", "zh-CN": "切削球", "zh-CN-CN": "切削球" },
+        {
+          "id": "31D:Akari_Date:c1",
+          "names": {
+            "zh-TW": "切削球",
+            "jp": "スライスショット",
+            "zh-CN": "切削球",
+            "zh-CN-CN": "切削球"
+          },
           "sp": 8
         },
-        "被害妄想": {
-          "value": "被害妄想",
-          "names": { "zh-TW": "被害妄想", "jp": "被害妄想", "zh-CN": "被害妄想", "zh-CN-CN": "被害妄想症" },
+        {
+          "id": "31D:Akari_Date:c2",
+          "names": {
+            "zh-TW": "被害妄想",
+            "jp": "被害妄想",
+            "zh-CN": "被害妄想",
+            "zh-CN-CN": "被害妄想症"
+          },
           "sp": 4
         },
-        "漆黑迷幻發球": {
-          "value": "漆黑迷幻發球",
+        {
+          "id": "31D:Akari_Date:c3",
           "names": {
             "zh-TW": "漆黑迷幻發球",
             "jp": "漆黒トランスサーブ",
@@ -716,18 +920,28 @@
           },
           "sp": 14
         },
-        "雪崩": {
-          "value": "雪崩",
-          "names": { "zh-TW": "雪崩", "jp": "アバランチ", "zh-CN": "雪崩", "zh-CN-CN": "雪崩" },
+        {
+          "id": "31D:Akari_Date:c4",
+          "names": {
+            "zh-TW": "雪崩",
+            "jp": "アバランチ",
+            "zh-CN": "雪崩",
+            "zh-CN-CN": "雪崩"
+          },
           "sp": 8
         },
-        "幸運機會": {
-          "value": "幸運機會",
-          "names": { "zh-TW": "幸運機會", "jp": "ラッキーチャンス", "zh-CN": "幸运机会", "zh-CN-CN": "幸运机会" },
+        {
+          "id": "31D:Akari_Date:c5",
+          "names": {
+            "zh-TW": "幸運機會",
+            "jp": "ラッキーチャンス",
+            "zh-CN": "幸运机会",
+            "zh-CN-CN": "幸运机会"
+          },
           "sp": 7
         },
-        "忍術·鵪鶉隱身術": {
-          "value": "忍術·鵪鶉隱身術",
+        {
+          "id": "31D:Akari_Date:c6",
           "names": {
             "zh-TW": "忍術·鵪鶉隱身術",
             "jp": "忍法・うずら隠れの術",
@@ -736,8 +950,8 @@
           },
           "sp": 6
         },
-        "交纏陷阱": {
-          "value": "交纏陷阱",
+        {
+          "id": "31D:Akari_Date:c7",
           "names": {
             "zh-TW": "交纏陷阱",
             "jp": "もつれトラップ",
@@ -746,121 +960,138 @@
           },
           "sp": 6
         }
-      },
-      "Holiday Star Night": {
-        "哀傷的雪花蓮": {
-          "value": "哀傷的雪花蓮",
+      ],
+      "styles": [
+        {
+          "id": "31D:Akari_Date:001",
+          "imgId": "001",
           "names": {
-            "zh-TW": "哀傷的雪花蓮",
-            "jp": "哀のスノードロップ",
-            "zh-CN": "哀伤的雪花莲",
-            "zh-CN-CN": "哀伤的雪花莲"
-          },
-          "sp": 14
-        }
-      },
-      "幸運冬麗": {
-        "過熱祈禱": {
-          "value": "過熱祈禱",
-          "names": { "zh-TW": "過熱祈禱", "jp": "御祈祷オーバーヒート", "zh-CN": "过热祈祷", "zh-CN-CN": "过热祈祷" },
-          "sp": 16
-        }
-      },
-      "勇往直前永不放棄！": {
-        "大球恐慌亂烘烘": {
-          "value": "大球恐慌亂烘烘",
+            "zh-TW": "悲觀王牌",
+            "jp": "ネガティブエース",
+            "zh-CN": "悲观王牌",
+            "zh-CN-CN": "消极的王牌"
+          }
+        },
+        {
+          "id": "31D:Akari_Date:002",
+          "imgId": "002",
           "names": {
-            "zh-TW": "大球恐慌亂烘烘",
-            "jp": "大玉パニック・スクランブル",
-            "zh-CN": "大球恐慌乱烘烘",
-            "zh-CN-CN": "大球恐慌·乱战"
+            "zh-TW": "完美接招",
+            "jp": "マーベルアプローチ",
+            "zh-CN": "完美接招",
+            "zh-CN-CN": "惊奇接触"
+          }
+        },
+        {
+          "id": "31D:Akari_Date:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "網球場惡魔",
+            "jp": "テニスコートの悪魔",
+            "zh-CN": "网球场恶魔",
+            "zh-CN-CN": "网球场的恶魔"
+          }
+        },
+        {
+          "id": "31D:Akari_Date:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "Holiday Star Night",
+            "jp": "Holiday Star Night",
+            "zh-CN": "Holiday Star Night",
+            "zh-CN-CN": "Holiday Star Night"
           },
-          "sp": 14
+          "skills": [
+            {
+              "id": "31D:Akari_Date:004:s0",
+              "names": {
+                "zh-TW": "哀傷的雪花蓮",
+                "jp": "哀のスノードロップ",
+                "zh-CN": "哀伤的雪花莲",
+                "zh-CN-CN": "哀伤的雪花莲"
+              },
+              "sp": 14
+            }
+          ]
+        },
+        {
+          "id": "31D:Akari_Date:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "幸運冬麗",
+            "jp": "幸運ふゆうらら",
+            "zh-CN": "幸运冬丽",
+            "zh-CN-CN": "幸运晴冬"
+          },
+          "skills": [
+            {
+              "id": "31D:Akari_Date:005:s0",
+              "names": {
+                "zh-TW": "過熱祈禱",
+                "jp": "御祈祷オーバーヒート",
+                "zh-CN": "过热祈祷",
+                "zh-CN-CN": "过热祈祷"
+              },
+              "sp": 16
+            }
+          ]
+        },
+        {
+          "id": "31D:Akari_Date:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "勇往直前永不放棄！",
+            "jp": "前進ネバーギブアップ！",
+            "zh-CN": "勇往直前永不放弃！",
+            "zh-CN-CN": "勇往直前永不放弃！"
+          },
+          "skills": [
+            {
+              "id": "31D:Akari_Date:006:s0",
+              "names": {
+                "zh-TW": "大球恐慌亂烘烘",
+                "jp": "大玉パニック・スクランブル",
+                "zh-CN": "大球恐慌乱烘烘",
+                "zh-CN-CN": "大球恐慌·乱战"
+              },
+              "sp": 14
+            }
+          ]
         }
-      }
+      ]
     },
-    "passive skill": {}
-  },
-  "瑞原 藍娜": {
-    "value": "瑞原 藍娜",
-    "names": { "zh-TW": "瑞原 藍娜", "jp": "瑞原 あいな", "zh-CN": "瑞原 蓝娜", "zh-CN-CN": "瑞原 蓝娜" },
-    "english name": "Aina_Mizuhara",
-    "style": {
-      "深海的學習者": {
-        "value": "深海的學習者",
-        "names": { "zh-TW": "深海的學習者", "jp": "深き海の学び手", "zh-CN": "深海的学者", "zh-CN-CN": "深海的学习者" },
-        "id": "001"
+    {
+      "id": "31D:Aina_Mizuhara",
+      "folder": "Aina_Mizuhara",
+      "names": {
+        "zh-TW": "瑞原 藍娜",
+        "jp": "瑞原 あいな",
+        "zh-CN": "瑞原 蓝娜",
+        "zh-CN-CN": "瑞原 蓝娜"
       },
-      "來自深淵的邀請": {
-        "value": "來自深淵的邀請",
-        "names": {
-          "zh-TW": "來自深淵的邀請",
-          "jp": "アビスからの誘い",
-          "zh-CN": "来自深渊的邀请",
-          "zh-CN-CN": "深渊的诱惑"
-        },
-        "id": "002"
-      },
-      "品嘗深奧滋味": {
-        "value": "品嘗深奧滋味",
-        "names": {
-          "zh-TW": "品嘗深奧滋味",
-          "jp": "奥深い味わいを",
-          "zh-CN": "品尝深奥滋味",
-          "zh-CN-CN": "品尝深奥滋味"
-        },
-        "id": "003"
-      },
-      "禁錮虎鯨": {
-        "value": "禁錮虎鯨",
-        "names": { "zh-TW": "禁錮虎鯨", "jp": "ロックアップオルカ", "zh-CN": "禁锢虎鲸", "zh-CN-CN": "禁锢的虎鲸" },
-        "id": "004"
-      },
-      "衝鋒！擊刺！鮪魚！": {
-        "value": "衝鋒！擊刺！鮪魚！",
-        "names": {
-          "zh-TW": "衝鋒！擊刺！鮪魚！",
-          "jp": "ラッシュ！スタブ！ツナ！",
-          "zh-CN": "冲锋！击刺！鲔鱼！",
-          "zh-CN-CN": "冲锋！突刺！金枪鱼！"
-        },
-        "id": "005"
-      },
-      "獻給大海的愛情": {
-        "value": "獻給大海的愛情",
-        "names": {
-          "zh-TW": "獻給大海的愛情",
-          "jp": "溟海に捧ぐアフェクション",
-          "zh-CN": "献给大海的爱情",
-          "zh-CN-CN": "献给大海的爱意"
-        },
-        "id": "006"
-      },
-      "跳進閃閃發亮的夏天！": {
-        "value": "跳進閃閃發亮的夏天！",
-        "names": {
-          "zh-TW": "跳進閃閃發亮的夏天！",
-          "jp": "キラキラサマーへ、ジャンプイン！",
-          "zh-CN": "跳进闪闪发亮的夏天！",
-          "zh-CN-CN": "跳进闪闪发亮的夏天！"
-        },
-        "id": "007"
-      }
-    },
-    "skill": {
-      "common": {
-        "皺鰓鯊硬刃": {
-          "value": "皺鰓鯊硬刃",
-          "names": { "zh-TW": "皺鰓鯊硬刃", "jp": "ラブカ・ブレード", "zh-CN": "皱鳃鲨硬刃", "zh-CN-CN": "皱鳃鲨之刃" },
+      "skills": [
+        {
+          "id": "31D:Aina_Mizuhara:c0",
+          "names": {
+            "zh-TW": "皺鰓鯊硬刃",
+            "jp": "ラブカ・ブレード",
+            "zh-CN": "皱鳃鲨硬刃",
+            "zh-CN-CN": "皱鳃鲨之刃"
+          },
           "sp": 6
         },
-        "深層吐息": {
-          "value": "深層吐息",
-          "names": { "zh-TW": "深層吐息", "jp": "ディープブロー", "zh-CN": "深层吐息", "zh-CN-CN": "深渊重击" },
+        {
+          "id": "31D:Aina_Mizuhara:c1",
+          "names": {
+            "zh-TW": "深層吐息",
+            "jp": "ディープブロー",
+            "zh-CN": "深层吐息",
+            "zh-CN-CN": "深渊重击"
+          },
           "sp": 5
         },
-        "出刃菜刀登場": {
-          "value": "出刃菜刀登場",
+        {
+          "id": "31D:Aina_Mizuhara:c2",
           "names": {
             "zh-TW": "出刃菜刀登場",
             "jp": "デバノデバン",
@@ -869,18 +1100,28 @@
           },
           "sp": 8
         },
-        "浩瀚大海": {
-          "value": "浩瀚大海",
-          "names": { "zh-TW": "浩瀚大海", "jp": "大海原", "zh-CN": "浩瀚大海", "zh-CN-CN": "广袤海洋" },
+        {
+          "id": "31D:Aina_Mizuhara:c3",
+          "names": {
+            "zh-TW": "浩瀚大海",
+            "jp": "大海原",
+            "zh-CN": "浩瀚大海",
+            "zh-CN-CN": "广袤海洋"
+          },
           "sp": 8
         },
-        "大海不良分子": {
-          "value": "大海不良分子",
-          "names": { "zh-TW": "大海不良分子", "jp": "海のギャング", "zh-CN": "大海不良分子", "zh-CN-CN": "海之双煞" },
+        {
+          "id": "31D:Aina_Mizuhara:c4",
+          "names": {
+            "zh-TW": "大海不良分子",
+            "jp": "海のギャング",
+            "zh-CN": "大海不良分子",
+            "zh-CN-CN": "海之双煞"
+          },
           "sp": 15
         },
-        "大海不良分子+": {
-          "value": "大海不良分子+",
+        {
+          "id": "31D:Aina_Mizuhara:c5",
           "names": {
             "zh-TW": "大海不良分子+",
             "jp": "海のギャング+",
@@ -889,68 +1130,155 @@
           },
           "sp": 15
         },
-        "神經痛": {
-          "value": "神經痛",
-          "names": { "zh-TW": "神經痛", "jp": "ヌラルジャ", "zh-CN": "神经痛", "zh-CN-CN": "神经痛" },
+        {
+          "id": "31D:Aina_Mizuhara:c6",
+          "names": {
+            "zh-TW": "神經痛",
+            "jp": "ヌラルジャ",
+            "zh-CN": "神经痛",
+            "zh-CN-CN": "神经痛"
+          },
           "sp": 12
         },
-        "夏色嗨心": {
-          "value": "夏色嗨心",
-          "names": { "zh-TW": "夏色嗨心", "jp": "夏色ハイテンション", "zh-CN": "夏色嗨心", "zh-CN-CN": "夏日狂热" },
-          "sp": 7
-        }
-      },
-      "衝鋒！擊刺！鮪魚！": {
-        "豪邁！海盜加農炮": {
-          "value": "豪邁！海盜加農炮",
+        {
+          "id": "31D:Aina_Mizuhara:c7",
           "names": {
-            "zh-TW": "豪邁！海盜加農炮",
-            "jp": "豪快！パイレーツキャノン",
-            "zh-CN": "豪迈！海盗加农炮",
-            "zh-CN-CN": "豪迈！海盗加农炮"
+            "zh-TW": "夏色嗨心",
+            "jp": "夏色ハイテンション",
+            "zh-CN": "夏色嗨心",
+            "zh-CN-CN": "夏日狂热"
           },
           "sp": 7
         }
-      },
-      "獻給大海的愛情": {
-        "水母之舞": {
-          "value": "水母之舞",
+      ],
+      "passives": [
+        {
+          "id": "31D:Aina_Mizuhara:p0",
           "names": {
-            "zh-TW": "水母之舞",
-            "jp": "ジェリーフィッシュ・ダンス",
-            "zh-CN": "水母之舞",
-            "zh-CN-CN": "水母之舞"
-          },
-          "sp": 15
-        }
-      },
-      "跳進閃閃發亮的夏天！": {
-        "彩虹奇蹟滑水道": {
-          "value": "彩虹奇蹟滑水道",
+            "zh-TW": "水光的波動",
+            "jp": "水光のゆらめき",
+            "zh-CN": "水光的波动",
+            "zh-CN-CN": "水光摇曳"
+          }
+        },
+        {
+          "id": "31D:Aina_Mizuhara:p1",
           "names": {
-            "zh-TW": "彩虹奇蹟滑水道",
-            "jp": "レインボーミラクルスライダー",
-            "zh-CN": "彩虹奇迹滑水道",
-            "zh-CN-CN": "彩虹奇迹滑行"
+            "zh-TW": "繼承母親的燈火",
+            "jp": "母の灯を継いで",
+            "zh-CN": "继承母亲的灯火",
+            "zh-CN-CN": "继承母亲的灯火"
+          }
+        }
+      ],
+      "styles": [
+        {
+          "id": "31D:Aina_Mizuhara:001",
+          "imgId": "001",
+          "names": {
+            "zh-TW": "深海的學習者",
+            "jp": "深き海の学び手",
+            "zh-CN": "深海的学者",
+            "zh-CN-CN": "深海的学习者"
+          }
+        },
+        {
+          "id": "31D:Aina_Mizuhara:002",
+          "imgId": "002",
+          "names": {
+            "zh-TW": "來自深淵的邀請",
+            "jp": "アビスからの誘い",
+            "zh-CN": "来自深渊的邀请",
+            "zh-CN-CN": "深渊的诱惑"
+          }
+        },
+        {
+          "id": "31D:Aina_Mizuhara:003",
+          "imgId": "003",
+          "names": {
+            "zh-TW": "品嘗深奧滋味",
+            "jp": "奥深い味わいを",
+            "zh-CN": "品尝深奥滋味",
+            "zh-CN-CN": "品尝深奥滋味"
+          }
+        },
+        {
+          "id": "31D:Aina_Mizuhara:004",
+          "imgId": "004",
+          "names": {
+            "zh-TW": "禁錮虎鯨",
+            "jp": "ロックアップオルカ",
+            "zh-CN": "禁锢虎鲸",
+            "zh-CN-CN": "禁锢的虎鲸"
+          }
+        },
+        {
+          "id": "31D:Aina_Mizuhara:005",
+          "imgId": "005",
+          "names": {
+            "zh-TW": "衝鋒！擊刺！鮪魚！",
+            "jp": "ラッシュ！スタブ！ツナ！",
+            "zh-CN": "冲锋！击刺！鲔鱼！",
+            "zh-CN-CN": "冲锋！突刺！金枪鱼！"
           },
-          "sp": 16
+          "skills": [
+            {
+              "id": "31D:Aina_Mizuhara:005:s0",
+              "names": {
+                "zh-TW": "豪邁！海盜加農炮",
+                "jp": "豪快！パイレーツキャノン",
+                "zh-CN": "豪迈！海盗加农炮",
+                "zh-CN-CN": "豪迈！海盗加农炮"
+              },
+              "sp": 7
+            }
+          ]
+        },
+        {
+          "id": "31D:Aina_Mizuhara:006",
+          "imgId": "006",
+          "names": {
+            "zh-TW": "獻給大海的愛情",
+            "jp": "溟海に捧ぐアフェクション",
+            "zh-CN": "献给大海的爱情",
+            "zh-CN-CN": "献给大海的爱意"
+          },
+          "skills": [
+            {
+              "id": "31D:Aina_Mizuhara:006:s0",
+              "names": {
+                "zh-TW": "水母之舞",
+                "jp": "ジェリーフィッシュ・ダンス",
+                "zh-CN": "水母之舞",
+                "zh-CN-CN": "水母之舞"
+              },
+              "sp": 15
+            }
+          ]
+        },
+        {
+          "id": "31D:Aina_Mizuhara:007",
+          "imgId": "007",
+          "names": {
+            "zh-TW": "跳進閃閃發亮的夏天！",
+            "jp": "キラキラサマーへ、ジャンプイン！",
+            "zh-CN": "跳进闪闪发亮的夏天！",
+            "zh-CN-CN": "跳进闪闪发亮的夏天！"
+          },
+          "skills": [
+            {
+              "id": "31D:Aina_Mizuhara:007:s0",
+              "names": {
+                "zh-TW": "彩虹奇蹟滑水道",
+                "jp": "レインボーミラクルスライダー",
+                "zh-CN": "彩虹奇迹滑水道",
+                "zh-CN-CN": "彩虹奇迹滑行"
+              },
+              "sp": 16
+            }
+          ]
         }
-      }
-    },
-    "passive skill": {
-      "水光的波動": {
-        "value": "水光的波動",
-        "names": { "zh-TW": "水光的波動", "jp": "水光のゆらめき", "zh-CN": "水光的波动", "zh-CN-CN": "水光摇曳" }
-      },
-      "繼承母親的燈火": {
-        "value": "繼承母親的燈火",
-        "names": {
-          "zh-TW": "繼承母親的燈火",
-          "jp": "母の灯を継いで",
-          "zh-CN": "继承母亲的灯火",
-          "zh-CN-CN": "继承母亲的灯火"
-        }
-      }
+      ]
     }
-  }
+  ]
 }
