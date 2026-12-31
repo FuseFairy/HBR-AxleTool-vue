@@ -96,16 +96,22 @@ function getTacticsRingClass(info) {
   return TACTICS_RING_STYLES[info.element] || 'border-purple-400/70'
 }
 
+const odMetaCache = new Map()
+
 function parseOdMeta(od) {
   if (!od) return null
+  const cached = odMetaCache.get(od)
+  if (cached !== undefined) return cached
   const prefix = od.slice(0, 3)
   const style = OD_STYLES[prefix] || null
   const bonusMatch = od.match(/^OD\d+\/Bonus(\d+)$/)
-  return {
+  const meta = {
     level: prefix,
     bonus: bonusMatch ? `Bonus ${bonusMatch[1]}` : null,
     style,
   }
+  odMetaCache.set(od, meta)
+  return meta
 }
 
 function getRowBgStyle(phase, pIdx) {

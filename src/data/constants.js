@@ -31,8 +31,6 @@ export const SQUADS = [
   { id: 'Command', name: '司令部', icon: 'team-icon/Command.webp' },
 ]
 
-export const SQUAD_MAP = new Map(SQUADS.map((s) => [s.id, s]))
-
 export const EARRINGS = [
   {
     id: 'break',
@@ -90,8 +88,6 @@ export const OD_GROUPS = [
   { level: 'OD4', bonuses: [1, 2, 3] },
   { level: 'OD5', bonuses: [1, 2, 3] },
 ]
-
-export const OD_OPTIONS = OD_GROUPS.flatMap((g) => g.bonuses.map((b) => `${g.level}/Bonus${b}`))
 
 // Refined, high-clarity semantic OD palette
 export const OD_STYLES = {

@@ -1,7 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
-import SelectCharModal from '@/components/team/SelectCharModal.vue'
-import SelectTeamTacticsModal from '@/components/team/SelectTeamTacticsModal.vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { GAME_LABELS, SLOT_INDICES, TACTICS_RING_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
 import { getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
@@ -9,6 +7,11 @@ import { useTeamStore } from '@/stores/team'
 import { useUiStore } from '@/stores/ui'
 import { useSettingStore } from '@/stores/setting'
 import { usePointerSwap } from '@/composables/usePointerSwap'
+
+const SelectCharModal = defineAsyncComponent(() => import('@/components/team/SelectCharModal.vue'))
+const SelectTeamTacticsModal = defineAsyncComponent(
+  () => import('@/components/team/SelectTeamTacticsModal.vue'),
+)
 
 const teamStore = useTeamStore()
 const uiStore = useUiStore()

@@ -28,12 +28,12 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-onMounted(() => {
-  const migratedCount = collectionStore.migrateLegacyStorageIfNeeded()
+onMounted(async () => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  const migratedCount = await collectionStore.migrateLegacyStorageIfNeeded()
   if (migratedCount > 0) {
     toast.info(`Migrated ${migratedCount} saved axle(s) to v2 format.`)
   }
-  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onBeforeUnmount(() => {

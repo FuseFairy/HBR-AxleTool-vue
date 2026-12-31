@@ -1,7 +1,5 @@
 <script setup>
-import { ref } from 'vue'
-import AxlePreviewModal from '@/components/axle/AxlePreviewModal.vue'
-import SettingsModal from '@/components/layout/SettingsModal.vue'
+import { defineAsyncComponent, ref } from 'vue'
 import LoadingOverlay from '@/components/ui/LoadingOverlay.vue'
 import { useUiStore } from '@/stores/ui'
 import { useTeamStore } from '@/stores/team'
@@ -10,6 +8,9 @@ import { useSettingStore } from '@/stores/setting'
 import { extractAxleFromJpgFile } from '@/utils/exportImage'
 import { loadCompressedAxle } from '@/utils/axleCodec'
 import { useToast } from '@/composables/useToast'
+
+const AxlePreviewModal = defineAsyncComponent(() => import('@/components/axle/AxlePreviewModal.vue'))
+const SettingsModal = defineAsyncComponent(() => import('@/components/layout/SettingsModal.vue'))
 
 const BUG_REPORT_URL = 'https://github.com/FuseFairy/HBR-AxleTool-vue/issues'
 
@@ -33,7 +34,7 @@ async function onFileChange(event) {
   isUploading.value = true
   try {
     const compressed = await extractAxleFromJpgFile(file)
-    loadCompressedAxle(compressed, { teamStore, axleStore, settingStore, uiStore })
+    await loadCompressedAxle(compressed, { teamStore, axleStore, settingStore, uiStore })
     toast.success('Axle loaded from image!')
   } catch (err) {
     toast.error(err?.message || 'Failed to load axle from image.')

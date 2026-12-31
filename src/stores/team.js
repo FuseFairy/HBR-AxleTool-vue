@@ -75,11 +75,21 @@ export const useTeamStore = defineStore(
       return id ? TEAM_TACTICS_MAP.get(id) || null : null
     }
 
+    const teamStyleSlotMap = computed(() => {
+      const map = new Map()
+      for (const tid of TEAM_IDS) {
+        const slots = teams.value[tid]?.slots
+        if (!slots) continue
+        for (const s of slots) {
+          if (s.styleId) map.set(`${tid}:${s.styleId}`, s)
+        }
+      }
+      return map
+    })
+
     function getTeamSlotByStyle(teamId, styleId) {
       if (!teamId || !styleId) return null
-      const slots = teams.value[teamId]?.slots
-      if (!slots) return null
-      return slots.find((s) => s.styleId === styleId) || null
+      return teamStyleSlotMap.value.get(`${teamId}:${styleId}`) || null
     }
 
     function getTeamCharIds(teamId) {

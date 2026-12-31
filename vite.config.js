@@ -19,11 +19,13 @@ export default defineConfig({
   },
   build: {
     cssMinify: 'esbuild',
+    assetsInlineLimit: 0,
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
             { name: 'char-data', test: /src[\\/]assets[\\/]char-data/ },
+            { name: 'asset-manifest', test: /src[\\/]utils[\\/]assets\.js/ },
             { name: 'vendor', test: /node_modules[\\/](vue|@vue|pinia|lz-string)/ },
           ],
         },

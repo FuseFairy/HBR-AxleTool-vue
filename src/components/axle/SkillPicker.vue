@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import { getLocalizedName } from '@/data/constants'
 import { getSkill } from '@/data/registry'
@@ -18,7 +18,8 @@ const isOpen = ref(false)
 const searchQuery = ref('')
 const isMobileSheet = ref(false)
 
-useScrollLock(computed(() => isOpen.value && isMobileSheet.value))
+const isMobileSheetOpen = computed(() => isOpen.value && isMobileSheet.value)
+useScrollLock(isMobileSheetOpen)
 
 const selectedSkill = computed(() => (props.modelValue ? getSkill(props.modelValue) : null))
 
@@ -62,10 +63,14 @@ function clearSkill() {
 }
 
 function onKeydown(e) {
-  if (e.key === 'Escape' && isOpen.value && isMobileSheet.value) close()
+  if (e.key === 'Escape') close()
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+watch(isMobileSheetOpen, (active) => {
+  if (active) window.addEventListener('keydown', onKeydown)
+  else window.removeEventListener('keydown', onKeydown)
+})
+
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 

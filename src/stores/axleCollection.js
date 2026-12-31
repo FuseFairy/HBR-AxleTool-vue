@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import LZString from 'lz-string'
-import { migrateV1Axle, parseLegacyTime } from '@/utils/migrateV1Axle'
 
 function generateFallbackName() {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -61,7 +60,7 @@ export const useAxleCollectionStore = defineStore(
       axles.value = axles.value.filter((a) => a.id !== id)
     }
 
-    function migrateLegacyStorageIfNeeded() {
+    async function migrateLegacyStorageIfNeeded() {
       if (v1Migrated.value) return 0
       v1Migrated.value = true
 
@@ -72,6 +71,7 @@ export const useAxleCollectionStore = defineStore(
         const legacyList = Array.isArray(parsed?.axles) ? parsed.axles : []
         if (!legacyList.length) return 0
 
+        const { migrateV1Axle, parseLegacyTime } = await import('@/utils/migrateV1Axle')
         let count = 0
         for (const legacyItem of legacyList) {
           if (!legacyItem?.data) continue

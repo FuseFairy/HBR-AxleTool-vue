@@ -1,4 +1,5 @@
 import { serializeAxleV2 } from '@/utils/axleCodec'
+import { waitForFontsLoaded } from '@/utils/fonts'
 
 const EXPORT_BG = '#121319'
 const JPEG_QUALITY = 0.92
@@ -6,6 +7,8 @@ const MAX_CANVAS_SIDE = 14000 // Safely under Safari/WebKit's 16,384px limit
 
 let libsPromise = null
 let warmupState = { element: null, key: '', promise: null }
+let activeBlobUrl = null
+let revokeTimer = null
 
 function loadExportLibs() {
   if (!libsPromise) {
@@ -38,9 +41,7 @@ function buildCaptureOptions(element) {
 }
 
 async function waitForAssetsReady(element) {
-  if (document.fonts?.ready) {
-    await document.fonts.ready
-  }
+  await waitForFontsLoaded()
   const imgs = Array.from(element.querySelectorAll('img')).filter((img) => !img.complete)
   if (imgs.length) {
     await Promise.all(imgs.map((img) => img.decode().catch(() => {})))
@@ -106,7 +107,12 @@ export async function exportElementToJpg(element, stores, cacheKey = '') {
     Exif: { [piexif.ExifIFD.UserComment]: compressed },
   })
   const jpegWithExif = piexif.insert(exifBytes, dataUrl)
+  if (activeBlobUrl) {
+    URL.revokeObjectURL(activeBlobUrl)
+    if (revokeTimer) clearTimeout(revokeTimer)
+  }
   const blobUrl = URL.createObjectURL(dataUrlToBlob(jpegWithExif))
+  activeBlobUrl = blobUrl
 
   const fileName = `${stores.axleStore.axleName.trim() || 'hbr-axle'}.jpg`
   const link = document.createElement('a')
@@ -115,7 +121,11 @@ export async function exportElementToJpg(element, stores, cacheKey = '') {
   document.body.appendChild(link)
   link.click()
   link.remove()
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
+  revokeTimer = setTimeout(() => {
+    if (activeBlobUrl === blobUrl) activeBlobUrl = null
+    URL.revokeObjectURL(blobUrl)
+    revokeTimer = null
+  }, 10000)
 }
 
 export async function extractAxleFromJpgFile(file) {

@@ -156,7 +156,7 @@ for (const squadMeta of SQUADS) {
   squadCharsMap.set(squadMeta.id, charsInSquad)
 }
 
-export function getSquadCharacters(squadId) {
+function getSquadCharacters(squadId) {
   return squadCharsMap.get(squadId) || []
 }
 
@@ -189,12 +189,19 @@ export function getStyleImgPath(styleId, activeFormId = null) {
   return style.imgPath
 }
 
+const groupedSkillsCache = new Map()
+
 export function getGroupedSkillsForStyle(styleId, activeFormId = null) {
   const style = styleMap.get(styleId)
   if (!style) return []
 
+  const formKey = style.forms ? activeFormId || style.defaultFormId : ''
+  const cacheKey = `${styleId}|${formKey}`
+  const cached = groupedSkillsCache.get(cacheKey)
+  if (cached) return cached
+
   const exclusive = style.forms
-    ? style.exclusiveSkills.filter((sk) => !sk.owner || sk.owner === (activeFormId || style.defaultFormId))
+    ? style.exclusiveSkills.filter((sk) => !sk.owner || sk.owner === formKey)
     : style.exclusiveSkills
 
   const groups = [
@@ -202,9 +209,10 @@ export function getGroupedSkillsForStyle(styleId, activeFormId = null) {
     { key: 'exclusive', label: 'EX SKILLs', items: exclusive },
     { key: 'common', label: 'SKILLs', items: style.charSkills },
     { key: 'general', label: 'Orb skills', items: style.commonSkills },
-  ]
+  ].filter((g) => g.items.length > 0)
 
-  return groups.filter((g) => g.items.length > 0)
+  groupedSkillsCache.set(cacheKey, groups)
+  return groups
 }
 
 export function isCommandAction(styleId, skillId) {
@@ -218,8 +226,6 @@ export function searchCharacters(query, squadId = null) {
   if (!q) return list
   return list.filter((c) => c.searchText.includes(q))
 }
-
-export { allCharacters, charMap, passiveMap, skillMap, squadCharsMap, stateMap, styleMap }
 
 // Built lazily only when migrating v1 saved axles or v1 JPG files
 let legacyLookupCache = null

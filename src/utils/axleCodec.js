@@ -1,6 +1,5 @@
 import LZString from 'lz-string'
 import { TEAM_IDS } from '@/data/constants'
-import { migrateV1Axle } from '@/utils/migrateV1Axle'
 
 export function serializeAxleV2({ teamStore, axleStore, settingStore }) {
   const usedTeamSet = new Set(axleStore.usedTeams)
@@ -50,14 +49,18 @@ function hydrateIds(items) {
   })
 }
 
-export function loadCompressedAxle(compressedBase64, { teamStore, axleStore, settingStore, uiStore }) {
+export async function loadCompressedAxle(compressedBase64, { teamStore, axleStore, settingStore, uiStore }) {
   const jsonString = LZString.decompressFromBase64(compressedBase64)
   if (!jsonString) {
     throw new Error('Failed to decode axle data.')
   }
 
   const parsed = JSON.parse(jsonString)
-  const payload = parsed?.v === 2 ? parsed : migrateV1Axle(parsed)
+  let payload = parsed
+  if (parsed?.v !== 2) {
+    const { migrateV1Axle } = await import('@/utils/migrateV1Axle')
+    payload = migrateV1Axle(parsed)
+  }
 
   teamStore.replaceTeams(payload.teams || {})
   axleStore.axleId = ''

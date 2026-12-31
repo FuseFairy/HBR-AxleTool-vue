@@ -16,6 +16,7 @@ export function usePointerSwap({ groupAttr, onSwap }) {
   const suppressNextClick = ref(false)
 
   let ghostEl = null
+  let suppressTimer = null
   let activePointerId = null
   let originX = 0
   let originY = 0
@@ -83,8 +84,10 @@ export function usePointerSwap({ groupAttr, onSwap }) {
       const from = draggingKey.value
       const to = overKey.value ?? findDropKey(e.clientX, e.clientY)
       suppressNextClick.value = true
-      setTimeout(() => {
+      if (suppressTimer) clearTimeout(suppressTimer)
+      suppressTimer = setTimeout(() => {
         suppressNextClick.value = false
+        suppressTimer = null
       }, 80)
       if (from != null && to != null && String(from) !== String(to)) {
         onSwap(from, to)
@@ -141,7 +144,13 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     }
   }
 
-  onBeforeUnmount(cleanup)
+  onBeforeUnmount(() => {
+    if (suppressTimer) {
+      clearTimeout(suppressTimer)
+      suppressTimer = null
+    }
+    cleanup()
+  })
 
   return {
     draggingKey,

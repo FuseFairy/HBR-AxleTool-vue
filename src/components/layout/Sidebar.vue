@@ -75,14 +75,14 @@ function handleDelete(axle) {
   }
 }
 
-function handleLoad(axle) {
+async function handleLoad(axle) {
   if (editingId.value === axle.id) return
   if (axle.id === axleStore.axleId) {
     axleStore.resetCurrent()
     return
   }
   try {
-    loadCompressedAxle(axle.data, { teamStore, axleStore, settingStore, uiStore })
+    await loadCompressedAxle(axle.data, { teamStore, axleStore, settingStore, uiStore })
     axleStore.axleId = axle.id
     if (isMobileViewport.value) {
       uiStore.isSidebarOpen = false
