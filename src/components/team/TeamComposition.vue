@@ -26,13 +26,6 @@ const activeStyles = computed(() =>
   teamStore.ensureTeam(activeTeamId.value).slots.map((s) => (s.styleId ? getStyle(s.styleId) : null)),
 )
 const tacticsInfo = computed(() => teamStore.getTacticsInfo(activeTeamId.value))
-const populatedTeams = computed(() => {
-  const set = new Set()
-  for (const tid of TEAM_IDS) {
-    if (teamStore.teams[tid]?.slots.some((s) => s.styleId !== null)) set.add(tid)
-  }
-  return set
-})
 
 const editingSlotIdx = ref(null)
 const isTacticsModalOpen = ref(false)
@@ -65,7 +58,7 @@ function getTacticsRingClass(info) {
         v-for="tid in TEAM_IDS"
         :key="tid"
         type="button"
-        class="flex h-11 items-center justify-center gap-2 border-b-2 text-sm transition-colors duration-150 cursor-pointer"
+        class="flex h-11 items-center justify-center border-b-2 text-sm transition-colors duration-150 cursor-pointer"
         :class="
           activeTeamId === tid
             ? 'border-rose-400 bg-white/4 font-semibold text-white'
@@ -73,12 +66,7 @@ function getTacticsRingClass(info) {
         "
         @click="activeTeamId = tid"
       >
-        <span>Team {{ tid }}</span>
-        <span
-          v-if="populatedTeams.has(tid)"
-          class="h-1.5 w-1.5 rounded-full transition-colors duration-150"
-          :class="activeTeamId === tid ? 'bg-rose-400' : 'bg-zinc-600'"
-        />
+        Team {{ tid }}
       </button>
     </div>
 

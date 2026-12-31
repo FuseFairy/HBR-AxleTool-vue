@@ -229,8 +229,8 @@ async function handleDownload() {
       </div>
     </template>
 
-    <div class="overflow-x-auto bg-[#121319] p-4 sm:p-6">
-      <div v-if="!axleStore.hasItems" class="flex flex-col items-center justify-center gap-3 py-16">
+    <div class="flex min-h-full flex-col overflow-x-auto bg-[#121319] p-4 sm:p-6">
+      <div v-if="!axleStore.hasItems" class="flex flex-1 flex-col items-center justify-center gap-3">
         <img :src="getAssetUrl('common/sleeping.webp')" alt="Empty" class="max-w-56 opacity-85" />
         <p class="text-sm text-[#9aa0b0]">No turns yet.</p>
       </div>
