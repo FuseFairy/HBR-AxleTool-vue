@@ -54,6 +54,33 @@ function copyLineupOnly(actions) {
   }))
 }
 
+function cloneAction(a) {
+  return {
+    teamId: a.teamId,
+    styleId: a.styleId,
+    activeFormId: a.activeFormId,
+    skillId: a.skillId,
+    target: a.target,
+    is1Damage: Boolean(a.is1Damage),
+  }
+}
+
+function clonePhase(src) {
+  return {
+    id: crypto.randomUUID(),
+    type: src.type,
+    od: src.od,
+    synchro: Boolean(src.synchro),
+    front: src.front.map(cloneAction),
+    back: src.back.map(cloneAction),
+    states: src.states.map((st) => ({
+      teamId: st.teamId,
+      styleId: st.styleId,
+      stateId: st.stateId,
+    })),
+  }
+}
+
 export const useAxleStore = defineStore(
   'hbr-v2-axle',
   () => {
@@ -135,14 +162,15 @@ export const useAxleStore = defineStore(
     function duplicateEntry(index) {
       const source = items.value[index]
       if (!source) return
-      const cloned = structuredClone(source)
-      cloned.id = crypto.randomUUID()
-      if (cloned.kind === 'turn') {
-        cloned.turnOverride = null
-        for (const p of cloned.phases) {
-          p.id = crypto.randomUUID()
-        }
-      }
+      const cloned =
+        source.kind === 'turn'
+          ? {
+              id: crypto.randomUUID(),
+              kind: 'turn',
+              turnOverride: null,
+              phases: source.phases.map(clonePhase),
+            }
+          : createSwitchEntry()
       items.value.splice(index + 1, 0, cloned)
     }
 
@@ -175,9 +203,7 @@ export const useAxleStore = defineStore(
       if (!entry || entry.kind !== 'turn') return
       const src = entry.phases[phaseIndex]
       if (!src) return
-      const cloned = structuredClone(src)
-      cloned.id = crypto.randomUUID()
-      entry.phases.splice(phaseIndex + 1, 0, cloned)
+      entry.phases.splice(phaseIndex + 1, 0, clonePhase(src))
     }
 
     function removePhase(turnIndex, phaseIndex) {
