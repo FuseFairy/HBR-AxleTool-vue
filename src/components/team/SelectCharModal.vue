@@ -201,24 +201,24 @@ function toggleSupportCrucial() {
             </span>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
+              class="inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm font-medium leading-none transition-colors cursor-pointer"
               :class="
                 slot.flower
-                  ? 'bg-[#d88ca4]/18 text-[#e8b4c4]'
-                  : 'bg-[#23262f] text-[#878b96] hover:text-[#e6e7eb]'
+                  ? 'border-[#d88ca4]/45 bg-[#d88ca4]/18 text-[#f0c0d0]'
+                  : 'border-white/10 bg-[#23262f] text-zinc-300 hover:border-white/20 hover:bg-[#2c303b] hover:text-white'
               "
               @click="toggleFlower"
             >
-              <img :src="getAssetUrl('common/flower.webp')" alt="Flower" class="h-4.5 w-4.5 object-contain" />
+              <img :src="getAssetUrl('common/flower.webp')" alt="Flower" class="h-5 w-5 object-contain" />
               <span>Flower</span>
             </button>
           </div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap gap-2">
             <button
               v-for="r in RANK_OPTIONS"
               :key="r"
               type="button"
-              class="h-8 w-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+              class="h-9 w-9 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
               :class="
                 slot.rank === r
                   ? 'bg-gradient-to-r from-[#e14b80] to-[#9b5de5] text-white'
@@ -238,15 +238,15 @@ function toggleSupportCrucial() {
               v-for="ear in EARRINGS"
               :key="ear.id"
               type="button"
-              class="flex items-center gap-2 rounded-lg p-2 text-left text-xs transition-colors cursor-pointer"
+              class="flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors cursor-pointer"
               :class="
                 slot.earring === ear.id
-                  ? 'bg-[#dcc477]/16 text-[#ebdca8]'
-                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
+                  ? 'border-[#dcc477]/40 bg-[#dcc477]/16 text-[#ebdca8]'
+                  : 'border-white/8 bg-[#23262f] text-[#c8cbd4] hover:border-white/18 hover:bg-[#2c303b]'
               "
               @click="toggleEarring(ear.id)"
             >
-              <img :src="getAssetUrl(ear.icon)" :alt="ear.id" class="h-6 w-6 shrink-0 object-contain" />
+              <img :src="getAssetUrl(ear.icon)" :alt="ear.id" class="h-6.5 w-6.5 shrink-0 object-contain" />
               <span class="truncate">{{ getLocalizedName(ear.names, lang) }}</span>
             </button>
           </div>
@@ -254,16 +254,16 @@ function toggleSupportCrucial() {
 
         <section class="py-4">
           <div class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">Passive Skill</div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap gap-2">
             <button
               v-for="p in styleInfo.passives"
               :key="p.id"
               type="button"
-              class="rounded-lg px-3 py-1 text-xs font-medium transition-colors cursor-pointer"
+              class="inline-flex h-9 items-center rounded-xl border px-3.5 text-sm font-medium leading-none transition-colors cursor-pointer"
               :class="
                 slot.passives.includes(p.id)
-                  ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/45'
-                  : 'bg-[#1e212e] text-zinc-300 hover:bg-[#272b3b]'
+                  ? 'border-rose-400/50 bg-rose-500/20 text-rose-100'
+                  : 'border-white/10 bg-[#1e212e] text-zinc-200 hover:border-white/20 hover:bg-[#272b3b] hover:text-white'
               "
               @click="togglePassive(p.id)"
             >
@@ -277,15 +277,15 @@ function toggleSupportCrucial() {
             <div class="mb-2 text-xs font-medium uppercase tracking-wider text-[#878b96]">
               Spiritual Rupture
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="flex flex-wrap gap-2">
               <button
                 v-for="lv in SPIRITUAL_OPTIONS"
                 :key="lv"
                 type="button"
-                class="h-8 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer"
+                class="h-9 rounded-xl px-3.5 text-sm font-semibold transition-colors cursor-pointer"
                 :class="
                   slot.spiritual === lv
-                    ? 'bg-[#7cc5c9]/22 text-[#98d4d8]'
+                    ? 'bg-[#7cc5c9]/22 text-[#98d4d8] ring-1 ring-[#7cc5c9]/45'
                     : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
                 "
                 @click="toggleSpiritual(lv)"
@@ -390,13 +390,13 @@ function toggleSupportCrucial() {
             />
 
             <div v-if="supportInfo">
-              <div class="mb-1.5 text-xs text-[#878b96]">Support Rank</div>
-              <div class="flex flex-wrap gap-1.5">
+              <div class="mb-2 text-xs text-[#878b96]">Support Rank</div>
+              <div class="flex flex-wrap gap-2">
                 <button
                   v-for="r in RANK_OPTIONS"
                   :key="r"
                   type="button"
-                  class="h-7 w-7 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                  class="h-9 w-9 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                   :class="
                     slot.support?.rank === r
                       ? 'bg-[#7cc5c9] text-[#121317]'
