@@ -89,10 +89,10 @@ function getTacticsRingClass(info) {
 
     <div class="p-4 sm:p-5">
       <!-- Tactics Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors cursor-pointer hover:bg-[#242838]"
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors cursor-pointer hover:(border-white/20 bg-[#242838])"
           @click="isTacticsModalOpen = true"
         >
           <span
@@ -118,8 +118,6 @@ function getTacticsRingClass(info) {
             <template v-else>Select Tactics</template>
           </span>
         </button>
-
-        <span class="text-xs text-zinc-500">Click to edit · Drag or hold to swap</span>
       </div>
 
       <!-- 6 Character Slots -->

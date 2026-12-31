@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
+import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import { OD_GROUPS, OD_STYLES } from '@/data/constants'
 
 const props = defineProps({
@@ -8,7 +9,7 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-const rootEl = ref(null)
+const triggerEl = ref(null)
 const isOpen = ref(false)
 
 const currentMeta = computed(() => {
@@ -26,37 +27,18 @@ function selectOd(val) {
   emit('update:modelValue', val)
   isOpen.value = false
 }
-
-function onDocPointerDown(e) {
-  if (isOpen.value && rootEl.value && !rootEl.value.contains(e.target)) {
-    isOpen.value = false
-  }
-}
-
-function onKeydown(e) {
-  if (e.key === 'Escape' && isOpen.value) isOpen.value = false
-}
-
-onMounted(() => {
-  document.addEventListener('pointerdown', onDocPointerDown)
-  window.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onDocPointerDown)
-  window.removeEventListener('keydown', onKeydown)
-})
 </script>
 
 <template>
-  <div ref="rootEl" class="relative">
+  <div>
     <button
+      ref="triggerEl"
       type="button"
       class="inline-flex h-8.5 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
       :class="
         currentMeta?.style
           ? currentMeta.style.badge
-          : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:(border-white/16 text-zinc-200)'
+          : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
       "
       @click="isOpen = !isOpen"
     >
@@ -66,19 +48,15 @@ onBeforeUnmount(() => {
       <span class="i-lucide-chevron-down text-xs opacity-65" />
     </button>
 
-    <transition name="fade">
-      <div
-        v-if="isOpen"
-        class="absolute left-0 top-10 z-50 w-60 rounded-2xl border border-white/10 bg-[#171923]/98 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl"
-        @pointerdown.stop
-      >
+    <FloatingPopover :open="isOpen" :anchor-el="triggerEl" :width="248" @close="isOpen = false">
+      <div class="p-2.5">
         <button
           type="button"
           class="mb-2 flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
-          :class="!modelValue ? 'bg-white/12 text-white' : 'text-zinc-400 hover:(bg-white/6 text-zinc-200)'"
+          :class="!modelValue ? 'bg-white/12 text-white' : 'text-zinc-400 hover:(bg-white/8 text-zinc-200)'"
           @click="selectOd(null)"
         >
-          <span>Normal (No OD)</span>
+          <span>Normal</span>
           <span v-if="!modelValue" class="i-lucide-check text-xs text-rose-400" />
         </button>
 
@@ -104,7 +82,7 @@ onBeforeUnmount(() => {
                 :class="
                   modelValue === `${group.level}/Bonus${b}`
                     ? OD_STYLES[group.level].activeCell
-                    : 'bg-white/5 text-zinc-300 hover:bg-white/12 hover:text-white'
+                    : 'bg-white/6 text-zinc-300 hover:(bg-white/14 text-white)'
                 "
                 @click="selectOd(`${group.level}/Bonus${b}`)"
               >
@@ -114,6 +92,6 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
-    </transition>
+    </FloatingPopover>
   </div>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
+import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import SkillPicker from '@/components/axle/SkillPicker.vue'
 import {
   CANCER_TARGETS,
@@ -36,7 +37,8 @@ const uiStore = useUiStore()
 const settingStore = useSettingStore()
 
 const lang = computed(() => settingStore.lang)
-const rootEl = ref(null)
+const avatarEl = ref(null)
+const targetBtnEl = ref(null)
 const openPopover = ref(null)
 
 const styleInfo = computed(() => (props.slot.styleId ? getStyle(props.slot.styleId) : null))
@@ -167,21 +169,11 @@ function pickTarget(targetId) {
   props.slot.target = props.slot.target === targetId ? null : targetId
   openPopover.value = null
 }
-
-function handleDocumentPointerDown(e) {
-  if (openPopover.value && rootEl.value && !rootEl.value.contains(e.target)) {
-    openPopover.value = null
-  }
-}
-
-onMounted(() => document.addEventListener('pointerdown', handleDocumentPointerDown))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocumentPointerDown))
 </script>
 
 <template>
   <div
-    ref="rootEl"
-    class="relative flex items-center gap-3 rounded-xl p-1.5 transition-all"
+    class="flex items-start gap-3 rounded-xl p-1.5 transition-all"
     :class="[
       isDragging ? 'opacity-35 scale-95' : '',
       isDragOver ? 'bg-rose-500/14 ring-1 ring-rose-400/70' : 'hover:bg-white/3',
@@ -189,6 +181,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
   >
     <!-- 56px Circular Draggable Avatar -->
     <div
+      ref="avatarEl"
       :data-slot-key="`${phaseId}|${rowKey}:${slotIdx}`"
       role="button"
       tabindex="0"
@@ -196,7 +189,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
       :class="
         styleInfo
           ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:(ring-2 ring-rose-400/70)'
-          : 'border border-dashed border-white/18 bg-white/2 hover:(border-white/35 bg-white/5)'
+          : 'border border-dashed border-white/18 bg-white/3 hover:(border-white/35 bg-white/6)'
       "
       @pointerdown="emit('pointerdown-avatar', $event, `${phaseId}|${rowKey}:${slotIdx}`)"
       @click="toggleCharPicker"
@@ -224,7 +217,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
       </button>
     </div>
 
-    <!-- Custom SkillPicker + 1Damage + Target + State -->
+    <!-- Right Column: SkillPicker + 1Damage + Clear + Target + Inline State -->
     <div class="flex min-w-0 flex-1 flex-col gap-1.5">
       <template v-if="styleInfo">
         <div class="flex items-center gap-1.5">
@@ -238,7 +231,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
             :class="
               slot.is1Damage
                 ? 'border-amber-400/60 bg-amber-400/18'
-                : 'border-white/8 bg-[#1c1f2b] opacity-45 hover:opacity-90'
+                : 'border-white/8 bg-[#1c1f2b] opacity-50 hover:opacity-95'
             "
             @click="slot.is1Damage = !slot.is1Damage"
           >
@@ -252,7 +245,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
 
           <button
             type="button"
-            class="flex h-10 w-8 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition-colors cursor-pointer hover:(bg-white/7 text-rose-400)"
+            class="flex h-10 w-8 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition-colors cursor-pointer hover:(bg-white/8 text-rose-400)"
             title="Clear character"
             @click="clearChar"
           >
@@ -260,14 +253,15 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex min-h-7 flex-wrap items-center gap-1.5">
           <button
+            ref="targetBtnEl"
             type="button"
-            class="inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors cursor-pointer"
+            class="inline-flex h-7 max-w-full items-center gap-1.5 rounded-lg border px-2 text-xs font-medium transition-colors cursor-pointer"
             :class="
               selectedTargetMeta
-                ? 'bg-[#222636] text-zinc-100'
-                : 'text-zinc-500 hover:(bg-white/6 text-zinc-300)'
+                ? 'border-white/12 bg-[#222636] text-zinc-100 hover:border-white/22'
+                : 'border-white/8 bg-white/3 text-zinc-400 hover:(border-white/18 bg-white/7 text-zinc-200)'
             "
             @click="toggleTargetPicker"
           >
@@ -275,7 +269,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
               v-if="selectedTargetMeta"
               :src="selectedTargetMeta.icon"
               alt=""
-              class="h-4.5 w-4.5 shrink-0 rounded-full object-cover"
+              class="h-4 w-4 shrink-0 rounded-full object-cover"
             />
             <span v-else class="i-lucide-crosshair text-xs" />
             <span class="truncate">{{ selectedTargetMeta ? selectedTargetMeta.name : 'Target' }}</span>
@@ -290,7 +284,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
             v-for="st in availableStates"
             :key="st.id"
             type="button"
-            class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-semibold transition-colors cursor-pointer"
+            class="inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors cursor-pointer"
             :class="
               isStateActive(st.id)
                 ? 'border-amber-400/55 bg-amber-400/18 text-amber-200'
@@ -307,96 +301,100 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleDocument
       <button
         v-else
         type="button"
-        class="self-start py-2 text-sm text-zinc-500 hover:text-zinc-200 cursor-pointer"
+        class="mt-2 self-start rounded-xl border border-dashed border-white/12 px-3 py-2 text-sm text-zinc-400 transition-colors cursor-pointer hover:(border-white/25 bg-white/4 text-zinc-200)"
         @click="toggleCharPicker"
       >
         + Select character
       </button>
     </div>
 
-    <!-- Inline 6-Char Quick Picker Popover -->
-    <div
-      v-if="openPopover === 'char'"
-      class="absolute left-0 top-17 z-50 w-[min(19.5rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[#171923]/98 p-3 shadow-2xl backdrop-blur-xl"
-      @pointerdown.stop
+    <!-- Teleported 6-Char Quick Picker -->
+    <FloatingPopover
+      :open="openPopover === 'char'"
+      :anchor-el="avatarEl"
+      :width="304"
+      @close="openPopover = null"
     >
-      <div v-if="teamsWithMembers.length > 1" class="mb-2.5 flex gap-1 border-b border-white/8 pb-2">
-        <button
-          v-for="tid in teamsWithMembers"
-          :key="tid"
-          type="button"
-          class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
-          :class="pickerTeamId === tid ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-400 hover:text-white'"
-          @click="selectPickerTeam(tid)"
-        >
-          T{{ tid }}
-        </button>
-      </div>
+      <div class="p-3">
+        <div v-if="teamsWithMembers.length > 1" class="mb-2.5 flex gap-1 border-b border-white/8 pb-2">
+          <button
+            v-for="tid in teamsWithMembers"
+            :key="tid"
+            type="button"
+            class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
+            :class="pickerTeamId === tid ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-400 hover:text-white'"
+            @click="selectPickerTeam(tid)"
+          >
+            Team {{ tid }}
+          </button>
+        </div>
 
-      <div v-if="pickerMembers.length" class="grid grid-cols-3 gap-2">
-        <button
-          v-for="st in pickerMembers"
-          :key="st.id"
-          type="button"
-          class="flex flex-col items-center gap-1.5 rounded-xl p-2 transition-colors cursor-pointer"
-          :class="
-            slot.styleId === st.id && slot.teamId === pickerTeamId
-              ? 'bg-rose-500/20 text-white ring-1 ring-rose-400/60'
-              : 'text-zinc-200 hover:bg-white/7'
-          "
-          @click="pickChar(st.id)"
-        >
-          <img
-            :src="getAssetUrl(st.imgPath)"
-            :alt="getLocalizedName(st.names, lang)"
-            class="h-13 w-13 rounded-full object-cover"
-            draggable="false"
-          />
-          <span class="w-full truncate text-center text-xs">
-            {{ getLocalizedName(getCharacter(st.charId)?.names, lang) }}
-          </span>
-        </button>
+        <div v-if="pickerMembers.length" class="grid grid-cols-3 gap-2">
+          <button
+            v-for="st in pickerMembers"
+            :key="st.id"
+            type="button"
+            class="flex flex-col items-center gap-1.5 rounded-xl p-2 transition-colors cursor-pointer"
+            :class="
+              slot.styleId === st.id && slot.teamId === pickerTeamId
+                ? 'bg-rose-500/20 text-white ring-1 ring-rose-400/60'
+                : 'text-zinc-200 hover:bg-white/8'
+            "
+            @click="pickChar(st.id)"
+          >
+            <img
+              :src="getAssetUrl(st.imgPath)"
+              :alt="getLocalizedName(st.names, lang)"
+              class="h-13 w-13 rounded-full object-cover"
+              draggable="false"
+            />
+            <span class="w-full truncate text-center text-xs">
+              {{ getLocalizedName(getCharacter(st.charId)?.names, lang) }}
+            </span>
+          </button>
+        </div>
+        <p v-else class="py-3 text-center text-sm text-zinc-500">No characters in Team {{ pickerTeamId }}.</p>
       </div>
-      <p v-else class="py-3 text-center text-sm text-zinc-500">No characters in Team {{ pickerTeamId }}.</p>
-    </div>
+    </FloatingPopover>
 
-    <!-- Target Picker Popover -->
-    <div
-      v-if="openPopover === 'target'"
-      class="absolute bottom-10 left-14 z-50 w-[min(19.5rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[#171923]/98 p-3 shadow-2xl backdrop-blur-xl"
-      @pointerdown.stop
+    <!-- Teleported Target Picker -->
+    <FloatingPopover
+      :open="openPopover === 'target'"
+      :anchor-el="targetBtnEl"
+      :width="304"
+      @close="openPopover = null"
     >
-      <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Enemy</div>
-      <div class="mb-3 grid grid-cols-3 gap-1.5">
-        <button
-          v-for="c in CANCER_TARGETS"
-          :key="c.id"
-          type="button"
-          class="flex flex-col items-center gap-1 rounded-xl p-2 text-xs transition-colors cursor-pointer"
-          :class="slot.target === c.id ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-200 hover:bg-white/7'"
-          @click="pickTarget(c.id)"
-        >
-          <img :src="getAssetUrl(c.icon)" :alt="c.id" class="h-9 w-9 rounded-full object-cover" />
-          <span class="truncate">{{ getLocalizedName(c.names, lang) }}</span>
-        </button>
-      </div>
+      <div class="p-3">
+        <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Enemy</div>
+        <div class="mb-3 grid grid-cols-3 gap-1.5">
+          <button
+            v-for="c in CANCER_TARGETS"
+            :key="c.id"
+            type="button"
+            class="flex flex-col items-center gap-1 rounded-xl p-2 text-xs transition-colors cursor-pointer"
+            :class="slot.target === c.id ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-200 hover:bg-white/8'"
+            @click="pickTarget(c.id)"
+          >
+            <img :src="getAssetUrl(c.icon)" :alt="c.id" class="h-9 w-9 rounded-full object-cover" />
+            <span class="truncate">{{ getLocalizedName(c.names, lang) }}</span>
+          </button>
+        </div>
 
-      <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-        Allies (Team {{ slot.teamId }})
+        <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Allies</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button
+            v-for="ch in teamTargetChars"
+            :key="ch.id"
+            type="button"
+            class="flex flex-col items-center gap-1 rounded-xl p-2 text-xs transition-colors cursor-pointer"
+            :class="slot.target === ch.id ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-200 hover:bg-white/8'"
+            @click="pickTarget(ch.id)"
+          >
+            <img :src="getAssetUrl(ch.iconPath)" :alt="ch.id" class="h-9 w-9 rounded-full object-cover" />
+            <span class="w-full truncate text-center">{{ getLocalizedName(ch.names, lang) }}</span>
+          </button>
+        </div>
       </div>
-      <div class="grid grid-cols-3 gap-1.5">
-        <button
-          v-for="ch in teamTargetChars"
-          :key="ch.id"
-          type="button"
-          class="flex flex-col items-center gap-1 rounded-xl p-2 text-xs transition-colors cursor-pointer"
-          :class="slot.target === ch.id ? 'bg-rose-500/20 text-rose-200' : 'text-zinc-200 hover:bg-white/7'"
-          @click="pickTarget(ch.id)"
-        >
-          <img :src="getAssetUrl(ch.iconPath)" :alt="ch.id" class="h-9 w-9 rounded-full object-cover" />
-          <span class="w-full truncate text-center">{{ getLocalizedName(ch.names, lang) }}</span>
-        </button>
-      </div>
-    </div>
+    </FloatingPopover>
   </div>
 </template>

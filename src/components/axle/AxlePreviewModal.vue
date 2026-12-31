@@ -1,6 +1,7 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import BaseModal from '@/components/ui/BaseModal.vue'
+import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import LoadingOverlay from '@/components/ui/LoadingOverlay.vue'
 import AxlePreviewCell from '@/components/axle/AxlePreviewCell.vue'
 import {
@@ -31,25 +32,14 @@ const toast = useToast()
 const lang = computed(() => settingStore.lang)
 const isDownloading = ref(false)
 const showFilter = ref(false)
-const filterEl = ref(null)
+const filterBtnEl = ref(null)
 const captureEl = ref(null)
 
 const availableTeams = computed(() => axleStore.usedTeams)
 
 onMounted(() => {
   uiStore.showTeams = [...availableTeams.value]
-  document.addEventListener('pointerdown', onDocPointerDown)
 })
-
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onDocPointerDown)
-})
-
-function onDocPointerDown(e) {
-  if (showFilter.value && filterEl.value && !filterEl.value.contains(e.target)) {
-    showFilter.value = false
-  }
-}
 
 const tagSet = computed(() => new Set(uiStore.showTags))
 const visibleTeams = computed(() => uiStore.showTeams.filter((tid) => availableTeams.value.includes(tid)))
@@ -155,58 +145,67 @@ async function handleDownload() {
   <BaseModal max-width="max-w-5xl" full-height :dismissible="!isDownloading" @close="emit('close')">
     <template #header>
       <div class="flex items-center gap-2.5">
-        <div ref="filterEl" class="relative">
-          <button type="button" class="btn-subtle h-9 px-3.5 text-sm" @click="showFilter = !showFilter">
+        <div>
+          <button
+            ref="filterBtnEl"
+            type="button"
+            class="btn-subtle h-9 px-3.5 text-sm"
+            @click="showFilter = !showFilter"
+          >
             <span class="i-lucide-sliders-horizontal text-base" />
             <span>Filter</span>
           </button>
 
-          <div
-            v-if="showFilter"
-            class="absolute left-0 top-11 z-50 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#171923]/98 p-4 shadow-2xl backdrop-blur-xl"
+          <FloatingPopover
+            :open="showFilter"
+            :anchor-el="filterBtnEl"
+            :width="352"
+            @close="showFilter = false"
           >
-            <div v-if="availableTeams.length" class="mb-4">
-              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">Teams</div>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="tid in availableTeams"
-                  :key="tid"
-                  type="button"
-                  class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
-                  :class="
-                    uiStore.showTeams.includes(tid)
-                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
-                      : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
-                  "
-                  @click="uiStore.toggleShowTeam(tid)"
-                >
-                  Team {{ tid }}
-                </button>
+            <div class="p-4">
+              <div v-if="availableTeams.length" class="mb-4">
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">Teams</div>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    v-for="tid in availableTeams"
+                    :key="tid"
+                    type="button"
+                    class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                    :class="
+                      uiStore.showTeams.includes(tid)
+                        ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
+                        : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
+                    "
+                    @click="uiStore.toggleShowTeam(tid)"
+                  >
+                    Team {{ tid }}
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                Display Sections
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="tag in SHOW_TAGS"
-                  :key="tag.id"
-                  type="button"
-                  class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
-                  :class="
-                    tagSet.has(tag.id)
-                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
-                      : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
-                  "
-                  @click="uiStore.toggleShowTag(tag.id)"
-                >
-                  {{ tag.label }}
-                </button>
+              <div>
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Display Sections
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    v-for="tag in SHOW_TAGS"
+                    :key="tag.id"
+                    type="button"
+                    class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                    :class="
+                      tagSet.has(tag.id)
+                        ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
+                        : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
+                    "
+                    @click="uiStore.toggleShowTag(tag.id)"
+                  >
+                    {{ tag.label }}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </FloatingPopover>
         </div>
 
         <button
@@ -417,8 +416,8 @@ async function handleDownload() {
                 <span class="font-serif text-lg font-bold tracking-wide text-[#f0d0d4]">
                   T{{ axleStore.turnNumberMap.get(entry.id) }}
                 </span>
-                <span class="text-xs font-medium text-[#9aa0b0]">
-                  {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'step' : 'steps' }}
+                <span v-if="entry.phases.length > 1" class="text-xs font-medium text-[#9aa0b0]">
+                  {{ entry.phases.length }} steps
                 </span>
               </div>
 

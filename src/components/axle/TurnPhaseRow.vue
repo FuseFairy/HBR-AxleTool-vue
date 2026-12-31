@@ -1,13 +1,13 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
+import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import ActionSlotCard from '@/components/axle/ActionSlotCard.vue'
 import OdPicker from '@/components/axle/OdPicker.vue'
 import { GAME_LABELS, OD_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
-import { getState, getStyle } from '@/data/registry'
+import { getCharacter, getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
 import { useTeamStore } from '@/stores/team'
 import { useAxleStore } from '@/stores/axle'
-import { useUiStore } from '@/stores/ui'
 import { useSettingStore } from '@/stores/setting'
 import { usePointerSwap } from '@/composables/usePointerSwap'
 
@@ -20,17 +20,14 @@ const props = defineProps({
 
 const teamStore = useTeamStore()
 const axleStore = useAxleStore()
-const uiStore = useUiStore()
 const settingStore = useSettingStore()
 
 const lang = computed(() => settingStore.lang)
 const showStateMenu = ref(false)
-const stateMenuEl = ref(null)
+const stateBtnEl = ref(null)
 
 const odPrefix = computed(() => (props.phase.od ? props.phase.od.slice(0, 3) : null))
 const odStyle = computed(() => (odPrefix.value ? OD_STYLES[odPrefix.value] : null))
-
-const isFrontEmpty = computed(() => props.phase.front.every((s) => !s.styleId))
 
 const rowBgStyle = computed(() => {
   const base = props.phaseIndex % 2 === 1 ? 'rgba(255, 255, 255, 0.02)' : 'transparent'
@@ -43,20 +40,25 @@ const rowBgStyle = computed(() => {
 
 const teamStateOptions = computed(() => {
   const list = []
+  const seen = new Set()
   for (const tid of TEAM_IDS) {
     const slots = teamStore.teams[tid]?.slots || []
     for (const s of slots) {
       if (!s.styleId) continue
       const st = getStyle(s.styleId)
       if (!st?.states?.length) continue
+      const charName = getLocalizedName(getCharacter(st.charId)?.names, lang.value)
       for (const stateItem of st.states) {
+        const key = `${tid}:${st.id}:${stateItem.id}`
+        if (seen.has(key)) continue
+        seen.add(key)
         list.push({
           teamId: tid,
           styleId: st.id,
           stateId: stateItem.id,
           styleImg: st.imgPath,
           stateName: getLocalizedName(stateItem.names, lang.value),
-          styleName: getLocalizedName(st.names, lang.value),
+          charName,
         })
       }
     }
@@ -120,17 +122,6 @@ function toggleExtraType() {
   }
 }
 
-function quickFillFront() {
-  const tid = uiStore.activeTeamTab || 1
-  const filled = teamStore
-    .ensureTeam(tid)
-    .slots.filter((s) => s.styleId !== null)
-    .slice(0, 3)
-  filled.forEach((slotCfg, idx) => {
-    axleStore.setActionChar(props.turnIndex, props.phaseIndex, 'front', idx, tid, slotCfg.styleId)
-  })
-}
-
 const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointerSwap({
   groupAttr: 'data-slot-key',
   onSwap: (fromKey, toKey) => {
@@ -149,15 +140,6 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
     )
   },
 })
-
-function onDocPointerDown(e) {
-  if (showStateMenu.value && stateMenuEl.value && !stateMenuEl.value.contains(e.target)) {
-    showStateMenu.value = false
-  }
-}
-
-onMounted(() => document.addEventListener('pointerdown', onDocPointerDown))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDown))
 </script>
 
 <template>
@@ -179,7 +161,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
         :class="
           phase.type === 'extra'
             ? 'border-indigo-400/50 bg-indigo-500/18 text-indigo-200'
-            : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-zinc-100'
+            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
         "
         @click="toggleExtraType"
       >
@@ -192,33 +174,24 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
         :class="
           phase.synchro
             ? 'border-emerald-400/50 bg-emerald-500/16 text-emerald-200'
-            : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-zinc-100'
+            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
         "
         @click="axleStore.toggleSynchro(turnIndex, phaseIndex)"
       >
         <span class="i-lucide-users text-sm" />
-        <span>{{ phase.synchro ? '6人同步' : '同步後衛' }}</span>
-      </button>
-
-      <button
-        v-if="isFrontEmpty"
-        type="button"
-        class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3 text-xs font-semibold text-rose-200 transition-colors cursor-pointer hover:bg-rose-500/22"
-        @click="quickFillFront"
-      >
-        <span class="i-lucide-wand-sparkles text-sm" />
-        <span>Fill Team {{ uiStore.activeTeamTab }}</span>
+        <span>{{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}</span>
       </button>
 
       <!-- State Trigger -->
-      <div v-if="teamStateOptions.length" ref="stateMenuEl" class="relative">
+      <div v-if="teamStateOptions.length">
         <button
+          ref="stateBtnEl"
           type="button"
           class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
           :class="
             phase.states.length
               ? 'border-amber-400/50 bg-amber-400/16 text-amber-200'
-              : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-amber-200'
+              : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-amber-200)'
           "
           @click="showStateMenu = !showStateMenu"
         >
@@ -226,36 +199,37 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
           <span>State</span>
         </button>
 
-        <div
-          v-if="showStateMenu"
-          class="absolute left-0 top-10 z-40 w-64 rounded-2xl border border-white/10 bg-[#171923]/98 p-2.5 shadow-2xl backdrop-blur-xl"
+        <FloatingPopover
+          :open="showStateMenu"
+          :anchor-el="stateBtnEl"
+          :width="248"
+          @close="showStateMenu = false"
         >
-          <div class="mb-2 px-1 text-xs font-semibold text-amber-300">Toggle State Event</div>
-          <div class="flex flex-col gap-1">
+          <div class="flex flex-col gap-1 p-2">
             <button
               v-for="opt in teamStateOptions"
               :key="`${opt.teamId}:${opt.styleId}:${opt.stateId}`"
               type="button"
               class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors cursor-pointer"
               :class="
-                isStateSelected(opt) ? 'bg-amber-400/16 text-amber-200' : 'text-zinc-200 hover:bg-white/7'
+                isStateSelected(opt) ? 'bg-amber-400/16 text-amber-200' : 'text-zinc-200 hover:bg-white/8'
               "
               @click="handleToggleState(opt)"
             >
               <img
                 :src="getAssetUrl(opt.styleImg)"
-                :alt="opt.styleName"
+                :alt="opt.charName"
                 class="h-8 w-8 shrink-0 rounded-full object-cover"
                 draggable="false"
               />
               <div class="min-w-0 flex-1">
                 <div class="truncate font-semibold">{{ opt.stateName }}</div>
-                <div class="truncate text-xs text-zinc-400">T{{ opt.teamId }} · {{ opt.styleName }}</div>
+                <div class="truncate text-xs text-zinc-400">{{ opt.charName }}</div>
               </div>
               <span v-if="isStateSelected(opt)" class="i-lucide-check shrink-0 text-base text-amber-300" />
             </button>
           </div>
-        </div>
+        </FloatingPopover>
       </div>
 
       <div class="ml-auto flex items-center gap-0.5">

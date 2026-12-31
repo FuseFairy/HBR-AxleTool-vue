@@ -82,8 +82,8 @@ function resetTurnOverride() {
           <span class="i-lucide-pencil text-[11px] opacity-60" />
         </button>
 
-        <span class="text-xs font-medium text-zinc-500">
-          {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'step' : 'steps' }}
+        <span v-if="entry.phases.length > 1" class="text-xs font-medium text-zinc-500">
+          {{ entry.phases.length }} steps
         </span>
       </div>
 
@@ -149,7 +149,6 @@ function resetTurnOverride() {
     <div
       class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/6 bg-[#181b26]/70 px-4 py-2"
     >
-      <span class="text-xs font-medium text-zinc-500">Add in T{{ turnNumber }}</span>
       <button type="button" class="btn-subtle text-pink-300" @click="axleStore.addPhase(index, 'od')">
         <span class="i-lucide-zap text-xs" />
         <span>+ OD</span>
