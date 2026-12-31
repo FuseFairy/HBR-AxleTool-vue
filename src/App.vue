@@ -42,24 +42,24 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative min-h-dvh bg-black text-white">
-    <!-- Fixed HBR Background -->
+  <div class="relative min-h-dvh bg-[#09090b] text-[#f5f5f7]">
+    <!-- Subtle dimmed HBR background for calm Apple dark-mode legibility -->
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-90"
+      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-45"
       :style="bgImageStyle"
     />
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-black/45 via-black/30 to-black/70"
+      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-black/70 via-[#09090b]/60 to-[#09090b]/90"
     />
 
     <Navbar />
     <Sidebar />
 
     <main
-      class="relative z-10 flex min-h-dvh flex-col pt-14 transition-[padding] duration-300 ease-in-out"
+      class="relative z-10 flex min-h-dvh flex-col pt-14 transition-[padding] duration-300 ease-out"
       :class="uiStore.isSidebarOpen ? 'lg:pl-72' : ''"
     >
-      <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-3 py-3 sm:px-5 sm:py-4">
+      <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-3 py-4 sm:px-6 sm:py-5">
         <TeamComposition />
         <AxleEditor />
         <AppFooter />
@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
       <button
         v-if="showBackToTop"
         type="button"
-        class="fixed bottom-5 right-5 z-[900] flex h-11 w-11 items-center justify-center rounded-full border border-purple-400/50 bg-[#18161d]/90 text-purple-200 shadow-lg backdrop-blur-md transition-all cursor-pointer hover:scale-105 hover:bg-purple-500/35"
+        class="fixed bottom-5 right-5 z-[900] flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.14] bg-[#1c1c1e]/90 text-[#f5f5f7] shadow-[0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all cursor-pointer hover:(bg-[#2c2c2e] scale-105) active:scale-95"
         aria-label="Back to top"
         @click="scrollToTop"
       >

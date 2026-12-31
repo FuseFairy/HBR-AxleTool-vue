@@ -20,7 +20,7 @@ const axleStore = useAxleStore()
 const settingStore = useSettingStore()
 const toast = useToast()
 
-const activeModal = ref(null) // 'preview' | 'settings' | null
+const activeModal = ref(null)
 const fileInput = ref(null)
 const isUploading = ref(false)
 
@@ -52,9 +52,9 @@ function openExternal(url) {
 <template>
   <LoadingOverlay :visible="isUploading" text="Loading image..." />
   <header
-    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/10 bg-[#151517]/95 px-3 backdrop-blur-md sm:px-4"
+    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/[0.08] bg-[#161618]/80 px-3 backdrop-blur-xl saturate-150 sm:px-5"
   >
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1">
       <button
         type="button"
         class="icon-btn"
@@ -64,7 +64,7 @@ function openExternal(url) {
       >
         <span
           :class="uiStore.isSidebarOpen ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
-          class="text-lg"
+          class="text-[18px]"
         />
       </button>
 
@@ -75,7 +75,7 @@ function openExternal(url) {
         aria-label="Upload JPG"
         @click="triggerUpload"
       >
-        <span class="i-lucide-image-up text-lg" />
+        <span class="i-lucide-image-up text-[18px]" />
       </button>
       <input
         ref="fileInput"
@@ -86,20 +86,22 @@ function openExternal(url) {
       />
     </div>
 
-    <h1 class="hidden font-serif text-lg tracking-wide text-[#d2cbd0] md:block">HBR Axle Tool</h1>
+    <h1 class="hidden font-serif text-base font-semibold tracking-wide text-[#f5f5f7] md:block">
+      HBR Axle Tool
+    </h1>
 
     <div class="flex items-center gap-1.5">
       <button
         type="button"
-        class="pill-btn border-purple-400/50 bg-purple-500/20 text-purple-100 hover:bg-purple-500/35"
+        class="pill-btn border-transparent bg-[#0a84ff] px-3.5 text-white shadow-sm hover:bg-[#3399ff]"
         title="Preview & Export Table"
         @click="activeModal = 'preview'"
       >
         <span class="i-lucide-table text-sm" />
-        <span class="hidden sm:inline">Table</span>
+        <span class="hidden sm:inline">Preview</span>
       </button>
       <button type="button" class="icon-btn" title="Docs" aria-label="Docs" @click="openExternal(DOCS_URL)">
-        <span class="i-lucide-book-open text-lg" />
+        <span class="i-lucide-book-open text-[18px]" />
       </button>
       <button
         type="button"
@@ -108,7 +110,7 @@ function openExternal(url) {
         aria-label="Settings"
         @click="activeModal = 'settings'"
       >
-        <span class="i-lucide-settings text-lg transition-transform duration-300 hover:rotate-45" />
+        <span class="i-lucide-settings text-[18px]" />
       </button>
       <button
         type="button"
@@ -117,7 +119,7 @@ function openExternal(url) {
         aria-label="Report Bug"
         @click="openExternal(BUG_REPORT_URL)"
       >
-        <span class="i-lucide-bug text-lg" />
+        <span class="i-lucide-bug text-[18px]" />
       </button>
     </div>
   </header>

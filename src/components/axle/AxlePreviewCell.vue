@@ -67,42 +67,42 @@ const badgePosClass = computed(() => {
 </script>
 
 <template>
-  <div class="flex items-center gap-2 px-1">
+  <div class="flex min-w-0 items-center gap-2.5 px-1">
     <template v-if="visible">
-      <div class="relative h-11 w-11 shrink-0">
-        <img :src="styleImg" alt="" class="h-full w-full rounded-md object-cover" />
+      <div class="relative h-10.5 w-10.5 shrink-0">
+        <img :src="styleImg" alt="" class="h-full w-full rounded-[11px] object-cover ring-1 ring-white/12" />
         <img
           v-if="show1Damage"
           :src="getAssetUrl('common/1damage.webp')"
           alt="1 Damage"
-          class="absolute -bottom-2 -right-2 h-7 w-7 object-contain"
+          class="absolute -bottom-1.5 -right-1.5 h-6 w-6 object-contain drop-shadow"
         />
       </div>
 
-      <div class="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
-        <div v-if="slotStates.length" class="flex flex-wrap justify-center gap-1">
+      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div v-if="slotStates.length" class="flex flex-wrap gap-1">
           <span
             v-for="st in slotStates"
             :key="st.id"
-            class="rounded-full border border-amber-300/70 bg-amber-400/25 px-1.5 py-0.5 text-[10px] font-bold leading-none text-amber-100"
+            class="inline-flex items-center rounded-full border border-[#ff9f0a]/45 bg-[#ff9f0a]/16 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#ffb340]"
           >
             {{ getLocalizedName(st.names, lang) }}
           </span>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <div class="flex items-center gap-1.5">
           <span
             v-if="skillName"
-            class="break-words text-sm leading-snug text-zinc-100"
-            :class="isCommand ? 'opacity-60' : ''"
+            class="min-w-0 break-words text-[13px] leading-snug"
+            :class="isCommand ? 'text-[#8e8e93]' : 'text-[#f5f5f7] font-medium'"
           >
             {{ skillName }}
           </span>
 
-          <span v-if="targetInfo" class="relative inline-block h-8 w-8 shrink-0">
+          <span v-if="targetInfo" class="relative ml-auto inline-block h-7 w-7 shrink-0">
             <span
               v-if="targetInfo.badge"
-              class="cancer-badge pointer-events-none absolute z-10 text-base font-black leading-none text-[#fab6ba]"
+              class="cancer-badge pointer-events-none absolute z-10 text-sm font-black leading-none text-[#ff8da3]"
               :class="badgePosClass"
             >
               {{ targetInfo.badge.text }}
@@ -110,7 +110,7 @@ const badgePosClass = computed(() => {
             <img
               :src="targetInfo.icon"
               alt=""
-              class="h-full w-full rounded-full object-cover shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+              class="h-full w-full rounded-full object-cover ring-1.5 ring-white/45"
             />
           </span>
         </div>
@@ -121,7 +121,7 @@ const badgePosClass = computed(() => {
 
 <style scoped>
 .cancer-badge {
-  -webkit-text-stroke: 3px #240817;
+  -webkit-text-stroke: 2.5px #161618;
   paint-order: stroke fill;
 }
 </style>

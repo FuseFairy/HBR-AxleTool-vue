@@ -3,23 +3,17 @@ import { useToast } from '@/composables/useToast'
 
 const { toasts, dismiss } = useToast()
 
-const typeStyles = {
-  success: 'border-emerald-400/50 bg-zinc-950/92 text-emerald-200',
-  error: 'border-rose-400/60 bg-zinc-950/92 text-rose-200',
-  info: 'border-purple-400/50 bg-zinc-950/92 text-purple-100',
-}
-
 const typeIcons = {
-  success: 'i-lucide-check-circle-2 text-emerald-400',
-  error: 'i-lucide-alert-circle text-rose-400',
-  info: 'i-lucide-info text-purple-300',
+  success: 'i-lucide-check-circle-2 text-[#30d158]',
+  error: 'i-lucide-alert-circle text-[#ff453a]',
+  info: 'i-lucide-info text-[#0a84ff]',
 }
 </script>
 
 <template>
   <teleport to="body">
     <div
-      class="pointer-events-none fixed bottom-4 right-4 z-[2000] flex max-w-[calc(100vw-2rem)] flex-col gap-2"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-[2000] flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 sm:left-auto sm:right-5 sm:translate-x-0 sm:items-end"
       role="status"
       aria-live="polite"
     >
@@ -27,8 +21,7 @@ const typeIcons = {
         <div
           v-for="item in toasts"
           :key="item.id"
-          class="pointer-events-auto flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm shadow-2xl backdrop-blur-md"
-          :class="typeStyles[item.type] || typeStyles.info"
+          class="pointer-events-auto flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#1c1c1e]/92 px-4 py-2 text-sm text-[#f5f5f7] shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl cursor-pointer"
           @click="dismiss(item.id)"
         >
           <span :class="typeIcons[item.type] || typeIcons.info" class="shrink-0 text-base" />

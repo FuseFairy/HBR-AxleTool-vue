@@ -38,21 +38,20 @@ function resetTurnOverride() {
 </script>
 
 <template>
-  <article
-    class="glass-card p-3 transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(193,34,119,0.5),0_0_20px_rgba(240,152,199,0.22)] sm:p-4"
-  >
-    <!-- Turn Header -->
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+  <article class="apple-card">
+    <!-- Sticky Turn Header (stays visible when scrolling through 20+ action mega-turns) -->
+    <div
+      class="sticky top-12 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/[0.08] bg-[#1c1c1e]/92 px-3.5 py-2.5 backdrop-blur-xl sm:px-4"
+    >
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Turn badge / inline override editor -->
-        <div v-if="editingTurnNum" class="flex items-center gap-1">
-          <span class="font-serif text-sm font-bold text-pink-200">T</span>
+        <div v-if="editingTurnNum" class="flex items-center gap-1.5">
+          <span class="font-serif text-sm font-bold text-[#f5f5f7]">T</span>
           <input
             v-model="turnNumInput"
             type="number"
             min="1"
             max="999"
-            class="w-16 rounded-md border border-purple-400 bg-black/80 px-2 py-0.5 text-sm font-bold text-white outline-none"
+            class="w-16 rounded-lg border border-[#0a84ff] bg-[#161618] px-2 py-0.5 text-sm font-bold text-white outline-none"
             @keyup.enter="commitTurnNum"
             @keyup.esc="editingTurnNum = false"
             @blur="commitTurnNum"
@@ -60,48 +59,52 @@ function resetTurnOverride() {
           <button
             v-if="entry.turnOverride != null"
             type="button"
-            class="text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+            class="text-xs text-[#0a84ff] hover:underline cursor-pointer"
             @mousedown.prevent="resetTurnOverride"
           >
             Auto
           </button>
         </div>
+
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-1 rounded-xl border px-3 py-1 font-serif text-base font-bold transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-serif text-sm font-bold transition-colors cursor-pointer"
           :class="
             entry.turnOverride != null
-              ? 'border-amber-300/65 bg-amber-500/20 text-amber-100'
-              : 'border-pink-300/40 bg-pink-400/15 text-pink-100 hover:border-pink-300/70'
+              ? 'border-[#ffd60a]/55 bg-[#ffd60a]/15 text-[#ffd60a]'
+              : 'border-white/[0.12] bg-[#2c2c2e] text-[#f5f5f7] hover:bg-[#3a3a3c]'
           "
           title="Click to override turn number"
           @click="startEditTurnNum"
         >
           <span>T{{ turnNumber }}</span>
-          <span class="i-lucide-pencil text-[11px] opacity-60" />
+          <span class="i-lucide-pencil text-[11px] text-[#8e8e93]" />
         </button>
 
-        <!-- Quick add phase inside this turn -->
+        <span class="text-[11px] font-medium text-[#8e8e93]">
+          {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'action' : 'actions' }}
+        </span>
+
         <button
           type="button"
-          class="pill-btn border-purple-300/35 bg-purple-500/15 text-purple-100 hover:bg-purple-500/30"
+          class="pill-btn border-white/[0.1] bg-[#2c2c2e] py-1 text-[#d1d1d6] hover:(bg-[#3a3a3c] text-white)"
           @click="axleStore.addPhase(index, 'od')"
         >
-          <span class="i-lucide-zap text-xs" />
+          <span class="i-lucide-zap text-xs text-[#ff6482]" />
           <span>+ OD</span>
         </button>
         <button
           type="button"
-          class="pill-btn border-fuchsia-300/35 bg-fuchsia-500/15 text-fuchsia-100 hover:bg-fuchsia-500/30"
+          class="pill-btn border-white/[0.1] bg-[#2c2c2e] py-1 text-[#d1d1d6] hover:(bg-[#3a3a3c] text-white)"
           @click="axleStore.addPhase(index, 'extra')"
         >
-          <span class="i-lucide-plus text-xs" />
+          <span class="i-lucide-corner-down-right text-xs text-[#5e5ce6]" />
           <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
         </button>
       </div>
 
-      <!-- Turn controls -->
+      <!-- Turn actions -->
       <div class="flex items-center gap-0.5">
         <button
           type="button"
@@ -127,7 +130,7 @@ function resetTurnOverride() {
           title="Insert Turn Below"
           @click="axleStore.insertTurnAfter(index, { copyPreviousFront: true })"
         >
-          <span class="i-lucide-corner-down-right text-sm" />
+          <span class="i-lucide-plus text-sm" />
         </button>
         <button
           type="button"
@@ -139,7 +142,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn h-8 w-8 hover:text-rose-400"
+          class="icon-btn h-8 w-8 hover:text-[#ff453a]"
           title="Delete Turn"
           @click="axleStore.removeEntry(index)"
         >
@@ -148,8 +151,8 @@ function resetTurnOverride() {
       </div>
     </div>
 
-    <!-- Phases belonging to this Turn -->
-    <div class="flex flex-col gap-2.5">
+    <!-- Separated Phase Cards -->
+    <div class="flex flex-col gap-2.5 p-3 sm:p-3.5">
       <TurnPhaseRow
         v-for="(phase, pIdx) in entry.phases"
         :key="phase.id"

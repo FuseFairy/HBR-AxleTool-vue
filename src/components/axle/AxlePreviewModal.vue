@@ -76,18 +76,24 @@ function teamHasPassives(teamId) {
   return tagSet.value.has('passive') && teamStore.ensureTeam(teamId).slots.some((s) => s.passives?.length > 0)
 }
 
-function getPhaseBg(phase, phaseIndex, turnIndex) {
-  if (phase.od) {
-    const prefix = phase.od.slice(0, 3)
-    if (OD_STYLES[prefix]) return OD_STYLES[prefix].tableBg
+function parseOdMeta(od) {
+  if (!od) return null
+  const prefix = od.slice(0, 3)
+  const style = OD_STYLES[prefix] || null
+  const bonusMatch = od.match(/^OD\d+\/Bonus(\d+)$/)
+  return {
+    level: prefix,
+    bonus: bonusMatch ? `Bonus ${bonusMatch[1]}` : null,
+    style,
   }
-  return (turnIndex + phaseIndex) % 2 === 1 ? 'rgba(34, 34, 38, 0.85)' : 'transparent'
 }
 
-function formatOdLabel(od) {
-  if (!od) return ''
-  const match = od.match(/^(OD\d+)\/Bonus(\d+)$/)
-  return match ? `${match[1]} · Bonus ${match[2]}` : od
+function getPhaseCardStyle(phase) {
+  const meta = parseOdMeta(phase.od)
+  if (!meta?.style) return undefined
+  return {
+    backgroundImage: `linear-gradient(90deg, ${meta.style.tint} 0%, rgba(28, 28, 30, 0) 45%)`,
+  }
 }
 
 function getOffSlotStates(phase) {
@@ -134,7 +140,7 @@ async function handleDownload() {
         <div ref="filterEl" class="relative">
           <button
             type="button"
-            class="pill-btn border-white/15 bg-white/8 text-zinc-100 hover:bg-white/15"
+            class="pill-btn border-white/[0.12] bg-[#2c2c2e] text-[#f5f5f7] hover:bg-[#3a3a3c]"
             @click="showFilter = !showFilter"
           >
             <span class="i-lucide-sliders-horizontal text-sm" />
@@ -143,10 +149,10 @@ async function handleDownload() {
 
           <div
             v-if="showFilter"
-            class="absolute left-0 top-10 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-white/15 bg-[#120e14]/98 p-3.5 shadow-2xl backdrop-blur-md"
+            class="absolute left-0 top-10 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-white/[0.12] bg-[#1c1c1e]/98 p-4 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl"
           >
-            <div v-if="availableTeams.length" class="mb-3">
-              <div class="mb-1.5 font-serif text-xs text-sky-200">Teams</div>
+            <div v-if="availableTeams.length" class="mb-3.5">
+              <div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#a1a1a6]">Teams</div>
               <div class="flex flex-wrap gap-1.5">
                 <button
                   v-for="tid in availableTeams"
@@ -155,8 +161,8 @@ async function handleDownload() {
                   class="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
                   :class="
                     uiStore.showTeams.includes(tid)
-                      ? 'border-purple-400 bg-purple-500/30 text-white'
-                      : 'border-white/12 bg-white/5 text-zinc-400 hover:text-white'
+                      ? 'border-[#0a84ff]/70 bg-[#0a84ff]/20 text-[#5eaeff]'
+                      : 'border-white/[0.08] bg-[#2c2c2e] text-[#a1a1a6] hover:text-white'
                   "
                   @click="uiStore.toggleShowTeam(tid)"
                 >
@@ -166,7 +172,9 @@ async function handleDownload() {
             </div>
 
             <div>
-              <div class="mb-1.5 font-serif text-xs text-sky-200">Display Sections</div>
+              <div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#a1a1a6]">
+                Display Sections
+              </div>
               <div class="flex flex-wrap gap-1.5">
                 <button
                   v-for="tag in SHOW_TAGS"
@@ -175,8 +183,8 @@ async function handleDownload() {
                   class="rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
                   :class="
                     tagSet.has(tag.id)
-                      ? 'border-sky-400/70 bg-sky-500/25 text-sky-100'
-                      : 'border-white/12 bg-white/5 text-zinc-400 hover:text-white'
+                      ? 'border-[#0a84ff]/70 bg-[#0a84ff]/20 text-[#5eaeff]'
+                      : 'border-white/[0.08] bg-[#2c2c2e] text-[#a1a1a6] hover:text-white'
                   "
                   @click="uiStore.toggleShowTag(tag.id)"
                 >
@@ -189,7 +197,7 @@ async function handleDownload() {
 
         <button
           type="button"
-          class="pill-btn border-purple-400/60 bg-purple-500/25 text-purple-100 hover:bg-purple-500/40"
+          class="pill-btn border-transparent bg-[#0a84ff] text-white hover:bg-[#3399ff]"
           :disabled="!axleStore.hasItems || isDownloading"
           @click="handleDownload"
         >
@@ -199,38 +207,43 @@ async function handleDownload() {
       </div>
     </template>
 
-    <div class="overflow-x-auto bg-[#0a0a0c] p-3 sm:p-5">
-      <div v-if="!axleStore.hasItems" class="flex flex-col items-center justify-center gap-3 py-14">
-        <img :src="getAssetUrl('common/sleeping.webp')" alt="Empty" class="max-w-60 opacity-90" />
-        <p class="font-serif text-sm text-zinc-400">No turns yet.</p>
+    <div class="overflow-x-auto bg-[#09090b] p-3 sm:p-5">
+      <div v-if="!axleStore.hasItems" class="flex flex-col items-center justify-center gap-3 py-16">
+        <img :src="getAssetUrl('common/sleeping.webp')" alt="Empty" class="max-w-56 opacity-85" />
+        <p class="text-sm text-[#a1a1a6]">No turns yet.</p>
       </div>
 
+      <!-- Export Capture Root (Apple HIG Dark Mode Grouped Timeline) -->
       <div
         v-else
         id="show-axle"
         ref="captureEl"
-        class="mx-auto flex min-w-[740px] max-w-[920px] flex-col bg-[#0a0a0c] px-3 py-4 text-white"
+        class="mx-auto flex min-w-[780px] max-w-[940px] flex-col gap-4 bg-[#09090b] px-4 py-5 text-[#f5f5f7]"
       >
+        <!-- Title -->
         <div
           v-if="axleStore.axleName.trim()"
-          class="mx-auto mb-5 max-w-[96%] break-words border-b-4 border-zinc-600 px-6 pb-1 text-center font-xiaolai text-3xl text-[#e1e6d1]"
+          class="pb-2 text-center font-xiaolai text-3xl tracking-wide text-[#f5f5f7]"
         >
           {{ axleStore.axleName.trim() }}
         </div>
 
-        <!-- Team Blocks -->
-        <div v-for="(tid, tIdx) in visibleTeams" :key="tid">
-          <div v-if="tIdx > 0" class="my-4 border-t-3 border-[#4c71c9]" />
-
-          <div class="grid grid-cols-[100px_repeat(6,1fr)] items-center gap-2 py-1">
-            <div class="flex flex-col items-center justify-center gap-1 text-center">
+        <!-- Team Summary Cards -->
+        <div
+          v-for="tid in visibleTeams"
+          :key="tid"
+          class="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141417]"
+        >
+          <!-- Portraits + Tactics -->
+          <div class="grid grid-cols-[104px_repeat(6,1fr)] items-center gap-2 px-3 py-3.5">
+            <div class="flex flex-col items-center justify-center gap-1.5 text-center">
               <template v-if="teamStore.getTacticsInfo(tid)">
                 <div
-                  class="flex h-11 w-11 items-center justify-center rounded-full border-1.5 bg-white/8"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border bg-[#1c1c1e]"
                   :class="
                     teamStore.getTacticsInfo(tid).type === 'synchro'
-                      ? 'border-emerald-300/80 shadow-[0_0_8px_rgba(28,184,152,0.45)]'
-                      : 'border-purple-400/75 shadow-[0_0_8px_rgba(157,73,206,0.45)]'
+                      ? 'border-[#30d158]/65'
+                      : 'border-[#bf5af2]/65'
                   "
                 >
                   <img
@@ -239,10 +252,11 @@ async function handleDownload() {
                     class="h-7 w-7 object-contain"
                   />
                 </div>
-                <span class="break-words text-[11px] font-semibold leading-tight text-zinc-200">
+                <span class="break-words text-[11px] font-medium leading-tight text-[#a1a1a6]">
                   {{ getLocalizedName(teamStore.getTacticsInfo(tid).names, lang) }}
                 </span>
               </template>
+              <span v-else class="text-xs font-semibold text-[#6e6e73]">Team {{ tid }}</span>
             </div>
 
             <div
@@ -250,15 +264,15 @@ async function handleDownload() {
               :key="sIdx"
               class="flex justify-center"
             >
-              <div v-if="slot.styleId && getStyle(slot.styleId)" class="relative h-20 w-20">
+              <div v-if="slot.styleId && getStyle(slot.styleId)" class="relative h-19 w-19">
                 <img
                   :src="getAssetUrl(getStyle(slot.styleId).imgPath)"
                   alt=""
-                  class="h-full w-full rounded-lg object-contain"
+                  class="h-full w-full rounded-2xl object-cover ring-1 ring-white/12"
                 />
                 <span
                   v-if="tagSet.has('rank')"
-                  class="absolute -bottom-1 left-0 rounded bg-black/80 px-1.5 py-0.5 font-serif text-sm font-bold leading-none text-white shadow"
+                  class="absolute -bottom-1 -left-1 rounded-md border border-white/15 bg-[#161618]/95 px-1.5 py-0.5 text-xs font-bold leading-none text-[#f5f5f7]"
                 >
                   {{ slot.rank ?? 0 }}
                 </span>
@@ -266,17 +280,17 @@ async function handleDownload() {
                   v-if="tagSet.has('rank') && slot.flower"
                   :src="getAssetUrl('common/flower.webp')"
                   alt=""
-                  class="absolute -left-2 -top-2 h-7 w-7 object-contain"
+                  class="absolute -left-2 -top-2 h-6.5 w-6.5 object-contain"
                 />
                 <span
                   v-if="tagSet.has('spiritual') && slot.spiritual !== null"
-                  class="absolute -right-1 -top-1 rounded bg-black/80 px-1 text-xs font-bold text-cyan-300"
+                  class="absolute -right-1 -top-1 rounded-md bg-[#161618]/95 px-1 py-0.5 text-[11px] font-bold leading-none text-[#64d2ff]"
                 >
                   +{{ slot.spiritual }}
                 </span>
                 <span
                   v-if="tagSet.has('reincarnation') && slot.reincarnation !== null"
-                  class="absolute -bottom-1 right-0 rounded bg-black/80 px-1 text-xs font-bold text-amber-200"
+                  class="absolute -bottom-1 -right-1 rounded-md bg-[#161618]/95 px-1 py-0.5 text-[11px] font-bold leading-none text-[#ffd60a]"
                 >
                   {{ slot.reincarnation }}
                 </span>
@@ -293,46 +307,48 @@ async function handleDownload() {
           <!-- Resonance -->
           <div
             v-if="teamHasResonance(tid)"
-            class="mt-3 grid grid-cols-[100px_repeat(6,1fr)] items-center gap-2 py-1"
+            class="grid grid-cols-[104px_repeat(6,1fr)] items-center gap-2 border-t border-white/[0.06] px-3 py-2.5"
           >
-            <div class="text-center font-serif text-sm text-cyan-200">Resonance</div>
+            <div class="text-center text-xs font-semibold text-[#64d2ff]">Resonance</div>
             <div
               v-for="(slot, sIdx) in teamStore.ensureTeam(tid).slots"
               :key="sIdx"
               class="flex justify-center"
             >
-              <div v-if="slot.support?.styleId && getStyle(slot.support.styleId)" class="relative h-14 w-14">
+              <div v-if="slot.support?.styleId && getStyle(slot.support.styleId)" class="relative h-13 w-13">
                 <img
                   :src="getAssetUrl(getStyle(slot.support.styleId).imgPath)"
                   alt=""
                   class="h-full w-full rounded-full object-cover"
                   :class="
                     slot.support.crucial
-                      ? 'ring-2 ring-pink-400 shadow-[0_0_12px_rgba(222,64,150,0.85)]'
-                      : 'ring-1 ring-cyan-300/50'
+                      ? 'ring-2 ring-[#ff6482] shadow-[0_0_12px_rgba(255,100,130,0.65)]'
+                      : 'ring-1 ring-[#64d2ff]/50'
                   "
                 />
                 <span
                   v-if="tagSet.has('rank')"
-                  class="absolute -bottom-1 left-0 rounded bg-black/85 px-1 font-serif text-xs font-bold text-white"
+                  class="absolute -bottom-1 -left-0.5 rounded bg-[#161618]/95 px-1 text-[11px] font-bold text-[#f5f5f7]"
                 >
                   {{ slot.support.rank ?? 0 }}
                 </span>
               </div>
-              <span v-else-if="slot.styleId" class="text-sm text-zinc-600">—</span>
+              <span v-else-if="slot.styleId" class="text-xs text-[#6e6e73]">—</span>
             </div>
           </div>
 
           <!-- Passive Skill -->
           <div
             v-if="teamHasPassives(tid)"
-            class="mt-3 grid grid-cols-[100px_repeat(6,1fr)] items-center gap-2 py-1"
+            class="grid grid-cols-[104px_repeat(6,1fr)] items-center gap-2 border-t border-white/[0.06] px-3 py-2.5"
           >
-            <div class="text-center font-serif text-sm leading-tight text-[#ddb0b0]">Passive<br />Skill</div>
+            <div class="text-center text-xs font-semibold leading-tight text-[#a1a1a6]">
+              Passive<br />Skill
+            </div>
             <div
               v-for="(slot, sIdx) in teamStore.ensureTeam(tid).slots"
               :key="sIdx"
-              class="flex flex-col items-center gap-1 text-center text-xs text-sky-200"
+              class="flex flex-col items-center gap-1 text-center text-[11px] text-[#64d2ff]"
             >
               <span v-for="pid in slot.passives" :key="pid" class="break-words leading-snug">
                 {{ getLocalizedName(getPassive(pid)?.names, lang) }}
@@ -340,16 +356,16 @@ async function handleDownload() {
             </div>
           </div>
 
-          <!-- Used Skills -->
+          <!-- Used Skills Summary -->
           <div
             v-if="tagSet.has('skill')"
-            class="mt-3 grid grid-cols-[100px_repeat(6,1fr)] items-center gap-2 rounded-lg bg-white/[0.04] py-2"
+            class="grid grid-cols-[104px_repeat(6,1fr)] items-start gap-2 border-t border-white/[0.06] bg-[#1a1a1e] px-3 py-3"
           >
-            <div class="text-center font-serif text-sm text-[#ddb0b0]">Skill</div>
+            <div class="pt-0.5 text-center text-xs font-semibold text-[#a1a1a6]">Skills</div>
             <div
               v-for="(slot, sIdx) in teamStore.ensureTeam(tid).slots"
               :key="sIdx"
-              class="flex flex-col items-center gap-1 text-center text-xs text-zinc-100"
+              class="flex flex-col items-center gap-1 text-center text-[11.5px] text-[#d1d1d6]"
             >
               <template v-if="slot.styleId">
                 <span
@@ -357,106 +373,154 @@ async function handleDownload() {
                   :key="used.skillId"
                   class="break-words leading-snug"
                 >
-                  {{ used.name }}<template v-if="used.count > 1"> [{{ used.count }}]</template>
+                  {{ used.name
+                  }}<span v-if="used.count > 1" class="ml-0.5 text-[#a1a1a6]">[{{ used.count }}]</span>
                 </span>
               </template>
             </div>
           </div>
         </div>
 
-        <!-- Axle Table -->
-        <div v-if="tagSet.has('axle')">
-          <div v-if="visibleTeams.length" class="my-4 border-t-4 border-[#d64040]" />
+        <!-- Axle Timeline (Separated Turn Groups + Separated Action Cards with Apple Accent Bars) -->
+        <div v-if="tagSet.has('axle')" class="flex flex-col gap-3.5">
+          <template v-for="entry in axleStore.items" :key="entry.id">
+            <!-- Switch Divider -->
+            <div v-if="entry.kind === 'switch'" class="flex items-center gap-3 px-2 py-1">
+              <div class="h-px flex-1 bg-[#ffd60a]/30" />
+              <span
+                class="rounded-full border border-[#ffd60a]/45 bg-[#ffd60a]/12 px-4 py-1 font-xiaolai text-lg font-bold italic text-[#ffd60a]"
+              >
+                Switch
+              </span>
+              <div class="h-px flex-1 bg-[#ffd60a]/30" />
+            </div>
 
-          <div class="flex flex-col divide-y divide-white/10">
-            <template v-for="(entry, tIdx) in axleStore.items" :key="entry.id">
-              <div v-if="entry.kind === 'switch'" class="flex items-center justify-center bg-[#18181b] py-2">
-                <span class="font-xiaolai text-3xl font-bold italic text-amber-300">Switch</span>
+            <!-- Turn Grouped Container -->
+            <section v-else class="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121215]">
+              <!-- Turn Header -->
+              <div
+                class="flex items-center justify-between border-b border-white/[0.07] bg-[#1c1c1e] px-4 py-2"
+              >
+                <span class="font-serif text-base font-bold tracking-wide text-[#f5f5f7]">
+                  T{{ axleStore.turnNumberMap.get(entry.id) }}
+                </span>
+                <span class="text-[11px] font-medium text-[#8e8e93]">
+                  {{ entry.phases.length }}
+                  {{ entry.phases.length === 1 ? 'action' : 'actions' }}
+                </span>
               </div>
 
-              <div v-else class="grid grid-cols-[96px_1fr]">
-                <!-- Merged Left Turn Cell spanning ALL phases & synchro sub-rows -->
+              <!-- Separated Phase Cards (physical gap prevents adjacent OD colors from ever merging!) -->
+              <div class="flex flex-col gap-2 p-2.5">
                 <div
-                  class="flex flex-col items-center justify-center border-r border-white/10 bg-white/[0.03] px-2 py-2 text-center"
+                  v-for="phase in entry.phases"
+                  :key="phase.id"
+                  class="relative flex overflow-hidden rounded-xl border border-white/[0.07] bg-[#1c1c1f]"
+                  :class="phase.type === 'extra' ? 'ml-4 border-white/[0.09]' : ''"
+                  :style="getPhaseCardStyle(phase)"
                 >
-                  <span class="font-serif text-xl font-bold text-[#ddb0b0]">
-                    T{{ axleStore.turnNumberMap.get(entry.id) }}
-                  </span>
-                </div>
-
-                <!-- Right Stacked Phases -->
-                <div class="flex flex-col divide-y divide-white/8">
+                  <!-- Left Accent Indicator Bar (Apple Calendar style) -->
                   <div
-                    v-for="(phase, pIdx) in entry.phases"
-                    :key="phase.id"
-                    class="flex flex-col gap-2 px-3 py-2.5"
-                    :style="{ backgroundColor: getPhaseBg(phase, pIdx, tIdx) }"
-                  >
+                    class="w-1 shrink-0"
+                    :class="
+                      parseOdMeta(phase.od)?.style
+                        ? parseOdMeta(phase.od).style.bar
+                        : phase.type === 'extra'
+                          ? 'bg-[#5e5ce6]'
+                          : 'bg-[#636366]'
+                    "
+                  />
+
+                  <!-- Card Body -->
+                  <div class="flex min-w-0 flex-1 items-stretch">
+                    <!-- Left Phase Context Column (always visible even in 25-action mega-turns) -->
                     <div
-                      v-if="phase.od || phase.type === 'extra' || getOffSlotStates(phase).length"
-                      class="flex flex-wrap items-center gap-2"
+                      class="flex w-[104px] shrink-0 flex-col items-center justify-center gap-1 border-r border-white/[0.06] px-2 py-2.5 text-center"
                     >
-                      <span
-                        v-if="phase.od"
-                        class="rounded border border-white/25 bg-black/55 px-2 py-0.5 font-serif text-xs font-bold text-white"
-                      >
-                        {{ formatOdLabel(phase.od) }}
-                      </span>
+                      <template v-if="parseOdMeta(phase.od)">
+                        <span
+                          class="rounded-full border px-2 py-0.5 text-[11px] font-bold leading-none"
+                          :class="parseOdMeta(phase.od).style?.badge"
+                        >
+                          {{ parseOdMeta(phase.od).level }}
+                        </span>
+                        <span
+                          v-if="parseOdMeta(phase.od).bonus"
+                          class="text-[11px] font-semibold leading-tight text-[#e5e5ea]"
+                        >
+                          {{ parseOdMeta(phase.od).bonus }}
+                        </span>
+                      </template>
+
                       <span
                         v-if="phase.type === 'extra'"
-                        class="rounded border border-fuchsia-300/50 bg-fuchsia-500/20 px-2 py-0.5 text-xs font-bold text-fuchsia-100"
+                        class="inline-flex items-center gap-0.5 rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-semibold text-[#c7c7cc]"
                       >
-                        {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}
+                        ↳ {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}
                       </span>
+
                       <span
-                        v-for="ev in getOffSlotStates(phase)"
-                        :key="`${ev.teamId}:${ev.styleId}:${ev.stateId}`"
-                        class="inline-flex items-center gap-1 rounded-full border border-amber-300/60 bg-amber-500/20 py-0.5 pl-1 pr-2 text-xs font-semibold text-amber-100"
+                        v-if="!phase.od && phase.type !== 'extra'"
+                        class="font-serif text-xs font-bold text-[#a1a1a6]"
                       >
-                        <img
-                          :src="getAssetUrl(ev.style.imgPath)"
-                          alt=""
-                          class="h-5 w-5 rounded-full object-cover"
-                        />
-                        <span>{{ getLocalizedName(ev.state.names, lang) }}</span>
+                        T{{ axleStore.turnNumberMap.get(entry.id) }}
                       </span>
                     </div>
 
-                    <!-- Front 3 -->
-                    <div class="grid grid-cols-3 gap-2">
-                      <AxlePreviewCell
-                        v-for="(slot, sIdx) in phase.front"
-                        :key="`f-${sIdx}`"
-                        :slot="slot"
-                        :phase-states="phase.states"
-                        :lang="lang"
-                      />
-                    </div>
-
-                    <!-- Synchro Back 3 -->
-                    <div v-if="phase.synchro" class="mt-1 border-t border-dashed border-emerald-400/40 pt-2">
-                      <div class="mb-1 flex items-center gap-1.5">
+                    <!-- Right Actions Area -->
+                    <div class="flex min-w-0 flex-1 flex-col justify-center gap-2 px-3 py-2.5">
+                      <!-- Off-slot State Strip -->
+                      <div v-if="getOffSlotStates(phase).length" class="flex flex-wrap items-center gap-1.5">
                         <span
-                          class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold leading-none text-emerald-300"
+                          v-for="ev in getOffSlotStates(phase)"
+                          :key="`${ev.teamId}:${ev.styleId}:${ev.stateId}`"
+                          class="inline-flex items-center gap-1.5 rounded-full border border-[#ff9f0a]/45 bg-[#ff9f0a]/14 py-0.5 pl-1 pr-2.5 text-[11px] font-semibold text-[#ffb340]"
                         >
-                          {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
+                          <img
+                            :src="getAssetUrl(ev.style.imgPath)"
+                            alt=""
+                            class="h-4.5 w-4.5 rounded-full object-cover"
+                          />
+                          <span>{{ getLocalizedName(ev.state.names, lang) }}</span>
                         </span>
                       </div>
+
+                      <!-- Front 3 Actions -->
                       <div class="grid grid-cols-3 gap-2">
                         <AxlePreviewCell
-                          v-for="(slot, sIdx) in phase.back"
-                          :key="`b-${sIdx}`"
+                          v-for="(slot, sIdx) in phase.front"
+                          :key="`f-${sIdx}`"
                           :slot="slot"
                           :phase-states="phase.states"
                           :lang="lang"
                         />
                       </div>
+
+                      <!-- Synchro Back 3 Actions (unified inside the same phase card) -->
+                      <div v-if="phase.synchro" class="border-t border-dashed border-white/[0.1] pt-2">
+                        <div class="mb-1.5 flex items-center gap-1.5">
+                          <span
+                            class="rounded-full border border-[#64d2ff]/35 bg-[#64d2ff]/12 px-2 py-0.5 text-[10px] font-semibold leading-none text-[#64d2ff]"
+                          >
+                            {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
+                          </span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                          <AxlePreviewCell
+                            v-for="(slot, sIdx) in phase.back"
+                            :key="`b-${sIdx}`"
+                            :slot="slot"
+                            :phase-states="phase.states"
+                            :lang="lang"
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </template>
-          </div>
+            </section>
+          </template>
         </div>
       </div>
     </div>

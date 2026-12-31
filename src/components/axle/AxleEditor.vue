@@ -36,12 +36,14 @@ function handleSaveAs() {
 
 <template>
   <section class="flex flex-col gap-4">
-    <!-- Axle Name & Save Bar -->
-    <div class="glass-card flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
+    <!-- Axle Name & Save Toolbar -->
+    <div class="apple-card flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:p-4">
       <div class="min-w-0 flex-1">
-        <div class="mb-1 flex items-center justify-between text-xs">
-          <label for="axle-name-input" class="font-serif text-accent-pink">Axle Name</label>
-          <span class="text-zinc-400">{{ axleStore.axleName.length }} / {{ MAX_NAME_LEN }}</span>
+        <div class="mb-1.5 flex items-center justify-between text-xs">
+          <label for="axle-name-input" class="font-semibold uppercase tracking-wider text-[#8e8e93]">
+            Axle Name
+          </label>
+          <span class="text-[#6e6e73]">{{ axleStore.axleName.length }} / {{ MAX_NAME_LEN }}</span>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -49,12 +51,12 @@ function handleSaveAs() {
             v-model="axleStore.axleName"
             type="text"
             :maxlength="MAX_NAME_LEN"
-            placeholder="Enter your axle name..."
-            class="input-dark bg-purple-950/35 border-purple-300/25"
+            placeholder="Untitled Axle..."
+            class="input-dark"
           />
           <button
             type="button"
-            class="icon-btn shrink-0 border border-white/12 bg-white/6 hover:bg-purple-500/25"
+            class="icon-btn shrink-0 border border-white/[0.08] bg-[#1c1c1e] hover:bg-[#2c2c2e]"
             title="Save Axle"
             :disabled="!axleStore.axleId"
             @click="handleSave"
@@ -63,7 +65,7 @@ function handleSaveAs() {
           </button>
           <button
             type="button"
-            class="icon-btn shrink-0 border border-white/12 bg-white/6 hover:bg-purple-500/25"
+            class="icon-btn shrink-0 border border-white/[0.08] bg-[#1c1c1e] hover:bg-[#2c2c2e]"
             title="Save As New"
             :disabled="!axleStore.hasItems"
             @click="handleSaveAs"
@@ -73,25 +75,27 @@ function handleSaveAs() {
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 text-xs text-zinc-300 sm:flex-col sm:items-end">
-        <span class="font-serif text-purple-200">{{ turnCount }} Turns</span>
-        <span v-if="!teamStore.hasAnyCharacter" class="text-amber-300"> Add characters above first </span>
+      <div class="flex items-center justify-between gap-2 text-xs sm:flex-col sm:items-end">
+        <span class="rounded-full bg-[#2c2c2e] px-2.5 py-1 font-medium text-[#d1d1d6]">
+          {{ turnCount }} {{ turnCount === 1 ? 'Turn' : 'Turns' }}
+        </span>
+        <span v-if="!teamStore.hasAnyCharacter" class="text-[#ff9f0a]"> Add characters above first </span>
       </div>
     </div>
 
     <!-- Turn & Switch List -->
-    <div v-if="axleStore.items.length" class="flex flex-col gap-3">
+    <div v-if="axleStore.items.length" class="flex flex-col gap-4">
       <template v-for="(entry, i) in axleStore.items" :key="entry.id">
         <TurnCard v-if="entry.kind === 'turn'" :entry="entry" :index="i" :total="axleStore.items.length" />
 
-        <!-- Switch Divider Card -->
+        <!-- Switch Divider -->
         <div
           v-else
-          class="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/35 border-l-4 border-l-amber-400 bg-zinc-950/85 px-4 py-2.5 shadow-md"
+          class="flex items-center justify-between gap-3 rounded-2xl border border-[#ffd60a]/30 bg-[#161618]/92 px-4 py-2.5 backdrop-blur-xl"
         >
-          <div class="flex items-center gap-2">
-            <span class="i-lucide-arrow-left-right text-amber-300" />
-            <span class="font-xiaolai text-lg font-bold italic text-amber-300">Switch</span>
+          <div class="flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-[#ffd60a]" />
+            <span class="font-xiaolai text-lg font-bold italic text-[#ffd60a]">Switch</span>
           </div>
           <div class="flex items-center gap-0.5">
             <button
@@ -114,7 +118,7 @@ function handleSaveAs() {
             </button>
             <button
               type="button"
-              class="icon-btn h-8 w-8 hover:text-rose-400"
+              class="icon-btn h-8 w-8 hover:text-[#ff453a]"
               title="Delete Switch"
               @click="axleStore.removeEntry(i)"
             >
@@ -125,32 +129,32 @@ function handleSaveAs() {
       </template>
     </div>
 
-    <!-- Add Turn / Switch Controls -->
+    <!-- Bottom Add Controls -->
     <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
       <button
         type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-purple-400/55 bg-purple-500/20 px-4 py-2.5 text-sm font-semibold text-purple-100 transition-all cursor-pointer hover:bg-purple-500/35 disabled:(opacity-40 cursor-not-allowed)"
+        class="inline-flex items-center gap-2 rounded-full border border-transparent bg-[#0a84ff] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all cursor-pointer hover:bg-[#3399ff] active:scale-[0.98] disabled:(opacity-35 cursor-not-allowed)"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: false })"
       >
-        <span class="i-lucide-plus-circle text-base" />
+        <span class="i-lucide-plus text-base" />
         <span>Add Turn</span>
       </button>
 
       <button
         v-if="turnCount > 0"
         type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-cyan-300/50 bg-cyan-500/15 px-4 py-2.5 text-sm font-semibold text-cyan-100 transition-all cursor-pointer hover:bg-cyan-500/28 disabled:(opacity-40 cursor-not-allowed)"
+        class="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#1c1c1e] px-4 py-2.5 text-sm font-semibold text-[#f5f5f7] transition-all cursor-pointer hover:bg-[#2c2c2e] active:scale-[0.98] disabled:(opacity-35 cursor-not-allowed)"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addTurn({ copyPreviousFront: true })"
       >
-        <span class="i-lucide-users text-base" />
+        <span class="i-lucide-users text-base text-[#64d2ff]" />
         <span>Next Turn (Keep Front)</span>
       </button>
 
       <button
         type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-amber-300/45 bg-amber-500/15 px-4 py-2.5 text-sm font-semibold text-amber-200 transition-all cursor-pointer hover:bg-amber-500/28 disabled:(opacity-40 cursor-not-allowed)"
+        class="inline-flex items-center gap-2 rounded-full border border-[#ffd60a]/30 bg-[#1c1c1e] px-4 py-2.5 text-sm font-semibold text-[#ffd60a] transition-all cursor-pointer hover:bg-[#2c2c2e] active:scale-[0.98] disabled:(opacity-35 cursor-not-allowed)"
         :disabled="!teamStore.hasAnyCharacter"
         @click="axleStore.addSwitch()"
       >
