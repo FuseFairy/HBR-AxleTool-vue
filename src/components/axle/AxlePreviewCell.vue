@@ -59,59 +59,63 @@ const targetInfo = computed(() => {
 
 const badgePosClass = computed(() => {
   const pos = targetInfo.value?.badge?.pos
-  if (pos === 'left') return 'right-[80%] top-1/2 -translate-y-1/2'
-  if (pos === 'right') return 'left-[80%] top-1/2 -translate-y-1/2'
-  if (pos === 'top') return 'bottom-[80%] left-1/2 -translate-x-1/2'
+  if (pos === 'left') return 'right-[78%] top-1/2 -translate-y-1/2'
+  if (pos === 'right') return 'left-[78%] top-1/2 -translate-y-1/2'
+  if (pos === 'top') return 'bottom-[78%] left-1/2 -translate-x-1/2'
   return ''
 })
 </script>
 
 <template>
-  <div class="flex min-w-0 items-center gap-2.5 px-1">
+  <div class="flex min-w-0 items-center gap-3 px-2 py-0.5">
     <template v-if="visible">
-      <div class="relative h-10 w-10 shrink-0">
-        <img :src="styleImg" alt="" class="h-full w-full rounded-full object-cover" />
+      <div class="relative h-12 w-12 shrink-0">
+        <img :src="styleImg" alt="" class="h-full w-full rounded-full object-cover ring-1 ring-white/15" />
         <img
           v-if="show1Damage"
           :src="getAssetUrl('common/1damage.webp')"
           alt="1 Damage"
-          class="absolute -bottom-1.5 -right-1.5 h-6 w-6 object-contain"
+          class="damage-glow absolute -bottom-2 -right-2 h-7.5 w-7.5 object-contain"
         />
       </div>
 
-      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-        <div v-if="slotStates.length" class="flex flex-wrap gap-1">
+      <div class="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
+        <div v-if="slotStates.length" class="flex flex-wrap justify-center gap-1">
           <span
             v-for="st in slotStates"
             :key="st.id"
-            class="rounded bg-[#e2ab68]/16 px-1.5 py-0.5 text-[10px] font-medium leading-none text-[#e7bd86]"
+            class="rounded-full border border-[#f5b762]/55 bg-[#f5b762]/18 px-2 py-0.5 text-xs font-semibold leading-none text-[#ffd394]"
           >
             {{ getLocalizedName(st.names, lang) }}
           </span>
         </div>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <span
             v-if="skillName"
-            class="min-w-0 break-words text-[13.5px] leading-snug"
-            :class="isCommand ? 'text-[#878b96]' : 'text-[#e6e7eb]'"
+            class="break-words text-[16.5px] leading-snug"
+            :class="isCommand ? 'text-[#9a9eab]' : 'text-[#f2f3f7] font-medium'"
           >
             {{ skillName }}
           </span>
 
-          <span v-if="targetInfo" class="relative ml-auto inline-block h-7 w-7 shrink-0">
+          <span
+            v-if="targetInfo"
+            class="target-halo relative inline-block h-8.5 w-8.5 shrink-0"
+            :class="{
+              'ml-3': targetInfo.badge?.pos === 'left',
+              'mr-3': targetInfo.badge?.pos === 'right',
+              'mt-2': targetInfo.badge?.pos === 'top',
+            }"
+          >
             <span
               v-if="targetInfo.badge"
-              class="cancer-badge pointer-events-none absolute z-10 text-sm font-black leading-none text-[#e8a8b8]"
+              class="cancer-badge pointer-events-none absolute z-10 text-base font-black leading-none text-[#fab6ba]"
               :class="badgePosClass"
             >
               {{ targetInfo.badge.text }}
             </span>
-            <img
-              :src="targetInfo.icon"
-              alt=""
-              class="h-full w-full rounded-full object-cover ring-1 ring-white/35"
-            />
+            <img :src="targetInfo.icon" alt="" class="relative z-1 h-full w-full rounded-full object-cover" />
           </span>
         </div>
       </div>
@@ -120,8 +124,26 @@ const badgePosClass = computed(() => {
 </template>
 
 <style scoped>
+.damage-glow {
+  filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.85));
+}
+
+.target-halo {
+  isolation: isolate;
+}
+
+.target-halo::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  filter: blur(4px);
+  z-index: 0;
+}
+
 .cancer-badge {
-  -webkit-text-stroke: 2.5px #181a20;
+  -webkit-text-stroke: 3px #240817;
   paint-order: stroke fill;
 }
 </style>

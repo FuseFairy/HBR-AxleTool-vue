@@ -32,7 +32,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         @click="requestClose"
       >
         <div
-          class="modal-panel flex w-full flex-col overflow-hidden rounded-t-2xl border border-white/[0.08] bg-[#1a1c22] text-[#e6e7eb] shadow-[0_24px_64px_rgba(0,0,0,0.6)] sm:rounded-2xl"
+          class="modal-panel flex w-full flex-col overflow-hidden rounded-t-2xl border border-white/8 bg-[#1a1c22] text-[#e6e7eb] shadow-[0_24px_64px_rgba(0,0,0,0.6)] sm:rounded-2xl"
           :class="[maxWidth, fullHeight ? 'h-[92dvh] sm:max-h-[92dvh]' : 'max-h-[90dvh]']"
           @click.stop
         >
@@ -42,7 +42,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
           <div
             v-if="title || $slots.header"
-            class="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-5"
+            class="flex shrink-0 items-center justify-between gap-3 border-b border-white/6 px-4 py-3 sm:px-5"
           >
             <slot name="header">
               <h2 class="truncate text-base font-medium text-[#e6e7eb]">
@@ -64,7 +64,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             <slot />
           </div>
 
-          <div v-if="$slots.footer" class="shrink-0 border-t border-white/[0.06] px-4 py-3 sm:px-5">
+          <div v-if="$slots.footer" class="shrink-0 border-t border-white/6 px-4 py-3 sm:px-5">
             <slot name="footer" />
           </div>
         </div>

@@ -192,7 +192,7 @@ function toggleSupportCrucial() {
       </div>
 
       <!-- Flat Hairline-Separated Attribute Sections (zero heavy nested boxes) -->
-      <div v-if="styleInfo" class="flex flex-col divide-y divide-white/[0.06]">
+      <div v-if="styleInfo" class="flex flex-col divide-y divide-white/6">
         <section class="pb-4">
           <div class="mb-2.5 flex items-center justify-between">
             <span class="text-xs font-medium uppercase tracking-wider text-[#878b96]">

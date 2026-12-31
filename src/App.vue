@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
       <button
         v-if="showBackToTop"
         type="button"
-        class="fixed bottom-5 right-5 z-[900] flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#21242c]/95 text-[#e6e7eb] shadow-lg backdrop-blur-md transition-colors cursor-pointer hover:bg-[#2c303b]"
+        class="fixed bottom-5 right-5 z-[900] flex h-10 w-10 items-center justify-center rounded-full border border-white/8 bg-[#21242c]/95 text-[#e6e7eb] shadow-lg backdrop-blur-md transition-colors cursor-pointer hover:bg-[#2c303b]"
         aria-label="Back to top"
         @click="scrollToTop"
       >

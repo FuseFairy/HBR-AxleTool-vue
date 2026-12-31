@@ -21,7 +21,7 @@ const typeIcons = {
         <div
           v-for="item in toasts"
           :key="item.id"
-          class="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#21242c]/95 px-4 py-2.5 text-sm text-[#e6e7eb] shadow-xl backdrop-blur-md cursor-pointer"
+          class="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/8 bg-[#21242c]/95 px-4 py-2.5 text-sm text-[#e6e7eb] shadow-xl backdrop-blur-md cursor-pointer"
           @click="dismiss(item.id)"
         >
           <span :class="typeIcons[item.type] || typeIcons.info" class="shrink-0 text-base" />

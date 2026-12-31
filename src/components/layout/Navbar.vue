@@ -52,7 +52,7 @@ function openExternal(url) {
 <template>
   <LoadingOverlay :visible="isUploading" text="Loading image..." />
   <header
-    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/[0.06] bg-[#16181e]/88 px-3 backdrop-blur-md sm:px-5"
+    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/6 bg-[#16181e]/88 px-3 backdrop-blur-md sm:px-5"
   >
     <div class="flex items-center gap-1">
       <button
@@ -93,11 +93,11 @@ function openExternal(url) {
     <div class="flex items-center gap-1">
       <button
         type="button"
-        class="mr-1 inline-flex items-center gap-1.5 rounded-lg bg-[#7aa2f7] px-3 py-1.5 text-xs font-semibold text-[#121317] transition-colors cursor-pointer hover:bg-[#93b4f9]"
+        class="mr-1 inline-flex items-center gap-1.5 rounded-xl bg-[#68a8f2] px-3.5 py-1.5 text-sm font-semibold text-[#101218] transition-colors cursor-pointer hover:bg-[#84baf7]"
         title="Preview & Export Table"
         @click="activeModal = 'preview'"
       >
-        <span class="i-lucide-table text-sm" />
+        <span class="i-lucide-table text-base" />
         <span class="hidden sm:inline">Preview</span>
       </button>
       <button type="button" class="icon-btn" title="Docs" aria-label="Docs" @click="openExternal(DOCS_URL)">

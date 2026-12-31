@@ -103,38 +103,47 @@ export const OD_OPTIONS = [
   'OD5/Bonus3',
 ]
 
-// Desaturated, low-glare pastel semantic accents (prevents eye fatigue & halation on dark surfaces)
+// Refined, high-clarity semantic OD palette (distinct phase cues without muddy solid color walls)
 export const OD_STYLES = {
   OD1: {
-    bar: 'bg-[#d88ca4]',
-    text: 'text-[#e4a6b9]',
-    activeBg: 'bg-[#d88ca4]/14 text-[#e8b4c4]',
-    rowTint: 'rgba(216, 140, 164, 0.05)',
+    bar: 'bg-[#f08cae]',
+    badge: 'bg-[#f08cae]/18 text-[#f7b5cc] border-[#f08cae]/45',
+    text: 'text-[#f5a7c2]',
+    rowTint: 'rgba(240, 140, 174, 0.11)',
   },
   OD2: {
-    bar: 'bg-[#7bc49e]',
-    text: 'text-[#96d4b3]',
-    activeBg: 'bg-[#7bc49e]/14 text-[#a3dbc0]',
-    rowTint: 'rgba(123, 196, 158, 0.05)',
+    bar: 'bg-[#64d29b]',
+    badge: 'bg-[#64d29b]/18 text-[#9be8c0] border-[#64d29b]/45',
+    text: 'text-[#84dfb0]',
+    rowTint: 'rgba(100, 210, 155, 0.11)',
   },
   OD3: {
-    bar: 'bg-[#d9c177]',
-    text: 'text-[#e5d296]',
-    activeBg: 'bg-[#d9c177]/14 text-[#ebdca8]',
-    rowTint: 'rgba(217, 193, 119, 0.05)',
+    bar: 'bg-[#ebd06b]',
+    badge: 'bg-[#ebd06b]/18 text-[#f6e39b] border-[#ebd06b]/45',
+    text: 'text-[#f2dc86]',
+    rowTint: 'rgba(235, 208, 107, 0.11)',
   },
   OD4: {
-    bar: 'bg-[#7aa8dc]',
-    text: 'text-[#9bc0ea]',
-    activeBg: 'bg-[#7aa8dc]/14 text-[#adcdf0]',
-    rowTint: 'rgba(122, 168, 220, 0.055)',
+    bar: 'bg-[#68a8f2]',
+    badge: 'bg-[#68a8f2]/18 text-[#a3ccfa] border-[#68a8f2]/45',
+    text: 'text-[#8abef7]',
+    rowTint: 'rgba(104, 168, 242, 0.12)',
   },
   OD5: {
-    bar: 'bg-[#b392d6]',
-    text: 'text-[#c9b0e6]',
-    activeBg: 'bg-[#b392d6]/14 text-[#d5c1ed]',
-    rowTint: 'rgba(179, 146, 214, 0.055)',
+    bar: 'bg-[#b98cf0]',
+    badge: 'bg-[#b98cf0]/18 text-[#d8bff7] border-[#b98cf0]/45',
+    text: 'text-[#cca9f5]',
+    rowTint: 'rgba(185, 140, 240, 0.12)',
   },
+}
+
+export const TACTICS_RING_STYLES = {
+  synchro: 'border-[#5ce8c4]/80 shadow-[0_0_10px_rgba(28,184,152,0.5)]',
+  fire: 'border-[#ff6c5c]/80 shadow-[0_0_10px_rgba(224,60,60,0.55)]',
+  thunder: 'border-[#ffe055]/80 shadow-[0_0_10px_rgba(212,154,26,0.55)]',
+  ice: 'border-[#7ad4ff]/80 shadow-[0_0_10px_rgba(43,125,233,0.55)]',
+  dark: 'border-[#b092da]/80 shadow-[0_0_10px_rgba(108,82,156,0.55)]',
+  light: 'border-[#fffae6]/85 shadow-[0_0_10px_rgba(255,245,200,0.5)]',
 }
 
 export const SHOW_TAGS = [

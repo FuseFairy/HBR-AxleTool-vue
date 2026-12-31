@@ -96,10 +96,10 @@ function formatDate(ts) {
   </transition>
 
   <aside
-    class="fixed left-0 top-12 z-[1000] flex h-[calc(100dvh-3rem)] w-[min(18rem,85vw)] flex-col border-r border-white/[0.06] bg-[#16181e]/96 text-[#e6e7eb] backdrop-blur-xl transition-transform duration-300 ease-out"
+    class="fixed left-0 top-12 z-[1000] flex h-[calc(100dvh-3rem)] w-[min(18rem,85vw)] flex-col border-r border-white/6 bg-[#16181e]/96 text-[#e6e7eb] backdrop-blur-xl transition-transform duration-300 ease-out"
     :class="uiStore.isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
   >
-    <div class="flex flex-col gap-2 border-b border-white/[0.06] p-3">
+    <div class="flex flex-col gap-2 border-b border-white/6 p-3">
       <div class="relative">
         <span
           class="i-lucide-search pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#686c78]"
@@ -136,7 +136,7 @@ function formatDate(ts) {
           v-for="axle in filteredAxles"
           :key="axle.id"
           class="rounded-xl px-3 py-2.5 transition-colors cursor-pointer"
-          :class="axle.id === axleStore.axleId ? 'bg-[#7aa2f7]/14 text-[#e6e7eb]' : 'hover:bg-white/[0.05]'"
+          :class="axle.id === axleStore.axleId ? 'bg-[#7aa2f7]/14 text-[#e6e7eb]' : 'hover:bg-white/5'"
           @click="handleLoad(axle)"
         >
           <div class="flex items-center gap-1.5">
