@@ -1,9 +1,8 @@
 <script setup>
-import { onBeforeUnmount, onMounted, toRef } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useScrollLock } from '@/composables/useScrollLock'
 
 const props = defineProps({
-  open: { type: Boolean, default: true },
   title: { type: String, default: '' },
   maxWidth: { type: String, default: 'max-w-2xl' },
   fullHeight: { type: Boolean, default: false },
@@ -12,15 +11,19 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
-useScrollLock(toRef(props, 'open'))
+const isVisible = ref(true)
+useScrollLock(isVisible)
 
 function requestClose() {
-  if (props.dismissible) emit('close')
+  if (!props.dismissible || !isVisible.value) return
+  isVisible.value = false
 }
 
 function onKeydown(e) {
   if (e.key === 'Escape') requestClose()
 }
+
+defineExpose({ close: requestClose })
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
@@ -28,9 +31,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <teleport to="body">
-    <transition name="modal" appear>
+    <transition name="modal" appear @after-leave="emit('close')">
       <div
-        v-if="open"
+        v-if="isVisible"
         class="fixed inset-0 z-[1200] flex items-end justify-center overscroll-none bg-black/65 p-0 backdrop-blur-md sm:items-center sm:p-5"
         @click="requestClose"
         @touchmove.self.prevent

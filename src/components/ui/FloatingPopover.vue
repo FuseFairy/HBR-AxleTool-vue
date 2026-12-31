@@ -48,7 +48,10 @@ function onDocPointerDown(e) {
 }
 
 function onKeydown(e) {
-  if (e.key === 'Escape' && props.open) emit('close')
+  if (e.key === 'Escape' && props.open) {
+    e.stopImmediatePropagation()
+    emit('close')
+  }
 }
 
 function onWindowChange() {
@@ -57,14 +60,14 @@ function onWindowChange() {
 
 function bindListeners() {
   document.addEventListener('pointerdown', onDocPointerDown)
-  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('keydown', onKeydown, true)
   window.addEventListener('resize', onWindowChange, { passive: true })
   window.addEventListener('scroll', onWindowChange, { passive: true, capture: true })
 }
 
 function unbindListeners() {
   document.removeEventListener('pointerdown', onDocPointerDown)
-  window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('keydown', onKeydown, true)
   window.removeEventListener('resize', onWindowChange)
   window.removeEventListener('scroll', onWindowChange, { capture: true })
 }

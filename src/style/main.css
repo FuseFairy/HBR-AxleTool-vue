@@ -84,14 +84,14 @@ img {
 
 .modal-enter-active,
 .modal-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity 0.22s ease;
 }
 
 .modal-enter-active .modal-panel,
 .modal-leave-active .modal-panel {
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.18s ease;
+    opacity 0.2s ease;
 }
 
 .modal-enter-from,

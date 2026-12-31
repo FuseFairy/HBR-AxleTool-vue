@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import BaseModal from '@/components/ui/BaseModal.vue'
 import { GAME_LABELS, TEAM_TACTICS, getLocalizedName } from '@/data/constants'
 import { getAssetUrl } from '@/utils/assets'
@@ -15,22 +15,23 @@ const emit = defineEmits(['close'])
 const teamStore = useTeamStore()
 const settingStore = useSettingStore()
 
+const modalRef = ref(null)
 const lang = computed(() => settingStore.lang)
 const currentTactics = computed(() => teamStore.teams[props.teamId]?.tactics || null)
 
 function selectTactics(value) {
   teamStore.setTactics(props.teamId, currentTactics.value === value ? null : value)
-  emit('close')
+  modalRef.value?.close()
 }
 
 function clearTactics() {
   teamStore.setTactics(props.teamId, null)
-  emit('close')
+  modalRef.value?.close()
 }
 </script>
 
 <template>
-  <BaseModal title="Tactics" max-width="max-w-xl" @close="emit('close')">
+  <BaseModal ref="modalRef" title="Tactics" max-width="max-w-xl" @close="emit('close')">
     <div class="flex flex-col gap-5 p-4 sm:p-5">
       <section>
         <h3 class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">

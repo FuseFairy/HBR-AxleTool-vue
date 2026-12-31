@@ -17,7 +17,7 @@ const typeIcons = {
       role="status"
       aria-live="polite"
     >
-      <transition-group name="fade">
+      <transition-group name="pop">
         <div
           v-for="item in toasts"
           :key="item.id"
