@@ -111,6 +111,12 @@ function convertV1RowActions(rawRow, lookup, teams) {
   return { actions, extractedStates }
 }
 
+function normalizeLegacyOd(od) {
+  if (!od) return null
+  if (/^OD[1-5]$/.test(od)) return `${od}/Bonus1`
+  return od
+}
+
 function parseTurnNumber(turnVal) {
   if (typeof turnVal !== 'string') return null
   const match = turnVal.match(/^T(\d+)$/i)
@@ -207,7 +213,7 @@ export function migrateV1Axle(v1Data) {
   for (let i = 0; i < rawTurns.length; i++) {
     const turnMeta = rawTurns[i] || {}
     const turnLabel = turnMeta.turn
-    const od = turnMeta.od || null
+    const od = normalizeLegacyOd(turnMeta.od)
 
     if (turnLabel === 'Switch') {
       items.push(createSwitchEntry())

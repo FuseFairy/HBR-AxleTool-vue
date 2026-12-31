@@ -42,21 +42,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative min-h-dvh bg-[#121317] text-[#e6e7eb]">
-    <!-- Very soft ambient background so text always reads effortlessly -->
+  <div class="relative min-h-dvh bg-[#0d0e14] text-zinc-100">
+    <!-- Subtle HBR ambient backdrop -->
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-22"
+      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
       :style="bgImageStyle"
     />
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#121317]/80 via-[#121317]/75 to-[#121317]/95"
+      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#0d0e14]/75 via-[#0d0e14]/70 to-[#0d0e14]/95"
     />
 
     <Navbar />
     <Sidebar />
 
     <main
-      class="relative z-10 flex min-h-dvh flex-col pt-14 transition-[padding] duration-300 ease-out"
+      class="relative z-10 flex min-h-dvh flex-col pt-15 transition-[padding] duration-300 ease-out"
       :class="uiStore.isSidebarOpen ? 'lg:pl-72' : ''"
     >
       <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-3 py-4 sm:px-6 sm:py-5">
@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
       <button
         v-if="showBackToTop"
         type="button"
-        class="fixed bottom-5 right-5 z-[900] flex h-10 w-10 items-center justify-center rounded-full border border-white/8 bg-[#21242c]/95 text-[#e6e7eb] shadow-lg backdrop-blur-md transition-colors cursor-pointer hover:bg-[#2c303b]"
+        class="fixed bottom-5 right-5 z-[900] flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#1a1d28]/95 text-zinc-200 shadow-xl backdrop-blur-md transition-colors cursor-pointer hover:bg-[#252938]"
         aria-label="Back to top"
         @click="scrollToTop"
       >

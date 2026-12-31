@@ -83,57 +83,57 @@ export const TEAM_TACTICS_MAP = new Map(
   [...teamTacticsRaw.transcendence, ...teamTacticsRaw.synchro].map((t) => [t.value, t]),
 )
 
-export const OD_OPTIONS = [
-  'OD1',
-  'OD1/Bonus1',
-  'OD2',
-  'OD2/Bonus1',
-  'OD2/Bonus2',
-  'OD3',
-  'OD3/Bonus1',
-  'OD3/Bonus2',
-  'OD3/Bonus3',
-  'OD4',
-  'OD4/Bonus1',
-  'OD4/Bonus2',
-  'OD4/Bonus3',
-  'OD5',
-  'OD5/Bonus1',
-  'OD5/Bonus2',
-  'OD5/Bonus3',
+export const OD_GROUPS = [
+  { level: 'OD1', bonuses: [1] },
+  { level: 'OD2', bonuses: [1, 2] },
+  { level: 'OD3', bonuses: [1, 2, 3] },
+  { level: 'OD4', bonuses: [1, 2, 3] },
+  { level: 'OD5', bonuses: [1, 2, 3] },
 ]
 
-// Refined, high-clarity semantic OD palette (distinct phase cues without muddy solid color walls)
+export const OD_OPTIONS = OD_GROUPS.flatMap((g) => g.bonuses.map((b) => `${g.level}/Bonus${b}`))
+
+// Refined, high-clarity semantic OD palette
 export const OD_STYLES = {
   OD1: {
-    bar: 'bg-[#f08cae]',
-    badge: 'bg-[#f08cae]/18 text-[#f7b5cc] border-[#f08cae]/45',
-    text: 'text-[#f5a7c2]',
-    rowTint: 'rgba(240, 140, 174, 0.11)',
+    bar: 'bg-[#f472b6]',
+    dot: 'bg-[#f472b6]',
+    badge: 'bg-[#f472b6]/15 text-[#f9a8d4] border-[#f472b6]/40',
+    activeCell: 'bg-[#f472b6] text-[#111218]',
+    text: 'text-[#f9a8d4]',
+    rowTint: 'rgba(244, 114, 182, 0.1)',
   },
   OD2: {
-    bar: 'bg-[#64d29b]',
-    badge: 'bg-[#64d29b]/18 text-[#9be8c0] border-[#64d29b]/45',
-    text: 'text-[#84dfb0]',
-    rowTint: 'rgba(100, 210, 155, 0.11)',
+    bar: 'bg-[#34d399]',
+    dot: 'bg-[#34d399]',
+    badge: 'bg-[#34d399]/15 text-[#6ee7b7] border-[#34d399]/40',
+    activeCell: 'bg-[#34d399] text-[#111218]',
+    text: 'text-[#6ee7b7]',
+    rowTint: 'rgba(52, 211, 153, 0.1)',
   },
   OD3: {
-    bar: 'bg-[#ebd06b]',
-    badge: 'bg-[#ebd06b]/18 text-[#f6e39b] border-[#ebd06b]/45',
-    text: 'text-[#f2dc86]',
-    rowTint: 'rgba(235, 208, 107, 0.11)',
+    bar: 'bg-[#fbbf24]',
+    dot: 'bg-[#fbbf24]',
+    badge: 'bg-[#fbbf24]/15 text-[#fde68a] border-[#fbbf24]/40',
+    activeCell: 'bg-[#fbbf24] text-[#111218]',
+    text: 'text-[#fde68a]',
+    rowTint: 'rgba(251, 191, 36, 0.1)',
   },
   OD4: {
-    bar: 'bg-[#68a8f2]',
-    badge: 'bg-[#68a8f2]/18 text-[#a3ccfa] border-[#68a8f2]/45',
-    text: 'text-[#8abef7]',
-    rowTint: 'rgba(104, 168, 242, 0.12)',
+    bar: 'bg-[#60a5fa]',
+    dot: 'bg-[#60a5fa]',
+    badge: 'bg-[#60a5fa]/15 text-[#93c5fd] border-[#60a5fa]/40',
+    activeCell: 'bg-[#60a5fa] text-[#111218]',
+    text: 'text-[#93c5fd]',
+    rowTint: 'rgba(96, 165, 250, 0.11)',
   },
   OD5: {
-    bar: 'bg-[#b98cf0]',
-    badge: 'bg-[#b98cf0]/18 text-[#d8bff7] border-[#b98cf0]/45',
-    text: 'text-[#cca9f5]',
-    rowTint: 'rgba(185, 140, 240, 0.12)',
+    bar: 'bg-[#c084fc]',
+    dot: 'bg-[#c084fc]',
+    badge: 'bg-[#c084fc]/15 text-[#d8b4fe] border-[#c084fc]/40',
+    activeCell: 'bg-[#c084fc] text-[#111218]',
+    text: 'text-[#d8b4fe]',
+    rowTint: 'rgba(192, 132, 252, 0.11)',
   },
 }
 

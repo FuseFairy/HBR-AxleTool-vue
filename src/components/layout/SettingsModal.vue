@@ -21,7 +21,7 @@ const settingStore = useSettingStore()
           @click="settingStore.lang = item.value"
         >
           <span>{{ item.label }}</span>
-          <span v-if="settingStore.lang === item.value" class="i-lucide-check text-base text-[#7aa2f7]" />
+          <span v-if="settingStore.lang === item.value" class="i-lucide-check text-base text-rose-400" />
         </button>
       </div>
     </div>

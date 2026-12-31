@@ -162,7 +162,7 @@ export const useAxleStore = defineStore(
     function addPhase(turnIndex, type = 'od', { copyFront = true } = {}) {
       const entry = items.value[turnIndex]
       if (!entry || entry.kind !== 'turn') return
-      const phase = createEmptyPhase(type, type === 'od' ? 'OD1' : null)
+      const phase = createEmptyPhase(type, type === 'od' ? 'OD1/Bonus1' : null)
       if (copyFront && entry.phases.length > 0) {
         const last = entry.phases[entry.phases.length - 1]
         phase.front = copyLineupOnly(last.front)

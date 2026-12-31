@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, toRef } from 'vue'
+import { useScrollLock } from '@/composables/useScrollLock'
 
 const props = defineProps({
   open: { type: Boolean, default: true },
@@ -10,6 +11,8 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close'])
+
+useScrollLock(toRef(props, 'open'))
 
 function requestClose() {
   if (props.dismissible) emit('close')
@@ -28,24 +31,25 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <transition name="modal" appear>
       <div
         v-if="open"
-        class="fixed inset-0 z-[1200] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+        class="fixed inset-0 z-[1200] flex items-end justify-center overscroll-none bg-black/65 p-0 backdrop-blur-md sm:items-center sm:p-5"
         @click="requestClose"
+        @touchmove.self.prevent
       >
         <div
-          class="modal-panel flex w-full flex-col overflow-hidden rounded-t-2xl border border-white/8 bg-[#1a1c22] text-[#e6e7eb] shadow-[0_24px_64px_rgba(0,0,0,0.6)] sm:rounded-2xl"
+          class="modal-panel flex w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#14161f] text-zinc-100 shadow-[0_28px_80px_rgba(0,0,0,0.7)] sm:rounded-2xl"
           :class="[maxWidth, fullHeight ? 'h-[92dvh] sm:max-h-[92dvh]' : 'max-h-[90dvh]']"
           @click.stop
         >
-          <div class="flex justify-center pt-2 sm:hidden">
-            <span class="h-1 w-9 rounded-full bg-white/15" />
+          <div class="flex justify-center pt-2.5 sm:hidden">
+            <span class="h-1 w-10 rounded-full bg-white/18" />
           </div>
 
           <div
             v-if="title || $slots.header"
-            class="flex shrink-0 items-center justify-between gap-3 border-b border-white/6 px-4 py-3 sm:px-5"
+            class="flex shrink-0 items-center justify-between gap-3 border-b border-white/8 px-4 py-3 sm:px-5"
           >
             <slot name="header">
-              <h2 class="truncate text-base font-medium text-[#e6e7eb]">
+              <h2 class="truncate text-base font-semibold tracking-tight text-zinc-100">
                 {{ title }}
               </h2>
             </slot>
@@ -60,11 +64,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             </button>
           </div>
 
-          <div class="min-h-0 flex-1 overflow-y-auto">
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <slot />
           </div>
 
-          <div v-if="$slots.footer" class="shrink-0 border-t border-white/6 px-4 py-3 sm:px-5">
+          <div v-if="$slots.footer" class="shrink-0 border-t border-white/8 px-4 py-3 sm:px-5">
             <slot name="footer" />
           </div>
         </div>

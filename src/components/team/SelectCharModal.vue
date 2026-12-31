@@ -220,8 +220,8 @@ function toggleSupportCrucial() {
               class="h-8 w-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               :class="
                 slot.rank === r
-                  ? 'bg-[#7aa2f7] text-[#121317]'
-                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
+                  ? 'bg-gradient-to-r from-[#e14b80] to-[#9b5de5] text-white'
+                  : 'bg-[#1e212e] text-zinc-300 hover:bg-[#272b3b]'
               "
               @click="setRank(r)"
             >
@@ -261,8 +261,8 @@ function toggleSupportCrucial() {
               class="rounded-lg px-3 py-1 text-xs font-medium transition-colors cursor-pointer"
               :class="
                 slot.passives.includes(p.id)
-                  ? 'bg-[#7aa2f7]/20 text-[#9bb9fa]'
-                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
+                  ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/45'
+                  : 'bg-[#1e212e] text-zinc-300 hover:bg-[#272b3b]'
               "
               @click="togglePassive(p.id)"
             >
@@ -314,7 +314,7 @@ function toggleSupportCrucial() {
               max="20"
               step="1"
               :value="slot.reincarnation ?? 0"
-              class="w-full accent-[#7aa2f7] cursor-pointer"
+              class="w-full accent-rose-400 cursor-pointer"
               @input="setReincarnation($event.target.value)"
             />
             <div class="mt-0.5 flex justify-between text-[10px] text-[#686c78]">

@@ -156,21 +156,17 @@ async function handleDownload() {
     <template #header>
       <div class="flex items-center gap-2.5">
         <div ref="filterEl" class="relative">
-          <button
-            type="button"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#252834] px-3.5 py-2 text-sm font-medium text-[#e6e7eb] transition-colors cursor-pointer hover:bg-[#2f3342]"
-            @click="showFilter = !showFilter"
-          >
+          <button type="button" class="btn-subtle h-9 px-3.5 text-sm" @click="showFilter = !showFilter">
             <span class="i-lucide-sliders-horizontal text-base" />
             <span>Filter</span>
           </button>
 
           <div
             v-if="showFilter"
-            class="absolute left-0 top-11 z-50 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-white/12 bg-[#1c1f29] p-4 shadow-2xl"
+            class="absolute left-0 top-11 z-50 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#171923]/98 p-4 shadow-2xl backdrop-blur-xl"
           >
             <div v-if="availableTeams.length" class="mb-4">
-              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#9aa0b0]">Teams</div>
+              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">Teams</div>
               <div class="flex flex-wrap gap-2">
                 <button
                   v-for="tid in availableTeams"
@@ -179,8 +175,8 @@ async function handleDownload() {
                   class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                   :class="
                     uiStore.showTeams.includes(tid)
-                      ? 'border-[#68a8f2]/70 bg-[#68a8f2]/20 text-[#b4d5fc]'
-                      : 'border-white/8 bg-[#252834] text-[#9aa0b0] hover:text-white'
+                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
+                      : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
                   "
                   @click="uiStore.toggleShowTeam(tid)"
                 >
@@ -190,7 +186,7 @@ async function handleDownload() {
             </div>
 
             <div>
-              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#9aa0b0]">
+              <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                 Display Sections
               </div>
               <div class="flex flex-wrap gap-2">
@@ -201,8 +197,8 @@ async function handleDownload() {
                   class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                   :class="
                     tagSet.has(tag.id)
-                      ? 'border-[#68a8f2]/70 bg-[#68a8f2]/20 text-[#b4d5fc]'
-                      : 'border-white/8 bg-[#252834] text-[#9aa0b0] hover:text-white'
+                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-200'
+                      : 'border-white/8 bg-[#222533] text-zinc-400 hover:text-white'
                   "
                   @click="uiStore.toggleShowTag(tag.id)"
                 >
@@ -215,7 +211,7 @@ async function handleDownload() {
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#68a8f2] px-4 py-2 text-sm font-semibold text-[#101218] transition-colors cursor-pointer hover:bg-[#84baf7] disabled:(opacity-35 cursor-not-allowed)"
+          class="btn-primary h-9 px-4"
           :disabled="!axleStore.hasItems || isDownloading"
           @click="handleDownload"
         >

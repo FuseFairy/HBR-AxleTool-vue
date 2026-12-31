@@ -41,17 +41,17 @@ function resetTurnOverride() {
   <article class="surface-card">
     <!-- Sticky Turn Header -->
     <div
-      class="sticky top-12 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/8 bg-[#21242e]/96 px-4 py-2.5 backdrop-blur-md"
+      class="sticky top-13 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/8 bg-[#181b26]/95 px-4 py-2.5 backdrop-blur-xl"
     >
       <div class="flex flex-wrap items-center gap-2">
         <div v-if="editingTurnNum" class="flex items-center gap-1.5">
-          <span class="font-serif text-base font-bold text-[#f2f3f7]">T</span>
+          <span class="font-serif text-base font-bold text-zinc-100">T</span>
           <input
             v-model="turnNumInput"
             type="number"
             min="1"
             max="999"
-            class="w-16 rounded-lg bg-[#2a2e3b] px-2 py-1 text-sm font-bold text-white outline-none ring-1 ring-[#68a8f2]"
+            class="w-16 rounded-lg bg-[#242838] px-2 py-1 text-sm font-bold text-white outline-none ring-1 ring-rose-400"
             @keyup.enter="commitTurnNum"
             @keyup.esc="editingTurnNum = false"
             @blur="commitTurnNum"
@@ -59,7 +59,7 @@ function resetTurnOverride() {
           <button
             v-if="entry.turnOverride != null"
             type="button"
-            class="text-xs text-[#68a8f2] hover:underline cursor-pointer"
+            class="text-xs text-rose-300 hover:underline cursor-pointer"
             @mousedown.prevent="resetTurnOverride"
           >
             Auto
@@ -69,24 +69,28 @@ function resetTurnOverride() {
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 font-serif text-lg font-bold transition-colors cursor-pointer hover:bg-white/8"
-          :class="entry.turnOverride != null ? 'text-[#f2dc86]' : 'text-[#f0d0d4]'"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-0.5 font-serif text-base font-bold transition-colors cursor-pointer"
+          :class="
+            entry.turnOverride != null
+              ? 'border-amber-400/40 bg-amber-400/12 text-amber-200'
+              : 'border-rose-400/25 bg-rose-500/12 text-rose-200 hover:border-rose-400/50'
+          "
           title="Click to override turn number"
           @click="startEditTurnNum"
         >
           <span>T{{ turnNumber }}</span>
-          <span class="i-lucide-pencil text-xs text-[#8a8f9e]" />
+          <span class="i-lucide-pencil text-[11px] opacity-60" />
         </button>
 
-        <span class="text-xs font-medium text-[#8a8f9e]">
+        <span class="text-xs font-medium text-zinc-500">
           {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'step' : 'steps' }}
         </span>
       </div>
 
-      <div class="flex items-center gap-1">
+      <div class="flex items-center gap-0.5">
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn h-8 w-8"
           title="Move Up"
           :disabled="index === 0"
           @click="axleStore.moveEntry(index, -1)"
@@ -95,7 +99,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn h-8 w-8"
           title="Move Down"
           :disabled="index === total - 1"
           @click="axleStore.moveEntry(index, 1)"
@@ -104,7 +108,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn h-8 w-8"
           title="Insert Turn Below"
           @click="axleStore.insertTurnAfter(index, { copyPreviousFront: true })"
         >
@@ -112,19 +116,19 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn h-8 w-8"
           title="Duplicate Turn"
           @click="axleStore.duplicateEntry(index)"
         >
-          <span class="i-lucide-copy text-base" />
+          <span class="i-lucide-copy text-sm" />
         </button>
         <button
           type="button"
-          class="icon-btn hover:text-[#e87c7c]"
+          class="icon-btn h-8 w-8 hover:text-rose-400"
           title="Delete Turn"
           @click="axleStore.removeEntry(index)"
         >
-          <span class="i-lucide-trash-2 text-base" />
+          <span class="i-lucide-trash-2 text-sm" />
         </button>
       </div>
     </div>
@@ -141,25 +145,17 @@ function resetTurnOverride() {
       />
     </div>
 
-    <!-- Bottom Quick-Add Phase Bar (never have to scroll back up in mega-turns!) -->
+    <!-- Bottom Quick-Add Phase Bar -->
     <div
-      class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/6 bg-[#1e212b]/70 px-4 py-2"
+      class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/6 bg-[#181b26]/70 px-4 py-2"
     >
-      <span class="text-xs font-medium text-[#8a8f9e]">Add in T{{ turnNumber }}:</span>
-      <button
-        type="button"
-        class="inline-flex items-center gap-1.5 rounded-lg border border-white/8 bg-[#262936] px-3 py-1.5 text-xs font-semibold text-[#f5a7c2] transition-colors cursor-pointer hover:bg-[#2f3344]"
-        @click="axleStore.addPhase(index, 'od')"
-      >
-        <span class="i-lucide-zap text-sm" />
+      <span class="text-xs font-medium text-zinc-500">Add in T{{ turnNumber }}</span>
+      <button type="button" class="btn-subtle text-pink-300" @click="axleStore.addPhase(index, 'od')">
+        <span class="i-lucide-zap text-xs" />
         <span>+ OD</span>
       </button>
-      <button
-        type="button"
-        class="inline-flex items-center gap-1.5 rounded-lg border border-white/8 bg-[#262936] px-3 py-1.5 text-xs font-semibold text-[#b3b6f5] transition-colors cursor-pointer hover:bg-[#2f3344]"
-        @click="axleStore.addPhase(index, 'extra')"
-      >
-        <span class="i-lucide-corner-down-right text-sm" />
+      <button type="button" class="btn-subtle text-indigo-300" @click="axleStore.addPhase(index, 'extra')">
+        <span class="i-lucide-corner-down-right text-xs" />
         <span>+ {{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
       </button>
     </div>

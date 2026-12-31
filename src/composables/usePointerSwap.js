@@ -2,8 +2,8 @@ import { onBeforeUnmount, ref } from 'vue'
 
 /**
  * Unified mouse + touch Pointer Events drag-to-swap helper.
- * - Mouse: activates after moving 6px.
- * - Touch: activates after a 220ms hold so normal vertical scrolling is never hijacked.
+ * - Mouse: activates after moving 6px (prevents native image drag).
+ * - Touch: activates after a 200ms hold so normal vertical scrolling works naturally.
  */
 export function usePointerSwap({ groupAttr, onSwap }) {
   const draggingKey = ref(null)
@@ -21,23 +21,33 @@ export function usePointerSwap({ groupAttr, onSwap }) {
   let pendingEl = null
   let isDragging = false
 
+  function findDropKey(clientX, clientY) {
+    const hit = document.elementFromPoint(clientX, clientY)
+    const targetEl = hit?.closest?.(`[${groupAttr}]`)
+    const targetKey = targetEl?.getAttribute(groupAttr) ?? null
+    return targetKey && targetKey !== String(draggingKey.value) ? targetKey : null
+  }
+
   function createGhost(sourceEl, clientX, clientY) {
     const rect = sourceEl.getBoundingClientRect()
     offsetX = clientX - rect.left
     offsetY = clientY - rect.top
 
     const clone = sourceEl.cloneNode(true)
-    clone.style.position = 'fixed'
-    clone.style.left = `${rect.left}px`
-    clone.style.top = `${rect.top}px`
-    clone.style.width = `${rect.width}px`
-    clone.style.height = `${rect.height}px`
-    clone.style.margin = '0'
-    clone.style.pointerEvents = 'none'
-    clone.style.zIndex = '1900'
-    clone.style.opacity = '0.88'
-    clone.style.transform = 'scale(1.06)'
-    clone.style.boxShadow = '0 10px 28px rgba(0, 0, 0, 0.55)'
+    Object.assign(clone.style, {
+      position: 'fixed',
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      margin: '0',
+      pointerEvents: 'none',
+      zIndex: '1900',
+      opacity: '0.9',
+      transform: 'scale(1.06)',
+      boxShadow: '0 14px 36px rgba(0, 0, 0, 0.6)',
+      transition: 'none',
+    })
     document.body.appendChild(clone)
     ghostEl = clone
   }
@@ -55,7 +65,7 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     if (!isDragging) {
       const dist = Math.hypot(e.clientX - originX, e.clientY - originY)
       if (e.pointerType === 'touch') {
-        if (dist > 10) cleanup() // User is scrolling
+        if (dist > 10) cleanup()
         return
       }
       if (dist >= 6) {
@@ -72,25 +82,27 @@ export function usePointerSwap({ groupAttr, onSwap }) {
       ghostEl.style.top = `${e.clientY - offsetY}px`
     }
 
-    const hit = document.elementFromPoint(e.clientX, e.clientY)
-    const targetEl = hit?.closest(`[${groupAttr}]`)
-    const targetKey = targetEl?.getAttribute(groupAttr) ?? null
-    overKey.value = targetKey && targetKey !== String(draggingKey.value) ? targetKey : null
+    overKey.value = findDropKey(e.clientX, e.clientY)
   }
 
   function onPointerUp(e) {
     if (e.pointerId !== activePointerId) return
     if (isDragging) {
       const from = draggingKey.value
-      const to = overKey.value
+      const to = overKey.value ?? findDropKey(e.clientX, e.clientY)
       suppressNextClick.value = true
       setTimeout(() => {
         suppressNextClick.value = false
-      }, 60)
+      }, 80)
       if (from != null && to != null && String(from) !== String(to)) {
         onSwap(from, to)
       }
     }
+    cleanup()
+  }
+
+  function onPointerCancel(e) {
+    if (e.pointerId !== activePointerId) return
     cleanup()
   }
 
@@ -105,7 +117,7 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     }
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('pointerup', onPointerUp)
-    window.removeEventListener('pointercancel', onPointerUp)
+    window.removeEventListener('pointercancel', onPointerCancel)
     draggingKey.value = null
     overKey.value = null
     activePointerId = null
@@ -115,23 +127,31 @@ export function usePointerSwap({ groupAttr, onSwap }) {
   }
 
   function handlePointerDown(e, key) {
-    if (e.button !== 0 && e.pointerType === 'mouse') return
+    if (e.pointerType === 'mouse' && e.button !== 0) return
     cleanup()
+
+    const el =
+      (e.currentTarget instanceof Element ? e.currentTarget : null) || e.target?.closest?.(`[${groupAttr}]`)
+    if (!el) return
+
+    if (e.pointerType === 'mouse') {
+      e.preventDefault()
+    }
 
     activePointerId = e.pointerId
     originX = e.clientX
     originY = e.clientY
     pendingKey = String(key)
-    pendingEl = e.currentTarget
+    pendingEl = el
 
     window.addEventListener('pointermove', onPointerMove, { passive: false })
     window.addEventListener('pointerup', onPointerUp)
-    window.addEventListener('pointercancel', onPointerUp)
+    window.addEventListener('pointercancel', onPointerCancel)
 
     if (e.pointerType === 'touch') {
       holdTimer = setTimeout(() => {
         startDrag(originX, originY)
-      }, 220)
+      }, 200)
     }
   }
 

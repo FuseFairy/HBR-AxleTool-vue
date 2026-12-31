@@ -4,14 +4,14 @@
 
 html {
   color-scheme: dark;
-  background-color: #121317;
+  background-color: #0d0e14;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: #121317;
-  color: #e6e7eb;
+  background-color: #0d0e14;
+  color: #eceef4;
   font-family:
     'LXGW WenKai Mono TC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', sans-serif;
   user-select: none;
@@ -42,12 +42,12 @@ img {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .fade-enter-active,
@@ -80,5 +80,5 @@ img {
 .modal-enter-from .modal-panel,
 .modal-leave-to .modal-panel {
   opacity: 0;
-  transform: translateY(10px) scale(0.98);
+  transform: translateY(12px) scale(0.98);
 }

@@ -96,8 +96,8 @@ function pickStyle(styleId) {
         class="flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
         :class="
           !isSearching && activeSquad === sq.id
-            ? 'bg-[#7aa2f7]/18 text-[#e6e7eb]'
-            : 'text-[#878b96] hover:(bg-white/6 text-[#d5d7de])'
+            ? 'bg-rose-500/20 text-rose-200'
+            : 'text-zinc-400 hover:(bg-white/6 text-zinc-200)'
         "
         @click="pickSquad(sq.id)"
       >
@@ -119,8 +119,8 @@ function pickStyle(styleId) {
         class="flex flex-col items-center gap-1 rounded-xl p-1.5 text-center transition-colors cursor-pointer"
         :class="
           activeCharacter?.id === ch.id
-            ? 'bg-[#7aa2f7]/16 text-[#e6e7eb]'
-            : 'text-[#9a9da8] hover:(bg-white/5 text-[#e6e7eb])'
+            ? 'bg-rose-500/18 text-white ring-1 ring-rose-400/50'
+            : 'text-zinc-400 hover:(bg-white/5 text-zinc-200)'
         "
         @click="pickCharacter(ch.id)"
       >
@@ -154,7 +154,11 @@ function pickStyle(styleId) {
           :key="st.id"
           type="button"
           class="flex items-center gap-2 rounded-lg p-1.5 text-left transition-colors cursor-pointer"
-          :class="modelValue === st.id ? 'bg-[#7aa2f7]/20 text-[#e6e7eb]' : 'text-[#c8cbd4] hover:bg-white/6'"
+          :class="
+            modelValue === st.id
+              ? 'bg-rose-500/22 text-white ring-1 ring-rose-400/60'
+              : 'text-zinc-300 hover:bg-white/6'
+          "
           @click="pickStyle(st.id)"
         >
           <img

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import ActionSlotCard from '@/components/axle/ActionSlotCard.vue'
-import { GAME_LABELS, OD_OPTIONS, OD_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
+import OdPicker from '@/components/axle/OdPicker.vue'
+import { GAME_LABELS, OD_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
 import { getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
 import { useTeamStore } from '@/stores/team'
@@ -32,11 +33,11 @@ const odStyle = computed(() => (odPrefix.value ? OD_STYLES[odPrefix.value] : nul
 const isFrontEmpty = computed(() => props.phase.front.every((s) => !s.styleId))
 
 const rowBgStyle = computed(() => {
-  const base = props.phaseIndex % 2 === 1 ? 'rgba(255, 255, 255, 0.025)' : 'transparent'
+  const base = props.phaseIndex % 2 === 1 ? 'rgba(255, 255, 255, 0.02)' : 'transparent'
   if (!odStyle.value) return { backgroundColor: base }
   return {
     backgroundColor: base,
-    backgroundImage: `linear-gradient(90deg, ${odStyle.value.rowTint} 0%, transparent 48%)`,
+    backgroundImage: `linear-gradient(90deg, ${odStyle.value.rowTint} 0%, transparent 45%)`,
   }
 })
 
@@ -119,7 +120,6 @@ function toggleExtraType() {
   }
 }
 
-// 1-click fill front 3 slots from active team's first 3 configured characters
 function quickFillFront() {
   const tid = uiStore.activeTeamTab || 1
   const filled = teamStore
@@ -171,29 +171,15 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
 
     <!-- Phase Controls Bar -->
     <div class="mb-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
-      <select
-        :value="phase.od || ''"
-        class="h-8.5 rounded-lg border px-2.5 text-[13px] font-semibold outline-none transition-colors cursor-pointer"
-        :class="
-          odStyle
-            ? [odStyle.badge, 'bg-[#1a1c24]']
-            : 'border-white/10 bg-[#252834] text-[#c8cbd4] hover:border-white/20'
-        "
-        @change="handleOdChange($event.target.value)"
-      >
-        <option value="" class="bg-[#1e2028] text-[#e6e7eb]">Normal</option>
-        <option v-for="opt in OD_OPTIONS" :key="opt" :value="opt" class="bg-[#1e2028] text-[#e6e7eb]">
-          {{ opt }}
-        </option>
-      </select>
+      <OdPicker :model-value="phase.od" @update:model-value="handleOdChange" />
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center gap-1 rounded-lg border px-3 text-[13px] font-semibold transition-colors cursor-pointer"
+        class="inline-flex h-8.5 items-center gap-1 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
         :class="
           phase.type === 'extra'
-            ? 'border-[#999be6]/55 bg-[#999be6]/18 text-[#c3c5fa]'
-            : 'border-white/8 bg-[#252834] text-[#9aa0b0] hover:text-white'
+            ? 'border-indigo-400/50 bg-indigo-500/18 text-indigo-200'
+            : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-zinc-100'
         "
         @click="toggleExtraType"
       >
@@ -202,11 +188,11 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
 
       <button
         type="button"
-        class="inline-flex h-8.5 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-colors cursor-pointer"
+        class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
         :class="
           phase.synchro
-            ? 'border-[#5ce8c4]/55 bg-[#5ce8c4]/16 text-[#8cf2d8]'
-            : 'border-white/8 bg-[#252834] text-[#9aa0b0] hover:text-white'
+            ? 'border-emerald-400/50 bg-emerald-500/16 text-emerald-200'
+            : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-zinc-100'
         "
         @click="axleStore.toggleSynchro(turnIndex, phaseIndex)"
       >
@@ -217,7 +203,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
       <button
         v-if="isFrontEmpty"
         type="button"
-        class="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-[#68a8f2]/35 bg-[#68a8f2]/12 px-3 text-[13px] font-semibold text-[#9bc6f7] transition-colors cursor-pointer hover:bg-[#68a8f2]/22"
+        class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3 text-xs font-semibold text-rose-200 transition-colors cursor-pointer hover:bg-rose-500/22"
         @click="quickFillFront"
       >
         <span class="i-lucide-wand-sparkles text-sm" />
@@ -228,11 +214,11 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
       <div v-if="teamStateOptions.length" ref="stateMenuEl" class="relative">
         <button
           type="button"
-          class="inline-flex h-8.5 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-colors cursor-pointer"
+          class="inline-flex h-8.5 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer"
           :class="
             phase.states.length
-              ? 'border-[#f5b762]/55 bg-[#f5b762]/18 text-[#ffd394]'
-              : 'border-white/8 bg-[#252834] text-[#9aa0b0] hover:text-[#ffd394]'
+              ? 'border-amber-400/50 bg-amber-400/16 text-amber-200'
+              : 'border-white/8 bg-[#1e212e] text-zinc-400 hover:text-amber-200'
           "
           @click="showStateMenu = !showStateMenu"
         >
@@ -242,17 +228,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
 
         <div
           v-if="showStateMenu"
-          class="absolute left-0 top-10 z-40 w-64 rounded-xl border border-white/12 bg-[#1c1f29] p-2.5 shadow-2xl"
+          class="absolute left-0 top-10 z-40 w-64 rounded-2xl border border-white/10 bg-[#171923]/98 p-2.5 shadow-2xl backdrop-blur-xl"
         >
-          <div class="mb-2 px-1 text-xs font-semibold text-[#ffd394]">Toggle State Event</div>
+          <div class="mb-2 px-1 text-xs font-semibold text-amber-300">Toggle State Event</div>
           <div class="flex flex-col gap-1">
             <button
               v-for="opt in teamStateOptions"
               :key="`${opt.teamId}:${opt.styleId}:${opt.stateId}`"
               type="button"
-              class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors cursor-pointer"
+              class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors cursor-pointer"
               :class="
-                isStateSelected(opt) ? 'bg-[#f5b762]/18 text-[#ffd394]' : 'text-[#d5d7de] hover:bg-white/7'
+                isStateSelected(opt) ? 'bg-amber-400/16 text-amber-200' : 'text-zinc-200 hover:bg-white/7'
               "
               @click="handleToggleState(opt)"
             >
@@ -260,20 +246,22 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
                 :src="getAssetUrl(opt.styleImg)"
                 :alt="opt.styleName"
                 class="h-8 w-8 shrink-0 rounded-full object-cover"
+                draggable="false"
               />
               <div class="min-w-0 flex-1">
                 <div class="truncate font-semibold">{{ opt.stateName }}</div>
-                <div class="truncate text-xs text-[#8a8f9e]">T{{ opt.teamId }} · {{ opt.styleName }}</div>
+                <div class="truncate text-xs text-zinc-400">T{{ opt.teamId }} · {{ opt.styleName }}</div>
               </div>
-              <span v-if="isStateSelected(opt)" class="i-lucide-check shrink-0 text-base text-[#f5b762]" />
+              <span v-if="isStateSelected(opt)" class="i-lucide-check shrink-0 text-base text-amber-300" />
             </button>
           </div>
         </div>
       </div>
+
       <div class="ml-auto flex items-center gap-0.5">
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn h-8 w-8"
           title="Duplicate Step"
           @click="axleStore.duplicatePhase(turnIndex, phaseIndex)"
         >
@@ -282,7 +270,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
         <button
           v-if="canRemovePhase"
           type="button"
-          class="icon-btn hover:text-[#e87c7c]"
+          class="icon-btn h-8 w-8 hover:text-rose-400"
           title="Remove Step"
           @click="axleStore.removePhase(turnIndex, phaseIndex)"
         >
@@ -297,7 +285,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
         v-for="ev in stripStates"
         :key="`${ev.teamId}:${ev.styleId}:${ev.stateId}`"
         type="button"
-        class="inline-flex items-center gap-2 rounded-full border border-[#f5b762]/50 bg-[#f5b762]/14 py-1 pl-1 pr-3 text-xs font-semibold text-[#ffd394] hover:border-[#e87c7c] hover:text-[#e87c7c] cursor-pointer"
+        class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-amber-400/14 py-1 pl-1 pr-3 text-xs font-semibold text-amber-200 hover:(border-rose-400 text-rose-300) cursor-pointer"
         title="Click to remove"
         @click="handleToggleState(ev)"
       >
@@ -309,7 +297,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
 
     <!-- Front 3 Slots -->
     <div>
-      <div v-if="phase.synchro" class="mb-2 text-xs font-semibold text-[#9aa0b0]">
+      <div v-if="phase.synchro" class="mb-2 text-xs font-semibold text-zinc-400">
         {{ getLocalizedName(GAME_LABELS.frontRow, lang) }}
       </div>
       <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
@@ -332,8 +320,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointerDo
     </div>
 
     <!-- Synchro Back 3 Slots -->
-    <div v-if="phase.synchro" class="mt-3.5 border-t border-[#5ce1c6]/22 pt-3">
-      <div class="mb-2 text-xs font-semibold text-[#7ae8ce]">
+    <div v-if="phase.synchro" class="mt-3.5 border-t border-emerald-400/20 pt-3">
+      <div class="mb-2 text-xs font-semibold text-emerald-300">
         {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
       </div>
       <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">

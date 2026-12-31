@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useAxleCollectionStore } from '@/stores/axleCollection'
 import { useAxleStore } from '@/stores/axle'
 import { useTeamStore } from '@/stores/team'
@@ -7,6 +7,7 @@ import { useSettingStore } from '@/stores/setting'
 import { useUiStore } from '@/stores/ui'
 import { loadCompressedAxle } from '@/utils/axleCodec'
 import { useToast } from '@/composables/useToast'
+import { useScrollLock } from '@/composables/useScrollLock'
 
 const MAX_NAME_LEN = 35
 
@@ -20,6 +21,17 @@ const toast = useToast()
 const searchQuery = ref('')
 const editingId = ref(null)
 const editNameValue = ref('')
+const isMobileViewport = ref(typeof window !== 'undefined' ? window.innerWidth < 1024 : false)
+
+function onResize() {
+  isMobileViewport.value = window.innerWidth < 1024
+}
+
+onMounted(() => window.addEventListener('resize', onResize, { passive: true }))
+onBeforeUnmount(() => window.removeEventListener('resize', onResize))
+
+// Lock background page scroll when mobile drawer sidebar is open
+useScrollLock(computed(() => uiStore.isSidebarOpen && isMobileViewport.value))
 
 const filteredAxles = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
@@ -72,7 +84,7 @@ function handleLoad(axle) {
   try {
     loadCompressedAxle(axle.data, { teamStore, axleStore, settingStore, uiStore })
     axleStore.axleId = axle.id
-    if (window.innerWidth < 1024) {
+    if (isMobileViewport.value) {
       uiStore.isSidebarOpen = false
     }
   } catch (err) {
@@ -90,53 +102,54 @@ function formatDate(ts) {
   <transition name="fade">
     <div
       v-if="uiStore.isSidebarOpen"
-      class="fixed inset-0 top-12 z-[999] bg-black/50 backdrop-blur-xs lg:hidden"
+      class="fixed inset-0 top-13 z-[999] bg-black/55 backdrop-blur-xs lg:hidden"
       @click="uiStore.isSidebarOpen = false"
+      @touchmove.self.prevent
     />
   </transition>
 
   <aside
-    class="fixed left-0 top-12 z-[1000] flex h-[calc(100dvh-3rem)] w-[min(18rem,85vw)] flex-col border-r border-white/6 bg-[#16181e]/96 text-[#e6e7eb] backdrop-blur-xl transition-transform duration-300 ease-out"
+    class="fixed left-0 top-13 z-[1000] flex h-[calc(100dvh-3.25rem)] w-[min(18rem,85vw)] flex-col border-r border-white/8 bg-[#11131b]/96 text-zinc-100 backdrop-blur-xl transition-transform duration-300 ease-out"
     :class="uiStore.isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
   >
-    <div class="flex flex-col gap-2 border-b border-white/6 p-3">
+    <div class="flex flex-col gap-2 border-b border-white/8 p-3">
       <div class="relative">
         <span
-          class="i-lucide-search pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#686c78]"
+          class="i-lucide-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-zinc-500"
         />
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Search saved axles..."
-          class="input-dark py-1.5 pl-8 text-xs"
+          class="input-dark py-1.5 pl-8.5 text-xs"
         />
       </div>
-      <button
-        type="button"
-        class="ghost-pill justify-center bg-[#21242c] py-1.5 text-[#c8cbd4] hover:bg-[#282c36]"
-        @click="toggleSort"
-      >
+      <button type="button" class="btn-subtle w-full py-1.5" @click="toggleSort">
         <span
           :class="
             collectionStore.sortOrder === 'asc'
               ? 'i-lucide-arrow-up-narrow-wide'
               : 'i-lucide-arrow-down-wide-narrow'
           "
-          class="text-sm text-[#878b96]"
+          class="text-sm text-zinc-400"
         />
         <span>{{ collectionStore.sortOrder === 'asc' ? 'Oldest First' : 'Newest First' }}</span>
       </button>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-2.5">
-      <p v-if="!filteredAxles.length" class="py-10 text-center text-xs text-[#686c78]">No saved axles yet.</p>
+    <div class="flex-1 overflow-y-auto overscroll-contain p-2.5">
+      <p v-if="!filteredAxles.length" class="py-10 text-center text-xs text-zinc-500">No saved axles yet.</p>
 
       <div v-else class="flex flex-col gap-1">
         <div
           v-for="axle in filteredAxles"
           :key="axle.id"
-          class="rounded-xl px-3 py-2.5 transition-colors cursor-pointer"
-          :class="axle.id === axleStore.axleId ? 'bg-[#7aa2f7]/14 text-[#e6e7eb]' : 'hover:bg-white/5'"
+          class="rounded-xl border px-3 py-2.5 transition-colors cursor-pointer"
+          :class="
+            axle.id === axleStore.axleId
+              ? 'border-rose-400/40 bg-rose-500/12 text-white'
+              : 'border-transparent hover:bg-white/5'
+          "
           @click="handleLoad(axle)"
         >
           <div class="flex items-center gap-1.5">
@@ -152,7 +165,7 @@ function formatDate(ts) {
               />
               <button
                 type="button"
-                class="icon-btn h-7 w-7 text-[#7bc49e]"
+                class="icon-btn h-7 w-7 text-emerald-400"
                 title="Confirm"
                 @click.stop="saveRename(axle)"
               >
@@ -161,7 +174,7 @@ function formatDate(ts) {
             </template>
 
             <template v-else>
-              <span class="min-w-0 flex-1 truncate text-sm font-medium text-[#e6e7eb]" :title="axle.name">
+              <span class="min-w-0 flex-1 truncate text-sm font-medium text-zinc-100" :title="axle.name">
                 {{ axle.name }}
               </span>
               <button type="button" class="icon-btn h-7 w-7" title="Rename" @click.stop="startRename(axle)">
@@ -169,7 +182,7 @@ function formatDate(ts) {
               </button>
               <button
                 type="button"
-                class="icon-btn h-7 w-7 hover:text-[#e07a7a]"
+                class="icon-btn h-7 w-7 hover:text-rose-400"
                 title="Delete"
                 @click.stop="handleDelete(axle)"
               >
@@ -177,7 +190,7 @@ function formatDate(ts) {
               </button>
             </template>
           </div>
-          <div class="mt-0.5 text-right text-[11px] text-[#686c78]">
+          <div class="mt-0.5 text-right text-[11px] text-zinc-500">
             {{ formatDate(axle.updatedAt) }}
           </div>
         </div>
