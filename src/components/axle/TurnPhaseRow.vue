@@ -105,7 +105,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 
 <template>
   <div
-    class="relative px-4 py-3.5 transition-colors sm:px-5"
+    class="relative px-4 py-4 transition-colors sm:px-5"
     :class="phase.type === 'extra' ? 'pl-7 sm:pl-9' : ''"
     :style="rowBgStyle"
   >
@@ -113,7 +113,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
     <span v-if="odStyle" class="absolute bottom-2 left-1 top-2 w-1 rounded-full" :class="odStyle.bar" />
 
     <!-- Phase Controls Bar -->
-    <div class="mb-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <div class="mb-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
       <OdPicker :model-value="phase.od" @update:model-value="handleOdChange" />
 
       <button
@@ -181,10 +181,10 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
 
     <!-- Front 3 Slots -->
     <div>
-      <div v-if="phase.synchro" class="mb-2 text-xs font-semibold text-zinc-400">
+      <div v-if="phase.synchro" class="mb-2 text-[11px] font-semibold tracking-wider text-zinc-400">
         {{ getLocalizedName(GAME_LABELS.frontRow, lang) }}
       </div>
-      <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
         <ActionSlotCard
           v-for="(slot, idx) in phase.front"
           :key="`front-${idx}`"
@@ -204,29 +204,27 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
     </div>
 
     <!-- Synchro Back 3 Slots -->
-    <transition name="slide-fade">
-      <div v-if="phase.synchro" class="mt-3.5 border-t border-emerald-400/20 pt-3">
-        <div class="mb-2 text-xs font-semibold text-emerald-300">
-          {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
-        </div>
-        <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
-          <ActionSlotCard
-            v-for="(slot, idx) in phase.back"
-            :key="`back-${idx}`"
-            :turn-index="turnIndex"
-            :phase-index="phaseIndex"
-            :phase-id="phase.id"
-            row-key="back"
-            :slot-idx="idx"
-            :slot="slot"
-            :phase-states="phase.states"
-            :is-dragging="draggingKey === `${phase.id}|back:${idx}`"
-            :is-drag-over="overKey === `${phase.id}|back:${idx}`"
-            :suppress-click="suppressNextClick"
-            @pointerdown-avatar="handlePointerDown"
-          />
-        </div>
+    <div v-if="phase.synchro" class="mt-4 border-t border-emerald-400/20 pt-3.5">
+      <div class="mb-2 text-[11px] font-semibold tracking-wider text-emerald-300/90">
+        {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
       </div>
-    </transition>
+      <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+        <ActionSlotCard
+          v-for="(slot, idx) in phase.back"
+          :key="`back-${idx}`"
+          :turn-index="turnIndex"
+          :phase-index="phaseIndex"
+          :phase-id="phase.id"
+          row-key="back"
+          :slot-idx="idx"
+          :slot="slot"
+          :phase-states="phase.states"
+          :is-dragging="draggingKey === `${phase.id}|back:${idx}`"
+          :is-drag-over="overKey === `${phase.id}|back:${idx}`"
+          :suppress-click="suppressNextClick"
+          @pointerdown-avatar="handlePointerDown"
+        />
+      </div>
+    </div>
   </div>
 </template>

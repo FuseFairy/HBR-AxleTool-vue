@@ -74,13 +74,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <button
       ref="triggerEl"
       type="button"
-      class="flex h-10 w-full items-center justify-between gap-2 rounded-xl border px-3 text-left text-sm transition-colors cursor-pointer"
+      class="flex h-10 w-full items-center justify-between gap-2 rounded-xl border px-3 text-left transition-colors cursor-pointer"
       :class="
         isOpen
-          ? 'border-rose-400/60 bg-[#222636] text-white'
+          ? 'border-rose-400/60 bg-[#222636] text-[15px] font-medium text-white'
           : selectedSkill
-            ? 'border-white/10 bg-[#1c1f2b] text-zinc-100 hover:border-white/20 hover:bg-[#222636]'
-            : 'border-white/8 bg-[#1a1d28] text-zinc-500 hover:border-white/18 hover:bg-[#202433] hover:text-zinc-300'
+            ? 'border-white/10 bg-[#1c1f2b] text-[15px] font-medium text-zinc-50 hover:border-white/20 hover:bg-[#222636]'
+            : 'border-white/8 bg-[#1a1d28] text-sm font-normal text-zinc-500 hover:border-white/18 hover:bg-[#202433] hover:text-zinc-300'
       "
       @click="toggleOpen"
     >

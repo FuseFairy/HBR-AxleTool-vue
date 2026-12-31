@@ -102,14 +102,14 @@ function formatDate(ts) {
   <transition name="fade">
     <div
       v-if="uiStore.isSidebarOpen"
-      class="fixed inset-0 top-13 z-[999] bg-black/55 backdrop-blur-xs lg:hidden"
+      class="fixed inset-0 top-14 z-[999] bg-black/55 backdrop-blur-xs lg:hidden"
       @click="uiStore.isSidebarOpen = false"
       @touchmove.self.prevent
     />
   </transition>
 
   <aside
-    class="fixed left-0 top-13 z-[1000] flex h-[calc(100dvh-3.25rem)] w-[min(18rem,85vw)] flex-col border-r border-white/8 bg-[#11131b]/96 text-zinc-100 backdrop-blur-xl transition-transform duration-300 ease-out"
+    class="fixed left-0 top-14 z-[1000] flex h-[calc(100dvh-3.5rem)] w-[min(18rem,85vw)] flex-col border-r border-white/8 bg-[#11131b]/96 text-zinc-100 backdrop-blur-xl transition-transform duration-300 ease-out"
     :class="uiStore.isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
   >
     <div class="flex flex-col gap-2 border-b border-white/8 p-3">

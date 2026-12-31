@@ -93,8 +93,12 @@ const badgePosClass = computed(() => {
         <div class="flex flex-wrap items-center justify-center gap-2">
           <span
             v-if="skillName"
-            class="break-words text-[16.5px] leading-snug"
-            :class="isCommand ? 'text-[#9a9eab]' : 'text-[#f2f3f7] font-medium'"
+            class="break-words leading-snug"
+            :class="
+              isCommand
+                ? 'text-[15px] font-normal text-[#9a9eab]'
+                : 'text-[17px] font-semibold text-[#f5f6fa]'
+            "
           >
             {{ skillName }}
           </span>

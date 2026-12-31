@@ -56,10 +56,10 @@ onBeforeUnmount(() => {
     <Sidebar />
 
     <main
-      class="relative z-10 flex min-h-dvh flex-col pt-15 transition-[padding] duration-300 ease-out"
+      class="relative z-10 flex min-h-dvh flex-col pt-16 transition-[padding] duration-300 ease-out"
       :class="uiStore.isSidebarOpen ? 'lg:pl-72' : ''"
     >
-      <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-3 py-4 sm:px-6 sm:py-5">
+      <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-3 py-5 sm:px-6 sm:py-6">
         <TeamComposition />
         <AxleEditor />
         <AppFooter />

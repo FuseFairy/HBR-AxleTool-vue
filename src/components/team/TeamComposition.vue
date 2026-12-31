@@ -65,11 +65,11 @@ function getTacticsRingClass(info) {
         v-for="tid in TEAM_IDS"
         :key="tid"
         type="button"
-        class="flex h-11 items-center justify-center gap-2 border-b-2 text-sm font-semibold transition-colors duration-150 cursor-pointer"
+        class="flex h-11 items-center justify-center gap-2 border-b-2 text-sm transition-colors duration-150 cursor-pointer"
         :class="
           activeTeamId === tid
-            ? 'border-rose-400 bg-white/3 text-white'
-            : 'border-transparent text-zinc-400 hover:text-zinc-200'
+            ? 'border-rose-400 bg-white/4 font-semibold text-white'
+            : 'border-transparent font-medium text-zinc-500 hover:text-zinc-200'
         "
         @click="activeTeamId = tid"
       >
@@ -82,12 +82,12 @@ function getTacticsRingClass(info) {
       </button>
     </div>
 
-    <div class="p-4 sm:p-5">
+    <div class="p-4 sm:p-6">
       <!-- Tactics Bar -->
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors duration-150 cursor-pointer hover:border-white/20 hover:bg-[#242838]"
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-semibold text-zinc-100 transition-colors duration-150 cursor-pointer hover:border-white/20 hover:bg-[#242838]"
           @click="isTacticsModalOpen = true"
         >
           <span
@@ -116,7 +116,7 @@ function getTacticsRingClass(info) {
       </div>
 
       <!-- 6 Character Slots (Clean Portraits Only) -->
-      <div class="mt-5 grid grid-cols-3 justify-items-center gap-4 sm:grid-cols-6">
+      <div class="mt-6 grid grid-cols-3 justify-items-center gap-4 sm:grid-cols-6">
         <div
           v-for="idx in SLOT_INDICES"
           :key="idx"

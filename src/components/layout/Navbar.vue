@@ -52,7 +52,7 @@ function openExternal(url) {
 <template>
   <LoadingOverlay :visible="isUploading" text="Loading image..." />
   <header
-    class="fixed inset-x-0 top-0 z-[1001] flex h-13 items-center justify-between border-b border-white/8 bg-[#10121a]/88 px-3 backdrop-blur-xl sm:px-5"
+    class="fixed inset-x-0 top-0 z-[1001] flex h-14 items-center justify-between border-b border-white/8 bg-[#10121a]/88 px-3 backdrop-blur-xl sm:px-5"
   >
     <div class="flex items-center gap-1">
       <button
@@ -86,10 +86,7 @@ function openExternal(url) {
       />
     </div>
 
-    <div class="hidden items-center gap-2 md:flex">
-      <span class="h-2 w-2 rounded-full bg-gradient-to-tr from-[#e14b80] to-[#9b5de5]" />
-      <h1 class="font-serif text-base font-semibold tracking-wider text-zinc-100">HBR Axle Tool</h1>
-    </div>
+    <h1 class="hidden font-serif text-xl font-bold tracking-wide text-zinc-50 sm:block">HBR Axle Tool</h1>
 
     <div class="flex items-center gap-1">
       <button

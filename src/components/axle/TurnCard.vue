@@ -42,7 +42,7 @@ function resetTurnOverride() {
   <article class="surface-card">
     <!-- Sticky Turn Header -->
     <div
-      class="sticky top-13 z-20 flex flex-wrap items-center justify-between gap-2 border-b bg-[#181b26]/95 px-3 py-2.5 backdrop-blur-xl transition-[border-color,border-radius] duration-200 sm:px-4"
+      class="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2 border-b bg-[#181b26]/95 px-3.5 py-3 backdrop-blur-xl transition-[border-color,border-radius] duration-200 sm:px-4"
       :class="isCollapsed ? 'rounded-2xl border-transparent' : 'rounded-t-2xl border-white/8'"
     >
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -84,7 +84,7 @@ function resetTurnOverride() {
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-0.5 font-serif text-base font-bold transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-0.5 font-serif text-lg font-bold tracking-wide transition-colors cursor-pointer"
           :class="
             entry.turnOverride != null
               ? 'border-amber-400/40 bg-amber-400/12 text-amber-200'

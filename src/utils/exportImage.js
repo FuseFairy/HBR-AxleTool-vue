@@ -1,37 +1,121 @@
 import { serializeAxleV2 } from '@/utils/axleCodec'
 
-export async function exportElementToJpg(element, stores) {
-  if (!element) throw new Error('Export target not found.')
+const EXPORT_BG = '#121319'
+const JPEG_QUALITY = 0.92
+const MAX_CANVAS_SIDE = 14000 // Safely under Safari/WebKit's 16,384px limit
 
-  const [{ snapdom }, { default: piexif }] = await Promise.all([import('@zumer/snapdom'), import('piexifjs')])
+let libsPromise = null
+let warmupState = { element: null, key: '', promise: null }
 
-  const isTouch = window.matchMedia('(pointer: coarse)').matches
+function loadExportLibs() {
+  if (!libsPromise) {
+    libsPromise = Promise.all([import('@zumer/snapdom'), import('piexifjs')]).then(
+      ([{ snapdom }, { default: piexif }]) => ({ snapdom, piexif }),
+    )
+  }
+  return libsPromise
+}
+
+function computeSafeDpr(width, height) {
+  const target = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5)
+  const maxSide = Math.max(width, height, 1)
+  return maxSide * target > MAX_CANVAS_SIDE ? Math.max(1, MAX_CANVAS_SIDE / maxSide) : target
+}
+
+function buildCaptureOptions(element) {
   const rect = element.getBoundingClientRect()
-
-  const capture = await snapdom(element, {
+  const width = Math.ceil(rect.width)
+  const height = Math.ceil(rect.height)
+  return {
     embedFonts: true,
-    backgroundColor: '#121319',
-    width: Math.ceil(rect.width),
-    height: Math.ceil(rect.height),
-    dpr: isTouch ? 1.5 : Math.min(window.devicePixelRatio || 1, 2),
+    backgroundColor: EXPORT_BG,
+    width,
+    height,
+    dpr: computeSafeDpr(width, height),
     scale: 1,
     fast: true,
-  })
+  }
+}
+
+async function waitForAssetsReady(element) {
+  if (document.fonts?.ready) {
+    await document.fonts.ready
+  }
+  const imgs = Array.from(element.querySelectorAll('img')).filter((img) => !img.complete)
+  if (imgs.length) {
+    await Promise.all(imgs.map((img) => img.decode().catch(() => {})))
+  }
+}
+
+function dataUrlToBlob(dataUrl) {
+  const commaIdx = dataUrl.indexOf(',')
+  const binary = atob(dataUrl.slice(commaIdx + 1))
+  const len = binary.length
+  const bytes = new Uint8Array(len)
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binary.charCodeAt(i)
+  }
+  return new Blob([bytes], { type: 'image/jpeg' })
+}
+
+/**
+ * Pre-warms SnapDOM/piexifjs bundles and captures the current preview table
+ * in the background, keyed by active filter state so Download JPG reuses
+ * the ready capture directly (0ms re-capture).
+ */
+export function warmUpExporter(element, cacheKey = '') {
+  if (!element) return
+  if (warmupState.element === element && warmupState.key === cacheKey && warmupState.promise) return
+
+  const promise = (async () => {
+    try {
+      const [{ snapdom }] = await Promise.all([loadExportLibs(), waitForAssetsReady(element)])
+      if (!element.isConnected) return null
+      return await snapdom(element, buildCaptureOptions(element))
+    } catch {
+      return null
+    }
+  })()
+
+  warmupState = { element, key: cacheKey, promise }
+}
+
+export function clearExporterWarmup() {
+  warmupState = { element: null, key: '', promise: null }
+}
+
+export async function exportElementToJpg(element, stores, cacheKey = '') {
+  if (!element) throw new Error('Export target not found.')
+
+  const { snapdom, piexif } = await loadExportLibs()
+
+  let capture = null
+  if (warmupState.element === element && warmupState.key === cacheKey && warmupState.promise) {
+    capture = await warmupState.promise
+  }
+  if (!capture) {
+    await waitForAssetsReady(element)
+    capture = await snapdom(element, buildCaptureOptions(element))
+  }
 
   const canvas = await capture.toCanvas()
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.96)
+  const dataUrl = canvas.toDataURL('image/jpeg', JPEG_QUALITY)
   const compressed = serializeAxleV2(stores)
 
   const exifBytes = piexif.dump({
     Exif: { [piexif.ExifIFD.UserComment]: compressed },
   })
   const jpegWithExif = piexif.insert(exifBytes, dataUrl)
+  const blobUrl = URL.createObjectURL(dataUrlToBlob(jpegWithExif))
 
   const fileName = `${stores.axleStore.axleName.trim() || 'hbr-axle'}.jpg`
   const link = document.createElement('a')
-  link.href = jpegWithExif
+  link.href = blobUrl
   link.download = fileName
+  document.body.appendChild(link)
   link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
 }
 
 export async function extractAxleFromJpgFile(file) {
@@ -39,7 +123,7 @@ export async function extractAxleFromJpgFile(file) {
     throw new Error('Please upload a JPEG image file.')
   }
 
-  const [{ default: piexif }, buffer] = await Promise.all([import('piexifjs'), file.arrayBuffer()])
+  const [{ piexif }, buffer] = await Promise.all([loadExportLibs(), file.arrayBuffer()])
   const bytes = new Uint8Array(buffer)
   let binary = ''
   const chunkSize = 0x8000

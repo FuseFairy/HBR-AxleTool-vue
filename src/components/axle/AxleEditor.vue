@@ -35,9 +35,9 @@ function handleSaveAs() {
 </script>
 
 <template>
-  <section class="flex flex-col gap-5">
+  <section class="flex flex-col gap-6">
     <!-- Axle Name & Save Bar -->
-    <div class="surface-card flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
+    <div class="surface-card flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
       <div class="flex min-w-0 flex-1 items-center gap-2">
         <input
           id="axle-name-input"
@@ -45,7 +45,7 @@ function handleSaveAs() {
           type="text"
           :maxlength="MAX_NAME_LEN"
           placeholder="Axle title..."
-          class="input-dark h-10 text-base"
+          class="input-dark h-10.5 text-base font-semibold text-zinc-50 sm:text-lg"
         />
         <button
           type="button"
@@ -67,17 +67,19 @@ function handleSaveAs() {
         </button>
       </div>
 
-      <div class="flex items-center justify-between gap-3 text-sm text-zinc-400 sm:justify-end">
-        <span>{{ axleStore.axleName.length }}/{{ MAX_NAME_LEN }}</span>
-        <span class="font-medium text-zinc-100">
+      <div class="flex items-center justify-between gap-3 text-xs text-zinc-500 sm:justify-end">
+        <span class="tabular-nums">{{ axleStore.axleName.length }}/{{ MAX_NAME_LEN }}</span>
+        <span class="font-semibold text-zinc-300">
           {{ turnCount }} {{ turnCount === 1 ? 'Turn' : 'Turns' }}
         </span>
-        <span v-if="!teamStore.hasAnyCharacter" class="text-amber-300"> Add characters above first </span>
+        <span v-if="!teamStore.hasAnyCharacter" class="font-medium text-amber-300">
+          Add characters above first
+        </span>
       </div>
     </div>
 
     <!-- Turn & Switch List -->
-    <div v-if="axleStore.items.length" class="flex flex-col gap-5">
+    <div v-if="axleStore.items.length" class="flex flex-col gap-6">
       <template v-for="(entry, i) in axleStore.items" :key="entry.id">
         <TurnCard v-if="entry.kind === 'turn'" :entry="entry" :index="i" :total="axleStore.items.length" />
 

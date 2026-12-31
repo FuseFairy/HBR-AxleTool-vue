@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import BaseModal from '@/components/ui/BaseModal.vue'
 import FloatingPopover from '@/components/ui/FloatingPopover.vue'
 import LoadingOverlay from '@/components/ui/LoadingOverlay.vue'
@@ -8,7 +8,7 @@ import AxlePreviewCell from '@/components/axle/AxlePreviewCell.vue'
 import { GAME_LABELS, OD_STYLES, SHOW_TAGS, TACTICS_RING_STYLES, getLocalizedName } from '@/data/constants'
 import { getPassive, getSkill, getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
-import { exportElementToJpg } from '@/utils/exportImage'
+import { clearExporterWarmup, exportElementToJpg, warmUpExporter } from '@/utils/exportImage'
 import { useTeamStore } from '@/stores/team'
 import { useAxleStore } from '@/stores/axle'
 import { useUiStore } from '@/stores/ui'
@@ -30,9 +30,32 @@ const filterBtnEl = ref(null)
 const captureEl = ref(null)
 
 const availableTeams = computed(() => axleStore.usedTeams)
+const filterCacheKey = computed(
+  () => `${uiStore.showTeams.join(',')}|${uiStore.showTags.join(',')}|${lang.value}`,
+)
+let warmupTimer = null
 
-onMounted(() => {
+function scheduleWarmup() {
+  if (warmupTimer) clearTimeout(warmupTimer)
+  warmupTimer = setTimeout(() => {
+    if (captureEl.value) warmUpExporter(captureEl.value, filterCacheKey.value)
+  }, 60)
+}
+
+onMounted(async () => {
   uiStore.showTeams = [...availableTeams.value]
+  await nextTick()
+  scheduleWarmup()
+})
+
+watch(filterCacheKey, async () => {
+  await nextTick()
+  scheduleWarmup()
+})
+
+onBeforeUnmount(() => {
+  if (warmupTimer) clearTimeout(warmupTimer)
+  clearExporterWarmup()
 })
 
 const tagSet = computed(() => new Set(uiStore.showTags))
@@ -120,7 +143,7 @@ async function handleDownload() {
   if (isDownloading.value || !axleStore.hasItems) return
   isDownloading.value = true
   try {
-    await exportElementToJpg(captureEl.value, { teamStore, axleStore, settingStore })
+    await exportElementToJpg(captureEl.value, { teamStore, axleStore, settingStore }, filterCacheKey.value)
     toast.success('Image downloaded!')
   } catch (err) {
     console.error(err)
@@ -364,8 +387,8 @@ async function handleDownload() {
             <!-- Turn Grouped Container -->
             <section v-else class="overflow-hidden rounded-2xl border border-white/9 bg-[#191b23]">
               <!-- Clear Turn Header -->
-              <div class="flex items-center justify-between border-b border-white/8 bg-[#222530] px-4 py-2">
-                <span class="font-serif text-lg font-bold tracking-wide text-[#f0d0d4]">
+              <div class="flex items-center justify-between border-b border-white/8 bg-[#222530] px-4 py-2.5">
+                <span class="font-serif text-xl font-bold tracking-wide text-[#f0d0d4]">
                   T{{ axleStore.turnNumberMap.get(entry.id) }}
                 </span>
                 <span v-if="entry.phases.length > 1" class="text-xs font-medium text-[#9aa0b0]">
