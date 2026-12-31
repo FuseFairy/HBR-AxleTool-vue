@@ -1,9 +1,14 @@
 import { onBeforeUnmount, ref } from 'vue'
 
+function preventTouchScroll(e) {
+  if (e.cancelable) e.preventDefault()
+}
+
 /**
  * Unified mouse + touch Pointer Events drag-to-swap helper.
- * - Mouse: activates after moving 6px (prevents native image drag).
- * - Touch: activates after a 200ms hold so normal vertical scrolling works naturally.
+ * Draggable handles must declare CSS `touch-action: none` (`touch-none`),
+ * and a non-passive `touchmove` guard prevents Safari/WebKit page rubber-banding
+ * during an active drag while leaving the rest of the page freely scrollable.
  */
 export function usePointerSwap({ groupAttr, onSwap }) {
   const draggingKey = ref(null)
@@ -11,12 +16,11 @@ export function usePointerSwap({ groupAttr, onSwap }) {
   const suppressNextClick = ref(false)
 
   let ghostEl = null
-  let holdTimer = null
   let activePointerId = null
   let originX = 0
   let originY = 0
-  let offsetX = 0
-  let offsetY = 0
+  let ghostStartX = 0
+  let ghostStartY = 0
   let pendingKey = null
   let pendingEl = null
   let isDragging = false
@@ -28,10 +32,10 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     return targetKey && targetKey !== String(draggingKey.value) ? targetKey : null
   }
 
-  function createGhost(sourceEl, clientX, clientY) {
+  function createGhost(sourceEl) {
     const rect = sourceEl.getBoundingClientRect()
-    offsetX = clientX - rect.left
-    offsetY = clientY - rect.top
+    ghostStartX = originX
+    ghostStartY = originY
 
     const clone = sourceEl.cloneNode(true)
     Object.assign(clone.style, {
@@ -44,44 +48,32 @@ export function usePointerSwap({ groupAttr, onSwap }) {
       pointerEvents: 'none',
       zIndex: '1900',
       opacity: '0.9',
-      transform: 'scale(1.06)',
+      transform: 'translate3d(0, 0, 0) scale(1.06)',
       boxShadow: '0 14px 36px rgba(0, 0, 0, 0.6)',
       transition: 'none',
+      willChange: 'transform',
     })
     document.body.appendChild(clone)
     ghostEl = clone
   }
 
-  function startDrag(clientX, clientY) {
-    if (!pendingEl || pendingKey == null) return
-    isDragging = true
-    draggingKey.value = pendingKey
-    createGhost(pendingEl, clientX, clientY)
+  function moveGhost(clientX, clientY) {
+    if (!ghostEl) return
+    ghostEl.style.transform = `translate3d(${clientX - ghostStartX}px, ${clientY - ghostStartY}px, 0) scale(1.06)`
   }
 
   function onPointerMove(e) {
     if (e.pointerId !== activePointerId) return
 
     if (!isDragging) {
-      const dist = Math.hypot(e.clientX - originX, e.clientY - originY)
-      if (e.pointerType === 'touch') {
-        if (dist > 10) cleanup()
-        return
-      }
-      if (dist >= 6) {
-        startDrag(e.clientX, e.clientY)
-      } else {
-        return
-      }
+      if (Math.hypot(e.clientX - originX, e.clientY - originY) < 6) return
+      if (!pendingEl || pendingKey == null) return
+      isDragging = true
+      draggingKey.value = pendingKey
+      createGhost(pendingEl)
     }
 
-    if (e.cancelable) e.preventDefault()
-
-    if (ghostEl) {
-      ghostEl.style.left = `${e.clientX - offsetX}px`
-      ghostEl.style.top = `${e.clientY - offsetY}px`
-    }
-
+    moveGhost(e.clientX, e.clientY)
     overKey.value = findDropKey(e.clientX, e.clientY)
   }
 
@@ -107,10 +99,6 @@ export function usePointerSwap({ groupAttr, onSwap }) {
   }
 
   function cleanup() {
-    if (holdTimer) {
-      clearTimeout(holdTimer)
-      holdTimer = null
-    }
     if (ghostEl) {
       ghostEl.remove()
       ghostEl = null
@@ -118,6 +106,7 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('pointerup', onPointerUp)
     window.removeEventListener('pointercancel', onPointerCancel)
+    window.removeEventListener('touchmove', preventTouchScroll)
     draggingKey.value = null
     overKey.value = null
     activePointerId = null
@@ -144,14 +133,11 @@ export function usePointerSwap({ groupAttr, onSwap }) {
     pendingKey = String(key)
     pendingEl = el
 
-    window.addEventListener('pointermove', onPointerMove, { passive: false })
+    window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerup', onPointerUp)
     window.addEventListener('pointercancel', onPointerCancel)
-
     if (e.pointerType === 'touch') {
-      holdTimer = setTimeout(() => {
-        startDrag(originX, originY)
-      }, 200)
+      window.addEventListener('touchmove', preventTouchScroll, { passive: false })
     }
   }
 

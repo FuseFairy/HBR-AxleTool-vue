@@ -189,7 +189,7 @@ function pickTarget(targetId) {
       :data-slot-key="`${phaseId}|${rowKey}:${slotIdx}`"
       role="button"
       tabindex="0"
-      class="relative flex h-14 w-14 shrink-0 touch-pan-y select-none items-center justify-center rounded-full transition-all cursor-grab active:cursor-grabbing"
+      class="relative flex h-14 w-14 shrink-0 touch-none select-none items-center justify-center rounded-full transition-[transform,opacity,box-shadow,border-color] duration-150 cursor-grab active:cursor-grabbing"
       :class="
         styleInfo
           ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:ring-2 hover:ring-rose-400/70'

@@ -111,7 +111,7 @@ function getTacticsRingClass(info) {
           :data-team-slot="idx"
           role="button"
           tabindex="0"
-          class="group relative flex h-21 w-21 touch-pan-y select-none items-center justify-center rounded-full transition-[transform,opacity,box-shadow,border-color] duration-150 cursor-grab active:cursor-grabbing sm:h-24 sm:w-24"
+          class="group relative flex h-21 w-21 touch-none select-none items-center justify-center rounded-full transition-[transform,opacity,box-shadow,border-color] duration-150 cursor-grab active:cursor-grabbing sm:h-24 sm:w-24"
           :class="[
             activeStyles[idx]
               ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:scale-[1.03] hover:ring-2 hover:ring-rose-400/70'
