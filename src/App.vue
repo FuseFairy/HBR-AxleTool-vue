@@ -42,14 +42,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative min-h-dvh bg-[#09090b] text-[#f5f5f7]">
-    <!-- Subtle dimmed HBR background for calm Apple dark-mode legibility -->
+  <div class="relative min-h-dvh bg-[#121317] text-[#e6e7eb]">
+    <!-- Very soft ambient background so text always reads effortlessly -->
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-45"
+      class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-22"
       :style="bgImageStyle"
     />
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-black/70 via-[#09090b]/60 to-[#09090b]/90"
+      class="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#121317]/80 via-[#121317]/75 to-[#121317]/95"
     />
 
     <Navbar />
@@ -66,16 +66,15 @@ onBeforeUnmount(() => {
       </div>
     </main>
 
-    <!-- Back to Top -->
     <transition name="fade">
       <button
         v-if="showBackToTop"
         type="button"
-        class="fixed bottom-5 right-5 z-[900] flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.14] bg-[#1c1c1e]/90 text-[#f5f5f7] shadow-[0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all cursor-pointer hover:(bg-[#2c2c2e] scale-105) active:scale-95"
+        class="fixed bottom-5 right-5 z-[900] flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#21242c]/95 text-[#e6e7eb] shadow-lg backdrop-blur-md transition-colors cursor-pointer hover:bg-[#2c303b]"
         aria-label="Back to top"
         @click="scrollToTop"
       >
-        <span class="i-lucide-arrow-up text-lg" />
+        <span class="i-lucide-arrow-up text-base" />
       </button>
     </transition>
 

@@ -50,18 +50,18 @@ function teamHasMember(teamId) {
 </script>
 
 <template>
-  <section class="apple-card p-3.5 sm:p-5">
-    <!-- Apple Segmented Control for Team 1..6 -->
-    <div class="grid grid-cols-3 gap-1 rounded-xl bg-[#2c2c2e]/75 p-1 sm:grid-cols-6">
+  <section class="surface-card overflow-hidden">
+    <!-- Clean Minimal Underline Tabs -->
+    <div class="grid grid-cols-3 border-b border-white/[0.06] sm:grid-cols-6">
       <button
         v-for="tid in TEAM_IDS"
         :key="tid"
         type="button"
-        class="relative flex items-center justify-center gap-1.5 rounded-[9px] px-2 py-1.5 text-xs font-semibold transition-all duration-150 cursor-pointer sm:text-sm"
+        class="relative flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm"
         :class="
           activeTeamId === tid
-            ? 'bg-[#48484a] text-white shadow-[0_1px_4px_rgba(0,0,0,0.4)]'
-            : 'text-[#a1a1a6] hover:text-white'
+            ? 'border-b-2 border-[#7aa2f7] text-[#e6e7eb]'
+            : 'border-b-2 border-transparent text-[#878b96] hover:text-[#c8cbd4]'
         "
         @click="activeTeamId = tid"
       >
@@ -69,98 +69,98 @@ function teamHasMember(teamId) {
         <span
           v-if="teamHasMember(tid)"
           class="h-1.5 w-1.5 rounded-full"
-          :class="activeTeamId === tid ? 'bg-[#0a84ff]' : 'bg-[#64d2ff]/70'"
+          :class="activeTeamId === tid ? 'bg-[#7aa2f7]' : 'bg-[#686c78]'"
         />
       </button>
     </div>
 
-    <!-- Tactics Bar -->
-    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
-      <button
-        type="button"
-        class="inline-flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-3.5 text-xs font-semibold transition-all cursor-pointer"
-        :class="
-          tacticsInfo?.type === 'synchro'
-            ? 'border-[#30d158]/50 bg-[#30d158]/12 text-[#5ee07e]'
-            : tacticsInfo
-              ? 'border-[#bf5af2]/50 bg-[#bf5af2]/12 text-[#d896ff]'
-              : 'border-white/[0.1] bg-[#1c1c1e] text-[#d1d1d6] hover:(border-white/20 bg-[#2c2c2e])'
-        "
-        @click="isTacticsModalOpen = true"
-      >
-        <span class="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-white/[0.06]">
+    <div class="p-4 sm:p-5">
+      <!-- Tactics Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+          :class="
+            tacticsInfo?.type === 'synchro'
+              ? 'bg-[#7bc49e]/14 text-[#96d4b3]'
+              : tacticsInfo
+                ? 'bg-[#b392d6]/14 text-[#c9b0e6]'
+                : 'bg-[#23262f] text-[#9a9da8] hover:(bg-[#2b2f3a] text-[#e6e7eb])'
+          "
+          @click="isTacticsModalOpen = true"
+        >
           <img
             v-if="tacticsInfo"
             :src="getAssetUrl(tacticsInfo.icon)"
             :alt="getLocalizedName(tacticsInfo.names, lang)"
             class="h-5 w-5 object-contain"
           />
-          <span v-else class="i-lucide-sparkles text-sm text-[#a1a1a6]" />
-        </span>
-        <span class="whitespace-nowrap">
-          <template v-if="tacticsInfo">
-            {{ getLocalizedName(tacticsInfo.names, lang) }}
-            <span v-if="tacticsInfo.implemented === false" class="ml-1 text-[11px] text-[#ffd60a]">
-              ({{ getLocalizedName(GAME_LABELS.unimplemented, lang) }})
-            </span>
-          </template>
-          <template v-else>Tactics</template>
-        </span>
-      </button>
-
-      <span class="text-[11px] text-[#6e6e73]">Tap to configure · Drag or hold to reorder</span>
-    </div>
-
-    <!-- 6 Character Slots -->
-    <div class="mt-4 grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-4">
-      <div
-        v-for="idx in SLOT_INDICES"
-        :key="idx"
-        :data-team-slot="idx"
-        role="button"
-        tabindex="0"
-        class="group relative flex h-20 w-20 items-center justify-center rounded-[22px] border transition-all duration-150 cursor-pointer sm:h-24 sm:w-24"
-        :class="[
-          activeSlots[idx].styleId
-            ? 'border-white/[0.14] bg-[#1c1c1e] shadow-[0_6px_20px_rgba(0,0,0,0.4)] hover:(border-white/30 scale-[1.02])'
-            : 'border-dashed border-white/[0.14] bg-[#1c1c1e]/55 hover:(border-white/30 bg-[#2c2c2e]/70)',
-          draggingKey === String(idx) ? 'opacity-40 scale-95' : '',
-          overKey === String(idx) ? 'ring-2 ring-[#0a84ff] scale-105' : '',
-        ]"
-        @pointerdown="handlePointerDown($event, idx)"
-        @click="openSlot(idx)"
-        @keydown.enter="openSlot(idx)"
-        @keydown.space.prevent="openSlot(idx)"
-      >
-        <template v-if="getSlotStyle(activeSlots[idx])">
-          <img
-            :src="getAssetUrl(getSlotStyle(activeSlots[idx]).imgPath)"
-            :alt="getLocalizedName(getSlotStyle(activeSlots[idx]).names, lang)"
-            class="h-full w-full rounded-[21px] object-cover"
-          />
-          <span
-            v-if="activeSlots[idx].rank !== null"
-            class="pointer-events-none absolute -bottom-1 -left-1 flex h-5 min-w-5 items-center justify-center rounded-md border border-white/15 bg-[#161618]/95 px-1 text-[11px] font-bold text-[#f5f5f7]"
-          >
-            {{ activeSlots[idx].rank }}
+          <span v-else class="i-lucide-sparkles text-sm" />
+          <span class="whitespace-nowrap">
+            <template v-if="tacticsInfo">
+              {{ getLocalizedName(tacticsInfo.names, lang) }}
+              <span v-if="tacticsInfo.implemented === false" class="ml-1 text-[11px] text-[#e5d296]">
+                ({{ getLocalizedName(GAME_LABELS.unimplemented, lang) }})
+              </span>
+            </template>
+            <template v-else>Tactics</template>
           </span>
-          <img
-            v-if="activeSlots[idx].flower"
-            :src="getAssetUrl('common/flower.webp')"
-            alt="flower"
-            class="pointer-events-none absolute -left-1.5 -top-1.5 h-5.5 w-5.5 object-contain drop-shadow"
-          />
+        </button>
+
+        <span class="text-[11px] text-[#686c78]">Click to edit · Drag or hold to swap</span>
+      </div>
+
+      <!-- 6 Circular Character Slots -->
+      <div class="mt-4 grid grid-cols-3 justify-items-center gap-4 sm:grid-cols-6">
+        <div
+          v-for="idx in SLOT_INDICES"
+          :key="idx"
+          :data-team-slot="idx"
+          role="button"
+          tabindex="0"
+          class="group relative flex h-19 w-19 items-center justify-center rounded-full transition-all duration-150 cursor-pointer sm:h-22 sm:w-22"
+          :class="[
+            activeSlots[idx].styleId
+              ? 'bg-[#23262f] hover:ring-2 hover:ring-white/25'
+              : 'border border-dashed border-white/[0.14] bg-white/[0.02] hover:(border-white/30 bg-white/[0.05])',
+            draggingKey === String(idx) ? 'opacity-40 scale-95' : '',
+            overKey === String(idx) ? 'ring-2 ring-[#7aa2f7] scale-105' : '',
+          ]"
+          @pointerdown="handlePointerDown($event, idx)"
+          @click="openSlot(idx)"
+          @keydown.enter="openSlot(idx)"
+          @keydown.space.prevent="openSlot(idx)"
+        >
+          <template v-if="getSlotStyle(activeSlots[idx])">
+            <img
+              :src="getAssetUrl(getSlotStyle(activeSlots[idx]).imgPath)"
+              :alt="getLocalizedName(getSlotStyle(activeSlots[idx]).names, lang)"
+              class="h-full w-full rounded-full object-cover"
+            />
+            <span
+              v-if="activeSlots[idx].rank !== null"
+              class="pointer-events-none absolute -bottom-0.5 -left-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#14151a]/95 px-1 text-[11px] font-bold text-[#e6e7eb] ring-1 ring-white/15"
+            >
+              {{ activeSlots[idx].rank }}
+            </span>
+            <img
+              v-if="activeSlots[idx].flower"
+              :src="getAssetUrl('common/flower.webp')"
+              alt="flower"
+              class="pointer-events-none absolute -left-1 -top-1 h-5.5 w-5.5 object-contain"
+            />
+            <span
+              v-if="activeSlots[idx].support?.styleId"
+              class="pointer-events-none absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#1a1c22]"
+              :class="activeSlots[idx].support.crucial ? 'bg-[#d88ca4]' : 'bg-[#7cc5c9]'"
+              title="Resonance"
+            />
+          </template>
           <span
-            v-if="activeSlots[idx].support?.styleId"
-            class="pointer-events-none absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-[#161618]"
-            :class="activeSlots[idx].support.crucial ? 'bg-[#ff6482]' : 'bg-[#64d2ff]'"
-            title="Resonance"
+            v-else
+            class="i-lucide-plus text-xl text-[#686c78] transition-colors group-hover:text-[#c8cbd4]"
           />
-        </template>
-        <span
-          v-else
-          class="i-lucide-plus text-xl text-[#6e6e73] transition-colors group-hover:text-[#f5f5f7]"
-        />
+        </div>
       </div>
     </div>
 

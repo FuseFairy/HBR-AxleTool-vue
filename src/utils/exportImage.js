@@ -10,7 +10,7 @@ export async function exportElementToJpg(element, stores) {
 
   const capture = await snapdom(element, {
     embedFonts: true,
-    backgroundColor: '#09090b',
+    backgroundColor: '#14151a',
     width: Math.ceil(rect.width),
     height: Math.ceil(rect.height),
     dpr: isTouch ? 1.5 : Math.min(window.devicePixelRatio || 1, 2),

@@ -90,19 +90,19 @@ function formatDate(ts) {
   <transition name="fade">
     <div
       v-if="uiStore.isSidebarOpen"
-      class="fixed inset-0 top-12 z-[999] bg-black/55 backdrop-blur-xs lg:hidden"
+      class="fixed inset-0 top-12 z-[999] bg-black/50 backdrop-blur-xs lg:hidden"
       @click="uiStore.isSidebarOpen = false"
     />
   </transition>
 
   <aside
-    class="fixed left-0 top-12 z-[1000] flex h-[calc(100dvh-3rem)] w-[min(18rem,85vw)] flex-col border-r border-white/[0.08] bg-[#141416]/94 text-[#f5f5f7] backdrop-blur-2xl transition-transform duration-300 ease-out"
+    class="fixed left-0 top-12 z-[1000] flex h-[calc(100dvh-3rem)] w-[min(18rem,85vw)] flex-col border-r border-white/[0.06] bg-[#16181e]/96 text-[#e6e7eb] backdrop-blur-xl transition-transform duration-300 ease-out"
     :class="uiStore.isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
   >
-    <div class="flex flex-col gap-2 border-b border-white/[0.07] p-3">
+    <div class="flex flex-col gap-2 border-b border-white/[0.06] p-3">
       <div class="relative">
         <span
-          class="i-lucide-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#6e6e73]"
+          class="i-lucide-search pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#686c78]"
         />
         <input
           v-model="searchQuery"
@@ -113,7 +113,7 @@ function formatDate(ts) {
       </div>
       <button
         type="button"
-        class="flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#1c1c1e] py-1.5 text-xs font-medium text-[#d1d1d6] transition-colors cursor-pointer hover:(bg-[#2c2c2e] text-white)"
+        class="ghost-pill justify-center bg-[#21242c] py-1.5 text-[#c8cbd4] hover:bg-[#282c36]"
         @click="toggleSort"
       >
         <span
@@ -122,25 +122,21 @@ function formatDate(ts) {
               ? 'i-lucide-arrow-up-narrow-wide'
               : 'i-lucide-arrow-down-wide-narrow'
           "
-          class="text-sm text-[#8e8e93]"
+          class="text-sm text-[#878b96]"
         />
         <span>{{ collectionStore.sortOrder === 'asc' ? 'Oldest First' : 'Newest First' }}</span>
       </button>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-3">
-      <p v-if="!filteredAxles.length" class="py-10 text-center text-xs text-[#6e6e73]">No saved axles yet.</p>
+    <div class="flex-1 overflow-y-auto p-2.5">
+      <p v-if="!filteredAxles.length" class="py-10 text-center text-xs text-[#686c78]">No saved axles yet.</p>
 
-      <div v-else class="flex flex-col gap-1.5">
+      <div v-else class="flex flex-col gap-1">
         <div
           v-for="axle in filteredAxles"
           :key="axle.id"
-          class="rounded-xl border px-3 py-2.5 transition-all cursor-pointer"
-          :class="
-            axle.id === axleStore.axleId
-              ? 'border-[#0a84ff]/55 bg-[#0a84ff]/14'
-              : 'border-white/[0.06] bg-[#1c1c1e]/70 hover:(border-white/[0.12] bg-[#2c2c2e]/85)'
-          "
+          class="rounded-xl px-3 py-2.5 transition-colors cursor-pointer"
+          :class="axle.id === axleStore.axleId ? 'bg-[#7aa2f7]/14 text-[#e6e7eb]' : 'hover:bg-white/[0.05]'"
           @click="handleLoad(axle)"
         >
           <div class="flex items-center gap-1.5">
@@ -156,7 +152,7 @@ function formatDate(ts) {
               />
               <button
                 type="button"
-                class="icon-btn h-7 w-7 text-[#30d158]"
+                class="icon-btn h-7 w-7 text-[#7bc49e]"
                 title="Confirm"
                 @click.stop="saveRename(axle)"
               >
@@ -165,20 +161,15 @@ function formatDate(ts) {
             </template>
 
             <template v-else>
-              <span class="min-w-0 flex-1 truncate text-sm font-medium text-[#f5f5f7]" :title="axle.name">
+              <span class="min-w-0 flex-1 truncate text-sm font-medium text-[#e6e7eb]" :title="axle.name">
                 {{ axle.name }}
               </span>
-              <button
-                type="button"
-                class="icon-btn h-7 w-7 text-[#8e8e93] hover:text-white"
-                title="Rename"
-                @click.stop="startRename(axle)"
-              >
+              <button type="button" class="icon-btn h-7 w-7" title="Rename" @click.stop="startRename(axle)">
                 <span class="i-lucide-pencil text-xs" />
               </button>
               <button
                 type="button"
-                class="icon-btn h-7 w-7 text-[#8e8e93] hover:text-[#ff453a]"
+                class="icon-btn h-7 w-7 hover:text-[#e07a7a]"
                 title="Delete"
                 @click.stop="handleDelete(axle)"
               >
@@ -186,7 +177,7 @@ function formatDate(ts) {
               </button>
             </template>
           </div>
-          <div class="mt-1 text-right text-[11px] text-[#6e6e73]">
+          <div class="mt-0.5 text-right text-[11px] text-[#686c78]">
             {{ formatDate(axle.updatedAt) }}
           </div>
         </div>

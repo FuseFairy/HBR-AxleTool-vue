@@ -38,20 +38,20 @@ function resetTurnOverride() {
 </script>
 
 <template>
-  <article class="apple-card">
-    <!-- Sticky Turn Header (stays visible when scrolling through 20+ action mega-turns) -->
+  <article class="surface-card">
+    <!-- Clean Sticky Turn Header -->
     <div
-      class="sticky top-12 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/[0.08] bg-[#1c1c1e]/92 px-3.5 py-2.5 backdrop-blur-xl sm:px-4"
+      class="sticky top-12 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/[0.06] bg-[#1d2028]/95 px-4 py-2 backdrop-blur-md"
     >
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
         <div v-if="editingTurnNum" class="flex items-center gap-1.5">
-          <span class="font-serif text-sm font-bold text-[#f5f5f7]">T</span>
+          <span class="font-serif text-sm font-bold text-[#e6e7eb]">T</span>
           <input
             v-model="turnNumInput"
             type="number"
             min="1"
             max="999"
-            class="w-16 rounded-lg border border-[#0a84ff] bg-[#161618] px-2 py-0.5 text-sm font-bold text-white outline-none"
+            class="w-15 rounded-md bg-[#272b35] px-2 py-0.5 text-sm font-semibold text-[#e6e7eb] outline-none ring-1 ring-[#7aa2f7]/60"
             @keyup.enter="commitTurnNum"
             @keyup.esc="editingTurnNum = false"
             @blur="commitTurnNum"
@@ -59,7 +59,7 @@ function resetTurnOverride() {
           <button
             v-if="entry.turnOverride != null"
             type="button"
-            class="text-xs text-[#0a84ff] hover:underline cursor-pointer"
+            class="text-xs text-[#7aa2f7] hover:underline cursor-pointer"
             @mousedown.prevent="resetTurnOverride"
           >
             Auto
@@ -69,46 +69,31 @@ function resetTurnOverride() {
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-serif text-sm font-bold transition-colors cursor-pointer"
-          :class="
-            entry.turnOverride != null
-              ? 'border-[#ffd60a]/55 bg-[#ffd60a]/15 text-[#ffd60a]'
-              : 'border-white/[0.12] bg-[#2c2c2e] text-[#f5f5f7] hover:bg-[#3a3a3c]'
-          "
+          class="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-serif text-sm font-bold transition-colors cursor-pointer hover:bg-white/[0.07]"
+          :class="entry.turnOverride != null ? 'text-[#e5d296]' : 'text-[#e6e7eb]'"
           title="Click to override turn number"
           @click="startEditTurnNum"
         >
           <span>T{{ turnNumber }}</span>
-          <span class="i-lucide-pencil text-[11px] text-[#8e8e93]" />
+          <span class="i-lucide-pencil text-[11px] text-[#686c78]" />
         </button>
 
-        <span class="text-[11px] font-medium text-[#8e8e93]">
-          {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'action' : 'actions' }}
-        </span>
+        <span class="mr-1 text-[11px] text-[#686c78]">· {{ entry.phases.length }}</span>
 
-        <button
-          type="button"
-          class="pill-btn border-white/[0.1] bg-[#2c2c2e] py-1 text-[#d1d1d6] hover:(bg-[#3a3a3c] text-white)"
-          @click="axleStore.addPhase(index, 'od')"
-        >
-          <span class="i-lucide-zap text-xs text-[#ff6482]" />
-          <span>+ OD</span>
+        <button type="button" class="ghost-pill" @click="axleStore.addPhase(index, 'od')">
+          <span class="i-lucide-zap text-xs text-[#d88ca4]" />
+          <span>OD</span>
         </button>
-        <button
-          type="button"
-          class="pill-btn border-white/[0.1] bg-[#2c2c2e] py-1 text-[#d1d1d6] hover:(bg-[#3a3a3c] text-white)"
-          @click="axleStore.addPhase(index, 'extra')"
-        >
-          <span class="i-lucide-corner-down-right text-xs text-[#5e5ce6]" />
+        <button type="button" class="ghost-pill" @click="axleStore.addPhase(index, 'extra')">
+          <span class="i-lucide-corner-down-right text-xs text-[#999be6]" />
           <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
         </button>
       </div>
 
-      <!-- Turn actions -->
       <div class="flex items-center gap-0.5">
         <button
           type="button"
-          class="icon-btn h-8 w-8"
+          class="icon-btn h-7.5 w-7.5"
           title="Move Up"
           :disabled="index === 0"
           @click="axleStore.moveEntry(index, -1)"
@@ -117,7 +102,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn h-8 w-8"
+          class="icon-btn h-7.5 w-7.5"
           title="Move Down"
           :disabled="index === total - 1"
           @click="axleStore.moveEntry(index, 1)"
@@ -126,7 +111,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn h-8 w-8"
+          class="icon-btn h-7.5 w-7.5"
           title="Insert Turn Below"
           @click="axleStore.insertTurnAfter(index, { copyPreviousFront: true })"
         >
@@ -134,7 +119,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn h-8 w-8"
+          class="icon-btn h-7.5 w-7.5"
           title="Duplicate Turn"
           @click="axleStore.duplicateEntry(index)"
         >
@@ -142,7 +127,7 @@ function resetTurnOverride() {
         </button>
         <button
           type="button"
-          class="icon-btn h-8 w-8 hover:text-[#ff453a]"
+          class="icon-btn h-7.5 w-7.5 hover:text-[#e07a7a]"
           title="Delete Turn"
           @click="axleStore.removeEntry(index)"
         >
@@ -151,8 +136,8 @@ function resetTurnOverride() {
       </div>
     </div>
 
-    <!-- Separated Phase Cards -->
-    <div class="flex flex-col gap-2.5 p-3 sm:p-3.5">
+    <!-- Flat Horizontal Phase Rows (separated by subtle 1px hairlines, NO inner cards!) -->
+    <div class="divide-y divide-white/[0.05]">
       <TurnPhaseRow
         v-for="(phase, pIdx) in entry.phases"
         :key="phase.id"

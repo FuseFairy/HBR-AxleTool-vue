@@ -146,31 +146,31 @@ function toggleSupportCrucial() {
 
 <template>
   <BaseModal :title="`Team ${teamId} · Slot ${slotIdx + 1}`" max-width="max-w-3xl" @close="emit('close')">
-    <div class="flex flex-col gap-4 p-4 sm:p-5">
+    <div class="flex flex-col gap-5 p-4 sm:p-5">
       <!-- Selected Character Summary -->
       <div
         v-if="styleInfo && charInfo"
-        class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.1] bg-[#1c1c1e] p-3"
+        class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#21242c] p-3"
       >
         <div class="flex min-w-0 items-center gap-3">
           <img
             :src="getAssetUrl(styleInfo.imgPath)"
             :alt="getLocalizedName(styleInfo.names, lang)"
-            class="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-white/15"
+            class="h-13 w-13 shrink-0 rounded-full object-cover"
           />
           <div class="min-w-0">
-            <div class="text-xs text-[#a1a1a6]">
+            <div class="text-xs text-[#878b96]">
               {{ styleInfo.squad }} · {{ getLocalizedName(charInfo.names, lang) }}
             </div>
-            <div class="truncate text-sm font-semibold text-[#f5f5f7] sm:text-base">
+            <div class="truncate text-sm font-semibold text-[#e6e7eb] sm:text-base">
               {{ getLocalizedName(styleInfo.names, lang) }}
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <button
             type="button"
-            class="pill-btn border-white/[0.12] bg-[#2c2c2e] text-[#f5f5f7] hover:bg-[#3a3a3c]"
+            class="ghost-pill bg-[#2a2e39] text-[#d5d7de] hover:bg-[#323745]"
             @click="showMainPicker = !showMainPicker"
           >
             <span class="i-lucide-repeat-2 text-sm" />
@@ -178,7 +178,7 @@ function toggleSupportCrucial() {
           </button>
           <button
             type="button"
-            class="pill-btn border-[#ff453a]/35 bg-[#ff453a]/12 text-[#ff6961] hover:bg-[#ff453a]/22"
+            class="ghost-pill text-[#e07a7a] hover:bg-[#e07a7a]/14"
             @click="handleClearMainSlot"
           >
             <span class="i-lucide-trash-2 text-sm" />
@@ -187,25 +187,24 @@ function toggleSupportCrucial() {
         </div>
       </div>
 
-      <!-- Visual Quick Picker -->
       <div v-if="showMainPicker || !styleInfo">
         <StyleQuickPicker :model-value="slot.styleId" @select="handleSelectMainStyle" />
       </div>
 
-      <!-- Character Settings (Apple Grouped Sections) -->
-      <template v-if="styleInfo">
-        <section class="rounded-2xl border border-white/[0.08] bg-[#1c1c1e] p-3.5">
+      <!-- Flat Hairline-Separated Attribute Sections (zero heavy nested boxes) -->
+      <div v-if="styleInfo" class="flex flex-col divide-y divide-white/[0.06]">
+        <section class="pb-4">
           <div class="mb-2.5 flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#8e8e93]">
+            <span class="text-xs font-medium uppercase tracking-wider text-[#878b96]">
               Rank &amp; Flower
             </span>
             <button
               type="button"
-              class="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer"
+              class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
               :class="
                 slot.flower
-                  ? 'border-[#ff6482]/60 bg-[#ff6482]/16 text-[#ff8da3]'
-                  : 'border-white/[0.08] bg-[#2c2c2e] text-[#a1a1a6] hover:text-white'
+                  ? 'bg-[#d88ca4]/18 text-[#e8b4c4]'
+                  : 'bg-[#23262f] text-[#878b96] hover:text-[#e6e7eb]'
               "
               @click="toggleFlower"
             >
@@ -218,11 +217,11 @@ function toggleSupportCrucial() {
               v-for="r in RANK_OPTIONS"
               :key="r"
               type="button"
-              class="h-8 w-8 rounded-lg border text-xs font-semibold transition-all cursor-pointer"
+              class="h-8 w-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               :class="
                 slot.rank === r
-                  ? 'border-[#0a84ff] bg-[#0a84ff] text-white'
-                  : 'border-white/[0.08] bg-[#2c2c2e] text-[#d1d1d6] hover:bg-[#3a3a3c]'
+                  ? 'bg-[#7aa2f7] text-[#121317]'
+                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
               "
               @click="setRank(r)"
             >
@@ -231,41 +230,39 @@ function toggleSupportCrucial() {
           </div>
         </section>
 
-        <section class="rounded-2xl border border-white/[0.08] bg-[#1c1c1e] p-3.5">
-          <div class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#8e8e93]">Earring</div>
+        <section class="py-4">
+          <div class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">Earring</div>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <button
               v-for="ear in EARRINGS"
               :key="ear.id"
               type="button"
-              class="flex items-center gap-2 rounded-xl border p-2 text-left text-xs transition-all cursor-pointer"
+              class="flex items-center gap-2 rounded-lg p-2 text-left text-xs transition-colors cursor-pointer"
               :class="
                 slot.earring === ear.id
-                  ? 'border-[#ffd60a]/65 bg-[#ffd60a]/14 text-[#ffe24d]'
-                  : 'border-white/[0.06] bg-[#2c2c2e]/75 text-[#d1d1d6] hover:bg-[#3a3a3c]'
+                  ? 'bg-[#dcc477]/16 text-[#ebdca8]'
+                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
               "
               @click="toggleEarring(ear.id)"
             >
-              <img :src="getAssetUrl(ear.icon)" :alt="ear.id" class="h-6.5 w-6.5 shrink-0 object-contain" />
+              <img :src="getAssetUrl(ear.icon)" :alt="ear.id" class="h-6 w-6 shrink-0 object-contain" />
               <span class="truncate">{{ getLocalizedName(ear.names, lang) }}</span>
             </button>
           </div>
         </section>
 
-        <section class="rounded-2xl border border-white/[0.08] bg-[#1c1c1e] p-3.5">
-          <div class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#8e8e93]">
-            Passive Skill
-          </div>
+        <section class="py-4">
+          <div class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">Passive Skill</div>
           <div class="flex flex-wrap gap-1.5">
             <button
               v-for="p in styleInfo.passives"
               :key="p.id"
               type="button"
-              class="rounded-full border px-3 py-1 text-xs font-medium transition-all cursor-pointer"
+              class="rounded-lg px-3 py-1 text-xs font-medium transition-colors cursor-pointer"
               :class="
                 slot.passives.includes(p.id)
-                  ? 'border-[#0a84ff]/70 bg-[#0a84ff]/20 text-[#5eaeff]'
-                  : 'border-white/[0.08] bg-[#2c2c2e] text-[#d1d1d6] hover:bg-[#3a3a3c]'
+                  ? 'bg-[#7aa2f7]/20 text-[#9bb9fa]'
+                  : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
               "
               @click="togglePassive(p.id)"
             >
@@ -274,9 +271,9 @@ function toggleSupportCrucial() {
           </div>
         </section>
 
-        <section class="grid gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1c1e] p-3.5 sm:grid-cols-2">
+        <section class="grid gap-4 py-4 sm:grid-cols-2">
           <div>
-            <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#8e8e93]">
+            <div class="mb-2 text-xs font-medium uppercase tracking-wider text-[#878b96]">
               Spiritual Rupture
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -284,11 +281,11 @@ function toggleSupportCrucial() {
                 v-for="lv in SPIRITUAL_OPTIONS"
                 :key="lv"
                 type="button"
-                class="h-8 rounded-lg border px-2.5 text-xs font-semibold transition-all cursor-pointer"
+                class="h-8 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer"
                 :class="
                   slot.spiritual === lv
-                    ? 'border-[#64d2ff]/70 bg-[#64d2ff]/20 text-[#64d2ff]'
-                    : 'border-white/[0.08] bg-[#2c2c2e] text-[#d1d1d6] hover:bg-[#3a3a3c]'
+                    ? 'bg-[#7cc5c9]/22 text-[#98d4d8]'
+                    : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
                 "
                 @click="toggleSpiritual(lv)"
               >
@@ -299,13 +296,13 @@ function toggleSupportCrucial() {
 
           <div>
             <div class="mb-2 flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[#8e8e93]">
-                Reincarnation · <strong class="text-[#f5f5f7]">{{ slot.reincarnation ?? '-' }}</strong>
+              <span class="text-xs font-medium uppercase tracking-wider text-[#878b96]">
+                Reincarnation · <strong class="text-[#e6e7eb]">{{ slot.reincarnation ?? '-' }}</strong>
               </span>
               <button
                 v-if="slot.reincarnation"
                 type="button"
-                class="text-xs text-[#0a84ff] hover:underline cursor-pointer"
+                class="text-xs text-[#7aa2f7] hover:underline cursor-pointer"
                 @click="setReincarnation(0)"
               >
                 Clear
@@ -317,10 +314,10 @@ function toggleSupportCrucial() {
               max="20"
               step="1"
               :value="slot.reincarnation ?? 0"
-              class="w-full accent-[#0a84ff] cursor-pointer"
+              class="w-full accent-[#7aa2f7] cursor-pointer"
               @input="setReincarnation($event.target.value)"
             />
-            <div class="mt-0.5 flex justify-between text-[10px] text-[#6e6e73]">
+            <div class="mt-0.5 flex justify-between text-[10px] text-[#686c78]">
               <span>None</span>
               <span>10</span>
               <span>20</span>
@@ -329,25 +326,25 @@ function toggleSupportCrucial() {
         </section>
 
         <!-- Resonance -->
-        <section class="rounded-2xl border border-[#64d2ff]/25 bg-[#1c1c1e] p-3.5">
+        <section class="pt-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="flex items-center gap-2 text-sm font-semibold text-[#64d2ff] cursor-pointer">
+            <label class="flex items-center gap-2 text-sm font-medium text-[#7cc5c9] cursor-pointer">
               <input
                 type="checkbox"
                 :checked="hasResonance"
-                class="h-4 w-4 accent-[#64d2ff] cursor-pointer"
+                class="h-4 w-4 accent-[#7cc5c9] cursor-pointer"
                 @change="toggleResonance"
               />
               <span>Resonance</span>
             </label>
             <label
               v-if="hasResonance"
-              class="flex items-center gap-1.5 text-xs font-semibold text-[#ff6482] cursor-pointer"
+              class="flex items-center gap-1.5 text-xs font-medium text-[#e4a6b9] cursor-pointer"
             >
               <input
                 type="checkbox"
                 :checked="slot.support?.crucial"
-                class="h-4 w-4 accent-[#ff6482] cursor-pointer"
+                class="h-4 w-4 accent-[#d88ca4] cursor-pointer"
                 @change="toggleSupportCrucial"
               />
               <span>Crucial</span>
@@ -357,27 +354,27 @@ function toggleSupportCrucial() {
           <div v-if="hasResonance" class="mt-3 flex flex-col gap-3">
             <div
               v-if="supportInfo && supportChar"
-              class="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#2c2c2e]/70 p-2.5"
+              class="flex items-center justify-between gap-2 rounded-xl bg-[#21242c] p-2.5"
             >
               <div class="flex min-w-0 items-center gap-2.5">
                 <img
                   :src="getAssetUrl(supportInfo.imgPath)"
                   :alt="getLocalizedName(supportInfo.names, lang)"
-                  class="h-11 w-11 shrink-0 rounded-full object-cover"
-                  :class="slot.support?.crucial ? 'ring-2 ring-[#ff6482]' : 'ring-1 ring-[#64d2ff]/50'"
+                  class="h-10.5 w-10.5 shrink-0 rounded-full object-cover"
+                  :class="slot.support?.crucial ? 'ring-2 ring-[#d88ca4]' : ''"
                 />
                 <div class="min-w-0">
-                  <div class="text-[11px] text-[#a1a1a6]">
+                  <div class="text-[11px] text-[#878b96]">
                     {{ supportInfo.squad }} · {{ getLocalizedName(supportChar.names, lang) }}
                   </div>
-                  <div class="truncate text-xs font-semibold text-[#f5f5f7]">
+                  <div class="truncate text-xs font-medium text-[#e6e7eb]">
                     {{ getLocalizedName(supportInfo.names, lang) }}
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                class="pill-btn border-white/[0.12] bg-[#3a3a3c] text-[#f5f5f7] hover:bg-[#48484a]"
+                class="ghost-pill bg-[#2a2e39] text-[#d5d7de] hover:bg-[#323745]"
                 @click="showSupportPicker = !showSupportPicker"
               >
                 {{ showSupportPicker ? 'Hide' : 'Change' }}
@@ -392,17 +389,17 @@ function toggleSupportCrucial() {
             />
 
             <div v-if="supportInfo">
-              <div class="mb-1.5 text-xs text-[#a1a1a6]">Support Rank</div>
+              <div class="mb-1.5 text-xs text-[#878b96]">Support Rank</div>
               <div class="flex flex-wrap gap-1.5">
                 <button
                   v-for="r in RANK_OPTIONS"
                   :key="r"
                   type="button"
-                  class="h-7 w-7 rounded-lg border text-xs font-semibold transition-all cursor-pointer"
+                  class="h-7 w-7 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                   :class="
                     slot.support?.rank === r
-                      ? 'border-[#64d2ff] bg-[#64d2ff]/25 text-white'
-                      : 'border-white/[0.08] bg-[#2c2c2e] text-[#d1d1d6] hover:bg-[#3a3a3c]'
+                      ? 'bg-[#7cc5c9] text-[#121317]'
+                      : 'bg-[#23262f] text-[#c8cbd4] hover:bg-[#2c303b]'
                   "
                   @click="setSupportRank(r)"
                 >
@@ -412,7 +409,7 @@ function toggleSupportCrucial() {
             </div>
           </div>
         </section>
-      </template>
+      </div>
     </div>
   </BaseModal>
 </template>

@@ -17,37 +17,14 @@ export default defineConfig({
       serif: "'Gugi', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif",
       xiaolai: "'Xiaolai', 'Noto Sans TC', sans-serif",
     },
-    colors: {
-      apple: {
-        canvas: '#000000',
-        surface: '#161618',
-        grouped: '#1c1c1e',
-        elevated: '#2c2c2e',
-        fill: '#3a3a3c',
-        label: '#f5f5f7',
-        secondary: '#a1a1a6',
-        tertiary: '#6e6e73',
-        blue: '#0a84ff',
-        indigo: '#5e5ce6',
-        purple: '#bf5af2',
-        pink: '#ff6482',
-        green: '#30d158',
-        teal: '#64d2ff',
-        yellow: '#ffd60a',
-        orange: '#ff9f0a',
-        red: '#ff453a',
-      },
-    },
   },
   shortcuts: {
     'icon-btn':
-      'inline-flex items-center justify-center w-9 h-9 rounded-full border-0 bg-transparent text-[#d1d1d6] cursor-pointer transition-colors duration-150 hover:(bg-white/10 text-white) active:scale-95 disabled:(opacity-35 cursor-not-allowed hover:bg-transparent)',
-    'apple-card':
-      'rounded-2xl bg-[#161618]/88 border border-white/[0.08] backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.35)]',
-    'apple-subcard': 'rounded-xl bg-[#1c1c1e]/95 border border-white/[0.07]',
+      'inline-flex items-center justify-center w-8.5 h-8.5 rounded-lg border-0 bg-transparent text-[#9a9da8] cursor-pointer transition-colors duration-150 hover:(bg-white/[0.07] text-[#e6e7eb]) disabled:(opacity-30 cursor-not-allowed hover:bg-transparent)',
+    'surface-card': 'rounded-2xl bg-[#1a1c22]/92 border border-white/[0.06] backdrop-blur-md',
     'input-dark':
-      'w-full rounded-xl bg-[#1c1c1e] border border-white/[0.1] px-3 py-2 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none transition-colors focus:(border-[#0a84ff] bg-[#242426])',
-    'pill-btn':
-      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:(opacity-35 cursor-not-allowed)',
+      'w-full rounded-lg bg-[#23262f] border border-transparent px-3 py-2 text-sm text-[#e6e7eb] placeholder-[#686c78] outline-none transition-colors focus:(border-[#7aa2f7]/60 bg-[#272b35])',
+    'ghost-pill':
+      'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#9a9da8] bg-transparent border-0 transition-colors duration-150 cursor-pointer hover:(bg-white/[0.07] text-[#e6e7eb]) disabled:(opacity-35 cursor-not-allowed)',
   },
 })

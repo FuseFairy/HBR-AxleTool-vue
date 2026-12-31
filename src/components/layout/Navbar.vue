@@ -52,7 +52,7 @@ function openExternal(url) {
 <template>
   <LoadingOverlay :visible="isUploading" text="Loading image..." />
   <header
-    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/[0.08] bg-[#161618]/80 px-3 backdrop-blur-xl saturate-150 sm:px-5"
+    class="fixed inset-x-0 top-0 z-[1001] flex h-12 items-center justify-between border-b border-white/[0.06] bg-[#16181e]/88 px-3 backdrop-blur-md sm:px-5"
   >
     <div class="flex items-center gap-1">
       <button
@@ -86,14 +86,14 @@ function openExternal(url) {
       />
     </div>
 
-    <h1 class="hidden font-serif text-base font-semibold tracking-wide text-[#f5f5f7] md:block">
+    <h1 class="hidden font-serif text-base font-medium tracking-wide text-[#d5d7de] md:block">
       HBR Axle Tool
     </h1>
 
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1">
       <button
         type="button"
-        class="pill-btn border-transparent bg-[#0a84ff] px-3.5 text-white shadow-sm hover:bg-[#3399ff]"
+        class="mr-1 inline-flex items-center gap-1.5 rounded-lg bg-[#7aa2f7] px-3 py-1.5 text-xs font-semibold text-[#121317] transition-colors cursor-pointer hover:bg-[#93b4f9]"
         title="Preview & Export Table"
         @click="activeModal = 'preview'"
       >
@@ -101,7 +101,7 @@ function openExternal(url) {
         <span class="hidden sm:inline">Preview</span>
       </button>
       <button type="button" class="icon-btn" title="Docs" aria-label="Docs" @click="openExternal(DOCS_URL)">
-        <span class="i-lucide-book-open text-[18px]" />
+        <span class="i-lucide-book-open text-[17px]" />
       </button>
       <button
         type="button"
@@ -110,7 +110,7 @@ function openExternal(url) {
         aria-label="Settings"
         @click="activeModal = 'settings'"
       >
-        <span class="i-lucide-settings text-[18px]" />
+        <span class="i-lucide-settings text-[17px]" />
       </button>
       <button
         type="button"
@@ -119,7 +119,7 @@ function openExternal(url) {
         aria-label="Report Bug"
         @click="openExternal(BUG_REPORT_URL)"
       >
-        <span class="i-lucide-bug text-[18px]" />
+        <span class="i-lucide-bug text-[17px]" />
       </button>
     </div>
   </header>

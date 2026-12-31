@@ -66,10 +66,9 @@ function pickStyle(styleId) {
 
 <template>
   <div class="flex flex-col gap-3">
-    <!-- Search bar -->
     <div class="relative">
       <span
-        class="i-lucide-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#6e6e73]"
+        class="i-lucide-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#686c78]"
       />
       <input
         v-model="searchQuery"
@@ -80,7 +79,7 @@ function pickStyle(styleId) {
       <button
         v-if="searchQuery"
         type="button"
-        class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8e8e93] hover:text-white cursor-pointer"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#878b96] hover:text-white cursor-pointer"
         aria-label="Clear search"
         @click="searchQuery = ''"
       >
@@ -88,17 +87,17 @@ function pickStyle(styleId) {
       </button>
     </div>
 
-    <!-- Squad selector strip -->
-    <div class="flex gap-1.5 overflow-x-auto pb-1">
+    <!-- Squad strip -->
+    <div class="flex gap-1 overflow-x-auto pb-1">
       <button
         v-for="sq in SQUADS"
         :key="sq.id"
         type="button"
-        class="flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer"
+        class="flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
         :class="
           !isSearching && activeSquad === sq.id
-            ? 'border-[#0a84ff]/70 bg-[#0a84ff]/18 text-white'
-            : 'border-white/[0.08] bg-[#1c1c1e] text-[#a1a1a6] hover:(bg-[#2c2c2e] text-white)'
+            ? 'bg-[#7aa2f7]/18 text-[#e6e7eb]'
+            : 'text-[#878b96] hover:(bg-white/[0.06] text-[#d5d7de])'
         "
         @click="pickSquad(sq.id)"
       >
@@ -107,7 +106,7 @@ function pickStyle(styleId) {
       </button>
     </div>
 
-    <!-- Character portrait grid -->
+    <!-- Character avatars -->
     <div
       v-if="filteredCharacters.length"
       class="grid gap-1.5"
@@ -117,11 +116,11 @@ function pickStyle(styleId) {
         v-for="ch in filteredCharacters"
         :key="ch.id"
         type="button"
-        class="flex flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-all cursor-pointer"
+        class="flex flex-col items-center gap-1 rounded-xl p-1.5 text-center transition-colors cursor-pointer"
         :class="
           activeCharacter?.id === ch.id
-            ? 'border-[#0a84ff]/70 bg-[#0a84ff]/14 text-white'
-            : 'border-white/[0.06] bg-[#1c1c1e]/75 text-[#a1a1a6] hover:(border-white/18 bg-[#2c2c2e] text-white)'
+            ? 'bg-[#7aa2f7]/16 text-[#e6e7eb]'
+            : 'text-[#9a9da8] hover:(bg-white/[0.05] text-[#e6e7eb])'
         "
         @click="pickCharacter(ch.id)"
       >
@@ -136,33 +135,34 @@ function pickStyle(styleId) {
         </span>
       </button>
     </div>
-    <p v-else class="py-4 text-center text-sm text-[#6e6e73]">No matching characters.</p>
+    <p v-else class="py-4 text-center text-sm text-[#686c78]">No matching characters.</p>
 
     <!-- Styles of selected character -->
-    <div v-if="activeCharacter" class="rounded-2xl border border-white/[0.08] bg-[#1c1c1e] p-3">
-      <div class="mb-2.5 flex items-center justify-between text-xs">
-        <span class="font-semibold text-[#f5f5f7]">
+    <div v-if="activeCharacter" class="rounded-xl bg-[#21242c] p-3">
+      <div class="mb-2 flex items-center justify-between text-xs">
+        <span class="font-medium text-[#e6e7eb]">
           {{ getLocalizedName(activeCharacter.names, lang) }}
         </span>
-        <span class="text-[#8e8e93]">{{ activeCharacter.styles.length }} Styles</span>
+        <span class="text-[#686c78]">{{ activeCharacter.styles.length }} Styles</span>
       </div>
-      <div class="grid gap-2" :class="compact ? 'grid-cols-3 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-4'">
+      <div
+        class="grid gap-1.5"
+        :class="compact ? 'grid-cols-3 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-4'"
+      >
         <button
           v-for="st in activeCharacter.styles"
           :key="st.id"
           type="button"
-          class="group flex items-center gap-2 rounded-xl border p-1.5 text-left transition-all cursor-pointer"
+          class="flex items-center gap-2 rounded-lg p-1.5 text-left transition-colors cursor-pointer"
           :class="
-            modelValue === st.id
-              ? 'border-[#0a84ff] bg-[#0a84ff]/18 text-white'
-              : 'border-white/[0.06] bg-[#2c2c2e]/70 text-[#e5e5ea] hover:(border-white/20 bg-[#3a3a3c])'
+            modelValue === st.id ? 'bg-[#7aa2f7]/20 text-[#e6e7eb]' : 'text-[#c8cbd4] hover:bg-white/[0.06]'
           "
           @click="pickStyle(st.id)"
         >
           <img
             :src="getAssetUrl(st.imgPath)"
             :alt="getLocalizedName(st.names, lang)"
-            class="h-10.5 w-10.5 shrink-0 rounded-[10px] object-cover"
+            class="h-10 w-10 shrink-0 rounded-full object-cover"
             loading="lazy"
           />
           <span class="line-clamp-2 text-xs leading-snug">

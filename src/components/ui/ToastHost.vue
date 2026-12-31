@@ -4,9 +4,9 @@ import { useToast } from '@/composables/useToast'
 const { toasts, dismiss } = useToast()
 
 const typeIcons = {
-  success: 'i-lucide-check-circle-2 text-[#30d158]',
-  error: 'i-lucide-alert-circle text-[#ff453a]',
-  info: 'i-lucide-info text-[#0a84ff]',
+  success: 'i-lucide-check-circle-2 text-[#7bc49e]',
+  error: 'i-lucide-alert-circle text-[#e07a7a]',
+  info: 'i-lucide-info text-[#7aa2f7]',
 }
 </script>
 
@@ -21,7 +21,7 @@ const typeIcons = {
         <div
           v-for="item in toasts"
           :key="item.id"
-          class="pointer-events-auto flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#1c1c1e]/92 px-4 py-2 text-sm text-[#f5f5f7] shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl cursor-pointer"
+          class="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#21242c]/95 px-4 py-2.5 text-sm text-[#e6e7eb] shadow-xl backdrop-blur-md cursor-pointer"
           @click="dismiss(item.id)"
         >
           <span :class="typeIcons[item.type] || typeIcons.info" class="shrink-0 text-base" />

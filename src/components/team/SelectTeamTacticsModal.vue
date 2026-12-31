@@ -33,7 +33,7 @@ function clearTactics() {
   <BaseModal title="Tactics" max-width="max-w-xl" @close="emit('close')">
     <div class="flex flex-col gap-5 p-4 sm:p-5">
       <section>
-        <h3 class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">
+        <h3 class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">
           {{ getLocalizedName(GAME_LABELS.transcendence, lang) }}
         </h3>
         <div class="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -41,16 +41,16 @@ function clearTactics() {
             v-for="item in TEAM_TACTICS.transcendence"
             :key="item.value"
             type="button"
-            class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-all cursor-pointer"
+            class="flex flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-center transition-colors cursor-pointer"
             :class="
               currentTactics === item.value
-                ? 'border-[#bf5af2] bg-[#bf5af2]/18'
-                : 'border-white/[0.08] bg-[#1c1c1e] hover:(border-white/20 bg-[#2c2c2e])'
+                ? 'bg-[#b392d6]/18 text-[#e6e7eb] ring-1 ring-[#b392d6]/60'
+                : 'bg-[#21242c] text-[#c8cbd4] hover:bg-[#282c36]'
             "
             @click="selectTactics(item.value)"
           >
-            <img :src="getAssetUrl(item.icon)" :alt="item.value" class="h-9 w-9 object-contain" />
-            <span class="text-xs font-medium leading-tight text-[#f5f5f7]">
+            <img :src="getAssetUrl(item.icon)" :alt="item.value" class="h-8.5 w-8.5 object-contain" />
+            <span class="text-xs leading-tight">
               {{ getLocalizedName(item.names, lang) }}
             </span>
           </button>
@@ -58,7 +58,7 @@ function clearTactics() {
       </section>
 
       <section>
-        <h3 class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">
+        <h3 class="mb-2.5 text-xs font-medium uppercase tracking-wider text-[#878b96]">
           {{ getLocalizedName(GAME_LABELS.synchroTactics, lang) }}
         </h3>
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -66,22 +66,22 @@ function clearTactics() {
             v-for="item in TEAM_TACTICS.synchro"
             :key="item.value"
             type="button"
-            class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-all cursor-pointer"
+            class="flex flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-center transition-colors cursor-pointer"
             :class="[
               currentTactics === item.value
-                ? 'border-[#30d158] bg-[#30d158]/16'
-                : 'border-white/[0.08] bg-[#1c1c1e] hover:(border-white/20 bg-[#2c2c2e])',
+                ? 'bg-[#7bc49e]/18 text-[#e6e7eb] ring-1 ring-[#7bc49e]/60'
+                : 'bg-[#21242c] text-[#c8cbd4] hover:bg-[#282c36]',
               item.implemented === false && currentTactics !== item.value
                 ? 'opacity-60 hover:opacity-100'
                 : '',
             ]"
             @click="selectTactics(item.value)"
           >
-            <img :src="getAssetUrl(item.icon)" :alt="item.squad" class="h-10 w-10 object-contain" />
-            <span class="text-xs font-semibold text-[#f5f5f7]">{{ item.squad }}</span>
+            <img :src="getAssetUrl(item.icon)" :alt="item.squad" class="h-9.5 w-9.5 object-contain" />
+            <span class="text-xs font-medium">{{ item.squad }}</span>
             <span
               v-if="item.implemented === false"
-              class="rounded-full bg-[#ffd60a]/15 px-2 py-0.5 text-[10px] leading-none text-[#ffd60a]"
+              class="rounded bg-[#dcc477]/14 px-1.5 py-0.5 text-[10px] leading-none text-[#e5d296]"
             >
               {{ getLocalizedName(GAME_LABELS.unimplemented, lang) }}
             </span>
@@ -92,11 +92,7 @@ function clearTactics() {
 
     <template v-if="currentTactics" #footer>
       <div class="flex justify-end">
-        <button
-          type="button"
-          class="pill-btn border-[#ff453a]/35 bg-[#ff453a]/12 text-[#ff6961] hover:bg-[#ff453a]/22"
-          @click="clearTactics"
-        >
+        <button type="button" class="ghost-pill text-[#e07a7a] hover:bg-[#e07a7a]/14" @click="clearTactics">
           Reset Tactics
         </button>
       </div>

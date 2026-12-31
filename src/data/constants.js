@@ -103,37 +103,37 @@ export const OD_OPTIONS = [
   'OD5/Bonus3',
 ]
 
-// Apple HIG Dark Mode System Colors used as crisp accent bars & capsule badges (never muddy solid fills)
+// Desaturated, low-glare pastel semantic accents (prevents eye fatigue & halation on dark surfaces)
 export const OD_STYLES = {
   OD1: {
-    color: '#ff6482',
-    bar: 'bg-[#ff6482]',
-    badge: 'bg-[#ff6482]/16 text-[#ff8da3] border-[#ff6482]/40',
-    tint: 'rgba(255, 100, 130, 0.055)',
+    bar: 'bg-[#d88ca4]',
+    text: 'text-[#e4a6b9]',
+    activeBg: 'bg-[#d88ca4]/14 text-[#e8b4c4]',
+    rowTint: 'rgba(216, 140, 164, 0.05)',
   },
   OD2: {
-    color: '#30d158',
-    bar: 'bg-[#30d158]',
-    badge: 'bg-[#30d158]/16 text-[#5ee07e] border-[#30d158]/40',
-    tint: 'rgba(48, 209, 88, 0.055)',
+    bar: 'bg-[#7bc49e]',
+    text: 'text-[#96d4b3]',
+    activeBg: 'bg-[#7bc49e]/14 text-[#a3dbc0]',
+    rowTint: 'rgba(123, 196, 158, 0.05)',
   },
   OD3: {
-    color: '#ffd60a',
-    bar: 'bg-[#ffd60a]',
-    badge: 'bg-[#ffd60a]/16 text-[#ffe24d] border-[#ffd60a]/40',
-    tint: 'rgba(255, 214, 10, 0.055)',
+    bar: 'bg-[#d9c177]',
+    text: 'text-[#e5d296]',
+    activeBg: 'bg-[#d9c177]/14 text-[#ebdca8]',
+    rowTint: 'rgba(217, 193, 119, 0.05)',
   },
   OD4: {
-    color: '#0a84ff',
-    bar: 'bg-[#0a84ff]',
-    badge: 'bg-[#0a84ff]/18 text-[#5eaeff] border-[#0a84ff]/45',
-    tint: 'rgba(10, 132, 255, 0.06)',
+    bar: 'bg-[#7aa8dc]',
+    text: 'text-[#9bc0ea]',
+    activeBg: 'bg-[#7aa8dc]/14 text-[#adcdf0]',
+    rowTint: 'rgba(122, 168, 220, 0.055)',
   },
   OD5: {
-    color: '#bf5af2',
-    bar: 'bg-[#bf5af2]',
-    badge: 'bg-[#bf5af2]/18 text-[#d896ff] border-[#bf5af2]/45',
-    tint: 'rgba(191, 90, 242, 0.06)',
+    bar: 'bg-[#b392d6]',
+    text: 'text-[#c9b0e6]',
+    activeBg: 'bg-[#b392d6]/14 text-[#d5c1ed]',
+    rowTint: 'rgba(179, 146, 214, 0.055)',
   },
 }
 

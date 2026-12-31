@@ -4,14 +4,14 @@
 
 html {
   color-scheme: dark;
-  background-color: #000;
+  background-color: #121317;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: #000;
-  color: #f5f5f7;
+  background-color: #121317;
+  color: #e6e7eb;
   font-family:
     'LXGW WenKai Mono TC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', sans-serif;
   user-select: none;
@@ -27,10 +27,9 @@ img {
   -webkit-user-drag: none;
 }
 
-/* Apple-style minimal scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -43,18 +42,17 @@ img {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* Smooth spring-like Apple transitions */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: opacity 0.18s ease;
 }
 
 .fade-enter-from,
@@ -64,14 +62,14 @@ img {
 
 .modal-enter-active,
 .modal-leave-active {
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
 .modal-enter-active .modal-panel,
 .modal-leave-active .modal-panel {
   transition:
-    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.22s ease;
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
 
 .modal-enter-from,
@@ -82,5 +80,5 @@ img {
 .modal-enter-from .modal-panel,
 .modal-leave-to .modal-panel {
   opacity: 0;
-  transform: scale(0.96) translateY(14px);
+  transform: translateY(10px) scale(0.98);
 }
