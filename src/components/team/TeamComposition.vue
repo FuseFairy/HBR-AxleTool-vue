@@ -1,9 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue'
-import CharPortrait from '@/components/team/CharPortrait.vue'
 import SelectCharModal from '@/components/team/SelectCharModal.vue'
 import SelectTeamTacticsModal from '@/components/team/SelectTeamTacticsModal.vue'
 import { GAME_LABELS, SLOT_INDICES, TACTICS_RING_STYLES, TEAM_IDS, getLocalizedName } from '@/data/constants'
+import { getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
 import { useTeamStore } from '@/stores/team'
 import { useUiStore } from '@/stores/ui'
@@ -22,8 +22,17 @@ const activeTeamId = computed({
   },
 })
 
-const activeSlots = computed(() => teamStore.ensureTeam(activeTeamId.value).slots)
+const activeStyles = computed(() =>
+  teamStore.ensureTeam(activeTeamId.value).slots.map((s) => (s.styleId ? getStyle(s.styleId) : null)),
+)
 const tacticsInfo = computed(() => teamStore.getTacticsInfo(activeTeamId.value))
+const populatedTeams = computed(() => {
+  const set = new Set()
+  for (const tid of TEAM_IDS) {
+    if (teamStore.teams[tid]?.slots.some((s) => s.styleId !== null)) set.add(tid)
+  }
+  return set
+})
 
 const editingSlotIdx = ref(null)
 const isTacticsModalOpen = ref(false)
@@ -40,14 +49,11 @@ function openSlot(idx) {
   editingSlotIdx.value = idx
 }
 
-function teamHasMember(teamId) {
-  return teamStore.teams[teamId]?.slots.some((s) => s.styleId !== null)
-}
-
 function getTacticsRingClass(info) {
   if (!info) return 'border-white/15'
-  if (info.type === 'synchro') return TACTICS_RING_STYLES.synchro
-  return TACTICS_RING_STYLES[info.element] || 'border-purple-400/70'
+  return info.type === 'synchro'
+    ? TACTICS_RING_STYLES.synchro
+    : TACTICS_RING_STYLES[info.element] || 'border-purple-400/70'
 }
 </script>
 
@@ -59,7 +65,7 @@ function getTacticsRingClass(info) {
         v-for="tid in TEAM_IDS"
         :key="tid"
         type="button"
-        class="flex h-11 items-center justify-center gap-2 border-b-2 text-sm font-semibold transition-colors cursor-pointer"
+        class="flex h-11 items-center justify-center gap-2 border-b-2 text-sm font-semibold transition-colors duration-150 cursor-pointer"
         :class="
           activeTeamId === tid
             ? 'border-rose-400 bg-white/3 text-white'
@@ -69,8 +75,8 @@ function getTacticsRingClass(info) {
       >
         <span>Team {{ tid }}</span>
         <span
-          v-if="teamHasMember(tid)"
-          class="h-1.5 w-1.5 rounded-full"
+          v-if="populatedTeams.has(tid)"
+          class="h-1.5 w-1.5 rounded-full transition-colors duration-150"
           :class="activeTeamId === tid ? 'bg-rose-400' : 'bg-zinc-600'"
         />
       </button>
@@ -81,7 +87,7 @@ function getTacticsRingClass(info) {
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors cursor-pointer hover:border-white/20 hover:bg-[#242838]"
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors duration-150 cursor-pointer hover:border-white/20 hover:bg-[#242838]"
           @click="isTacticsModalOpen = true"
         >
           <span
@@ -109,7 +115,7 @@ function getTacticsRingClass(info) {
         </button>
       </div>
 
-      <!-- 6 Character Slots -->
+      <!-- 6 Character Slots (Clean Portraits Only) -->
       <div class="mt-5 grid grid-cols-3 justify-items-center gap-4 sm:grid-cols-6">
         <div
           v-for="idx in SLOT_INDICES"
@@ -117,10 +123,10 @@ function getTacticsRingClass(info) {
           :data-team-slot="idx"
           role="button"
           tabindex="0"
-          class="group relative flex h-21 w-21 touch-pan-y select-none items-center justify-center rounded-full transition-all duration-150 cursor-grab active:cursor-grabbing sm:h-24 sm:w-24"
+          class="group relative flex h-21 w-21 touch-pan-y select-none items-center justify-center rounded-full transition-[transform,opacity,box-shadow,border-color] duration-150 cursor-grab active:cursor-grabbing sm:h-24 sm:w-24"
           :class="[
-            activeSlots[idx].styleId
-              ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:ring-2 hover:ring-rose-400/70'
+            activeStyles[idx]
+              ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:scale-[1.03] hover:ring-2 hover:ring-rose-400/70'
               : 'border border-dashed border-white/18 bg-white/2 hover:border-white/35 hover:bg-white/5',
             draggingKey === String(idx) ? 'opacity-35 scale-95' : '',
             overKey === String(idx) ? 'ring-2 ring-rose-400 scale-105' : '',
@@ -130,11 +136,12 @@ function getTacticsRingClass(info) {
           @keydown.enter="openSlot(idx)"
           @keydown.space.prevent="openSlot(idx)"
         >
-          <CharPortrait
-            v-if="activeSlots[idx].styleId"
-            :slot="activeSlots[idx]"
-            :lang="lang"
-            show-support-dot
+          <img
+            v-if="activeStyles[idx]"
+            :src="getAssetUrl(activeStyles[idx].imgPath)"
+            :alt="getLocalizedName(activeStyles[idx].names, lang)"
+            class="pointer-events-none h-full w-full rounded-full object-cover"
+            draggable="false"
           />
           <span
             v-else

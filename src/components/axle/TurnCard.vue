@@ -17,6 +17,7 @@ const settingStore = useSettingStore()
 const lang = computed(() => settingStore.lang)
 const turnNumber = computed(() => axleStore.turnNumberMap.get(props.entry.id) ?? 1)
 
+const isCollapsed = ref(false)
 const editingTurnNum = ref(false)
 const turnNumInput = ref('')
 
@@ -41,9 +42,23 @@ function resetTurnOverride() {
   <article class="surface-card">
     <!-- Sticky Turn Header -->
     <div
-      class="sticky top-13 z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-white/8 bg-[#181b26]/95 px-4 py-2.5 backdrop-blur-xl"
+      class="sticky top-13 z-20 flex flex-wrap items-center justify-between gap-2 border-b bg-[#181b26]/95 px-3 py-2.5 backdrop-blur-xl transition-[border-color,border-radius] duration-200 sm:px-4"
+      :class="isCollapsed ? 'rounded-2xl border-transparent' : 'rounded-t-2xl border-white/8'"
     >
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          class="icon-btn h-8 w-8"
+          :title="isCollapsed ? 'Expand Turn' : 'Collapse Turn'"
+          :aria-expanded="!isCollapsed"
+          @click="isCollapsed = !isCollapsed"
+        >
+          <span
+            class="i-lucide-chevron-down text-base transition-transform duration-200 ease-out"
+            :class="isCollapsed ? '-rotate-90' : ''"
+          />
+        </button>
+
         <div v-if="editingTurnNum" class="flex items-center gap-1.5">
           <span class="font-serif text-base font-bold text-zinc-100">T</span>
           <input
@@ -82,8 +97,8 @@ function resetTurnOverride() {
           <span class="i-lucide-pencil text-[11px] opacity-60" />
         </button>
 
-        <span v-if="entry.phases.length > 1" class="text-xs font-medium text-zinc-500">
-          {{ entry.phases.length }} steps
+        <span v-if="isCollapsed || entry.phases.length > 1" class="text-xs font-medium text-zinc-500">
+          {{ entry.phases.length }} {{ entry.phases.length === 1 ? 'step' : 'steps' }}
         </span>
       </div>
 
@@ -133,30 +148,38 @@ function resetTurnOverride() {
       </div>
     </div>
 
-    <!-- Flat Horizontal Phase Rows -->
-    <div class="divide-y divide-white/7">
-      <TurnPhaseRow
-        v-for="(phase, pIdx) in entry.phases"
-        :key="phase.id"
-        :turn-index="index"
-        :phase-index="pIdx"
-        :phase="phase"
-        :can-remove-phase="entry.phases.length > 1"
-      />
-    </div>
-
-    <!-- Bottom Quick-Add Phase Bar -->
+    <!-- Smooth Zero-JS CSS Grid Collapse Body -->
     <div
-      class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/8 bg-[#181b26]/75 px-4 py-2.5"
+      class="grid transition-[grid-template-rows,opacity] duration-200 ease-out"
+      :class="isCollapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'"
     >
-      <button type="button" class="btn-tint-pink" @click="axleStore.addPhase(index, 'od')">
-        <span class="i-lucide-plus shrink-0 text-xs" />
-        <span>OD</span>
-      </button>
-      <button type="button" class="btn-tint-indigo" @click="axleStore.addPhase(index, 'extra')">
-        <span class="i-lucide-plus shrink-0 text-xs" />
-        <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
-      </button>
+      <div class="overflow-hidden">
+        <!-- Flat Horizontal Phase Rows -->
+        <div class="divide-y divide-white/7">
+          <TurnPhaseRow
+            v-for="(phase, pIdx) in entry.phases"
+            :key="phase.id"
+            :turn-index="index"
+            :phase-index="pIdx"
+            :phase="phase"
+            :can-remove-phase="entry.phases.length > 1"
+          />
+        </div>
+
+        <!-- Bottom Quick-Add Phase Bar -->
+        <div
+          class="flex flex-wrap items-center gap-2 rounded-b-2xl border-t border-white/8 bg-[#181b26]/75 px-4 py-2.5"
+        >
+          <button type="button" class="btn-tint-pink" @click="axleStore.addPhase(index, 'od')">
+            <span class="i-lucide-plus shrink-0 text-xs" />
+            <span>OD</span>
+          </button>
+          <button type="button" class="btn-tint-indigo" @click="axleStore.addPhase(index, 'extra')">
+            <span class="i-lucide-plus shrink-0 text-xs" />
+            <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
+          </button>
+        </div>
+      </div>
     </div>
   </article>
 </template>

@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
       </div>
     </main>
 
-    <transition name="fade">
+    <transition name="pop">
       <button
         v-if="showBackToTop"
         type="button"

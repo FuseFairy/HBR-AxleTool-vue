@@ -33,29 +33,29 @@ const rowBgStyle = computed(() => {
   }
 })
 
-const actingKeys = computed(() => {
-  const set = new Set()
+const EMPTY_LIST = Object.freeze([])
+
+const stripStates = computed(() => {
+  const states = props.phase.states
+  if (!states.length) return EMPTY_LIST
+  const acting = new Set()
   for (const a of props.phase.front) {
-    if (a.teamId && a.styleId) set.add(`${a.teamId}:${a.styleId}`)
+    if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
   }
   if (props.phase.synchro) {
     for (const a of props.phase.back) {
-      if (a.teamId && a.styleId) set.add(`${a.teamId}:${a.styleId}`)
+      if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
     }
   }
-  return set
+  const list = []
+  for (const ev of states) {
+    if (acting.has(`${ev.teamId}:${ev.styleId}`)) continue
+    const style = getStyle(ev.styleId)
+    const state = getState(ev.stateId)
+    if (style && state) list.push({ ...ev, style, state })
+  }
+  return list
 })
-
-const stripStates = computed(() =>
-  props.phase.states
-    .filter((ev) => !actingKeys.value.has(`${ev.teamId}:${ev.styleId}`))
-    .map((ev) => ({
-      ...ev,
-      style: getStyle(ev.styleId),
-      state: getState(ev.stateId),
-    }))
-    .filter((ev) => ev.style && ev.state),
-)
 
 function handleToggleState(opt) {
   axleStore.toggleStateEvent(props.turnIndex, props.phaseIndex, {
@@ -204,27 +204,29 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
     </div>
 
     <!-- Synchro Back 3 Slots -->
-    <div v-if="phase.synchro" class="mt-3.5 border-t border-emerald-400/20 pt-3">
-      <div class="mb-2 text-xs font-semibold text-emerald-300">
-        {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
+    <transition name="slide-fade">
+      <div v-if="phase.synchro" class="mt-3.5 border-t border-emerald-400/20 pt-3">
+        <div class="mb-2 text-xs font-semibold text-emerald-300">
+          {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
+        </div>
+        <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <ActionSlotCard
+            v-for="(slot, idx) in phase.back"
+            :key="`back-${idx}`"
+            :turn-index="turnIndex"
+            :phase-index="phaseIndex"
+            :phase-id="phase.id"
+            row-key="back"
+            :slot-idx="idx"
+            :slot="slot"
+            :phase-states="phase.states"
+            :is-dragging="draggingKey === `${phase.id}|back:${idx}`"
+            :is-drag-over="overKey === `${phase.id}|back:${idx}`"
+            :suppress-click="suppressNextClick"
+            @pointerdown-avatar="handlePointerDown"
+          />
+        </div>
       </div>
-      <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <ActionSlotCard
-          v-for="(slot, idx) in phase.back"
-          :key="`back-${idx}`"
-          :turn-index="turnIndex"
-          :phase-index="phaseIndex"
-          :phase-id="phase.id"
-          row-key="back"
-          :slot-idx="idx"
-          :slot="slot"
-          :phase-states="phase.states"
-          :is-dragging="draggingKey === `${phase.id}|back:${idx}`"
-          :is-drag-over="overKey === `${phase.id}|back:${idx}`"
-          :suppress-click="suppressNextClick"
-          @pointerdown-avatar="handlePointerDown"
-        />
-      </div>
-    </div>
+    </transition>
   </div>
 </template>

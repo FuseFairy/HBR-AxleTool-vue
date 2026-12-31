@@ -4,7 +4,6 @@
 
 html {
   color-scheme: dark;
-  background-color: #0d0e14;
 }
 
 body {
@@ -62,6 +61,7 @@ img {
   background: rgba(255, 255, 255, 0.3);
 }
 
+/* Lightweight GPU-composited transitions (transform + opacity only) */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.16s ease;
@@ -72,6 +72,33 @@ img {
   opacity: 0;
 }
 
+.pop-enter-active,
+.pop-leave-active {
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.14s ease;
+  transform-origin: top center;
+}
+
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+}
+
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease;
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity 0.2s ease;
@@ -80,8 +107,8 @@ img {
 .modal-enter-active .modal-panel,
 .modal-leave-active .modal-panel {
   transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
 }
 
 .modal-enter-from,
@@ -92,5 +119,20 @@ img {
 .modal-enter-from .modal-panel,
 .modal-leave-to .modal-panel {
   opacity: 0;
-  transform: translateY(12px) scale(0.98);
+  transform: translateY(10px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active,
+  .fade-leave-active,
+  .pop-enter-active,
+  .pop-leave-active,
+  .slide-fade-enter-active,
+  .slide-fade-leave-active,
+  .modal-enter-active,
+  .modal-leave-active,
+  .modal-enter-active .modal-panel,
+  .modal-leave-active .modal-panel {
+    transition-duration: 0.01ms !important;
+  }
 }

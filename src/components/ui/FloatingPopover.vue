@@ -89,7 +89,7 @@ onBeforeUnmount(unbindListeners)
 
 <template>
   <teleport to="body">
-    <transition name="fade">
+    <transition name="pop">
       <div
         v-if="open"
         ref="panelEl"

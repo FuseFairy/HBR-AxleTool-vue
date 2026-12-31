@@ -77,14 +77,18 @@ function toggleState(stateId) {
   })
 }
 
+const EMPTY_LIST = Object.freeze([])
+
 const pickerTeamId = ref(props.slot.teamId || uiStore.pickerTeamTab || uiStore.activeTeamTab || 1)
 
-const teamsWithMembers = computed(() =>
-  TEAM_IDS.filter((tid) => teamStore.teams[tid]?.slots.some((s) => s.styleId !== null)),
-)
+const teamsWithMembers = computed(() => {
+  if (openPopover.value !== 'char') return EMPTY_LIST
+  return TEAM_IDS.filter((tid) => teamStore.teams[tid]?.slots.some((s) => s.styleId !== null))
+})
 
 const pickerMembers = computed(() => {
-  const slots = teamStore.teams[pickerTeamId.value]?.slots || []
+  if (openPopover.value !== 'char') return EMPTY_LIST
+  const slots = teamStore.teams[pickerTeamId.value]?.slots || EMPTY_LIST
   const list = []
   for (const s of slots) {
     if (!s.styleId) continue
@@ -100,12 +104,12 @@ function toggleCharPicker() {
     openPopover.value = null
     return
   }
-  const preferred =
+  const available = TEAM_IDS.filter((tid) => teamStore.teams[tid]?.slots.some((s) => s.styleId !== null))
+  pickerTeamId.value =
     props.slot.teamId ||
-    (teamsWithMembers.value.includes(uiStore.pickerTeamTab)
+    (available.includes(uiStore.pickerTeamTab)
       ? uiStore.pickerTeamTab
-      : teamsWithMembers.value[0] || uiStore.activeTeamTab || 1)
-  pickerTeamId.value = preferred
+      : available[0] || uiStore.activeTeamTab || 1)
   openPopover.value = 'char'
 }
 
@@ -133,7 +137,7 @@ function clearChar() {
 }
 
 const teamTargetChars = computed(() => {
-  if (!props.slot.teamId) return []
+  if (openPopover.value !== 'target' || !props.slot.teamId) return EMPTY_LIST
   return teamStore
     .getTeamCharIds(props.slot.teamId)
     .map((cid) => getCharacter(cid))

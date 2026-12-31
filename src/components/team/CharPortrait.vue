@@ -12,7 +12,6 @@ const props = defineProps({
   showEarring: { type: Boolean, default: true },
   showSpiritual: { type: Boolean, default: true },
   showFlower: { type: Boolean, default: true },
-  showSupportDot: { type: Boolean, default: false },
 })
 
 const styleInfo = computed(() => (props.slot.styleId ? getStyle(props.slot.styleId) : null))
@@ -88,13 +87,6 @@ const earringInfo = computed(() => (props.slot.earring ? EARRING_MAP.get(props.s
       alt=""
       class="pointer-events-none absolute -bottom-1 -right-2 z-2 h-7 w-7 object-contain drop-shadow-[0_0_5px_rgba(255,185,215,0.85)]"
       draggable="false"
-    />
-
-    <!-- Optional Resonance Indicator Dot (when no Reincarnation bell occupies top-left) -->
-    <span
-      v-if="showSupportDot && slot.support?.styleId && slot.reincarnation === null"
-      class="pointer-events-none absolute -left-0.5 -top-0.5 z-2 h-3.5 w-3.5 rounded-full border-2 border-[#14161f]"
-      :class="slot.support.crucial ? 'bg-pink-400' : 'bg-cyan-300'"
     />
   </div>
 </template>
