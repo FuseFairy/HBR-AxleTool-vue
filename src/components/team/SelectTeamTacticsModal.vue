@@ -92,8 +92,14 @@ function clearTactics() {
 
     <template v-if="currentTactics" #footer>
       <div class="flex justify-end">
-        <button type="button" class="ghost-pill text-[#e07a7a] hover:bg-[#e07a7a]/14" @click="clearTactics">
-          Reset Tactics
+        <button
+          type="button"
+          class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rose-400/25 bg-rose-500/12 text-rose-400 transition-colors cursor-pointer hover:border-rose-400/45 hover:bg-rose-500/22 hover:text-rose-300"
+          title="Clear Tactics"
+          aria-label="Clear Tactics"
+          @click="clearTactics"
+        >
+          <span class="i-lucide-trash-2 text-sm" />
         </button>
       </div>
     </template>

@@ -81,7 +81,7 @@ function getTacticsRingClass(info) {
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors cursor-pointer hover:(border-white/20 bg-[#242838])"
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#1c1f2b] py-1 pl-1.5 pr-4 text-sm font-medium text-zinc-100 transition-colors cursor-pointer hover:border-white/20 hover:bg-[#242838]"
           @click="isTacticsModalOpen = true"
         >
           <span
@@ -120,8 +120,8 @@ function getTacticsRingClass(info) {
           class="group relative flex h-21 w-21 touch-pan-y select-none items-center justify-center rounded-full transition-all duration-150 cursor-grab active:cursor-grabbing sm:h-24 sm:w-24"
           :class="[
             activeSlots[idx].styleId
-              ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:(ring-2 ring-rose-400/70)'
-              : 'border border-dashed border-white/18 bg-white/2 hover:(border-white/35 bg-white/5)',
+              ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:ring-2 hover:ring-rose-400/70'
+              : 'border border-dashed border-white/18 bg-white/2 hover:border-white/35 hover:bg-white/5',
             draggingKey === String(idx) ? 'opacity-35 scale-95' : '',
             overKey === String(idx) ? 'ring-2 ring-rose-400 scale-105' : '',
           ]"

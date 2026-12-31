@@ -199,9 +199,9 @@ export function getGroupedSkillsForStyle(styleId, activeFormId = null) {
 
   const groups = [
     { key: 'command', label: 'Command', items: style.commandActions },
-    { key: 'exclusive', label: 'Style', items: exclusive },
-    { key: 'common', label: 'Character', items: style.charSkills },
-    { key: 'general', label: 'Common', items: style.commonSkills },
+    { key: 'exclusive', label: 'EX SKILLs', items: exclusive },
+    { key: 'common', label: 'SKILLs', items: style.charSkills },
+    { key: 'general', label: 'Orb skills', items: style.commonSkills },
   ]
 
   return groups.filter((g) => g.items.length > 0)

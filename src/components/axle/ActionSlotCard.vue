@@ -188,8 +188,8 @@ function pickTarget(targetId) {
       class="relative flex h-14 w-14 shrink-0 touch-pan-y select-none items-center justify-center rounded-full transition-all cursor-grab active:cursor-grabbing"
       :class="
         styleInfo
-          ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:(ring-2 ring-rose-400/70)'
-          : 'border border-dashed border-white/18 bg-white/3 hover:(border-white/35 bg-white/6)'
+          ? 'bg-[#1c1f2b] ring-1 ring-white/15 hover:ring-2 hover:ring-rose-400/70'
+          : 'border border-dashed border-white/18 bg-white/3 hover:border-white/35 hover:bg-white/6'
       "
       @pointerdown="emit('pointerdown-avatar', $event, `${phaseId}|${rowKey}:${slotIdx}`)"
       @click="toggleCharPicker"
@@ -245,7 +245,7 @@ function pickTarget(targetId) {
 
           <button
             type="button"
-            class="flex h-10 w-8 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition-colors cursor-pointer hover:(bg-white/8 text-rose-400)"
+            class="flex h-10 w-8 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition-colors cursor-pointer hover:bg-white/8 hover:text-rose-400"
             title="Clear character"
             @click="clearChar"
           >
@@ -261,7 +261,7 @@ function pickTarget(targetId) {
             :class="
               selectedTargetMeta
                 ? 'border-white/12 bg-[#222636] text-zinc-100 hover:border-white/22'
-                : 'border-white/8 bg-white/3 text-zinc-400 hover:(border-white/18 bg-white/7 text-zinc-200)'
+                : 'border-white/8 bg-white/3 text-zinc-400 hover:border-white/18 hover:bg-white/7 hover:text-zinc-200'
             "
             @click="toggleTargetPicker"
           >
@@ -288,7 +288,7 @@ function pickTarget(targetId) {
             :class="
               isStateActive(st.id)
                 ? 'border-amber-400/55 bg-amber-400/18 text-amber-200'
-                : 'border-white/8 bg-[#1c1f2b] text-zinc-400 hover:(border-amber-400/40 text-amber-200)'
+                : 'border-white/8 bg-[#1c1f2b] text-zinc-400 hover:border-amber-400/40 hover:text-amber-200'
             "
             @click="toggleState(st.id)"
           >
@@ -301,7 +301,7 @@ function pickTarget(targetId) {
       <button
         v-else
         type="button"
-        class="mt-2 self-start rounded-xl border border-dashed border-white/12 px-3 py-2 text-sm text-zinc-400 transition-colors cursor-pointer hover:(border-white/25 bg-white/4 text-zinc-200)"
+        class="mt-2 self-start rounded-xl border border-dashed border-white/12 px-3 py-2 text-sm text-zinc-400 transition-colors cursor-pointer hover:border-white/25 hover:bg-white/4 hover:text-zinc-200"
         @click="toggleCharPicker"
       >
         + Select character

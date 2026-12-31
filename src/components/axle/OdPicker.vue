@@ -38,7 +38,7 @@ function selectOd(val) {
       :class="
         currentMeta?.style
           ? currentMeta.style.badge
-          : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
+          : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:border-white/20 hover:bg-[#252939] hover:text-white'
       "
       @click="isOpen = !isOpen"
     >
@@ -52,7 +52,9 @@ function selectOd(val) {
         <button
           type="button"
           class="mb-2 flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
-          :class="!modelValue ? 'bg-white/12 text-white' : 'text-zinc-400 hover:(bg-white/8 text-zinc-200)'"
+          :class="
+            !modelValue ? 'bg-white/12 text-white' : 'text-zinc-400 hover:bg-white/8 hover:text-zinc-200'
+          "
           @click="selectOd(null)"
         >
           <span>Normal</span>
@@ -81,7 +83,7 @@ function selectOd(val) {
                 :class="
                   modelValue === `${group.level}/Bonus${b}`
                     ? OD_STYLES[group.level].activeCell
-                    : 'bg-white/6 text-zinc-300 hover:(bg-white/14 text-white)'
+                    : 'bg-white/6 text-zinc-300 hover:bg-white/14 hover:text-white'
                 "
                 @click="selectOd(`${group.level}/Bonus${b}`)"
               >

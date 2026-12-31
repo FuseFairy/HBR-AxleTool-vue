@@ -170,19 +170,20 @@ function toggleSupportCrucial() {
         <div class="flex items-center gap-1.5">
           <button
             type="button"
-            class="ghost-pill bg-[#2a2e39] text-[#d5d7de] hover:bg-[#323745]"
+            class="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#2a2e39] px-3.5 text-xs font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/22 hover:bg-[#343948]"
             @click="showMainPicker = !showMainPicker"
           >
-            <span class="i-lucide-repeat-2 text-sm" />
-            {{ showMainPicker ? 'Hide Picker' : 'Change' }}
+            <span class="i-lucide-repeat-2 shrink-0 text-sm" />
+            <span>{{ showMainPicker ? 'Hide Picker' : 'Change' }}</span>
           </button>
           <button
             type="button"
-            class="ghost-pill text-[#e07a7a] hover:bg-[#e07a7a]/14"
+            class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rose-400/25 bg-rose-500/12 text-rose-400 transition-colors cursor-pointer hover:border-rose-400/45 hover:bg-rose-500/22 hover:text-rose-300"
+            title="Clear"
+            aria-label="Clear"
             @click="handleClearMainSlot"
           >
             <span class="i-lucide-trash-2 text-sm" />
-            Clear
           </button>
         </div>
       </div>
@@ -374,7 +375,7 @@ function toggleSupportCrucial() {
               </div>
               <button
                 type="button"
-                class="ghost-pill bg-[#2a2e39] text-[#d5d7de] hover:bg-[#323745]"
+                class="inline-flex h-8 items-center justify-center rounded-full border border-white/12 bg-[#2a2e39] px-3 text-xs font-medium leading-none text-zinc-100 transition-colors cursor-pointer hover:border-white/22 hover:bg-[#343948]"
                 @click="showSupportPicker = !showSupportPicker"
               >
                 {{ showSupportPicker ? 'Hide' : 'Change' }}

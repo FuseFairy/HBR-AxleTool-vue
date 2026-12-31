@@ -79,8 +79,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         isOpen
           ? 'border-rose-400/60 bg-[#222636] text-white'
           : selectedSkill
-            ? 'border-white/10 bg-[#1c1f2b] text-zinc-100 hover:(border-white/20 bg-[#222636])'
-            : 'border-white/8 bg-[#1a1d28] text-zinc-500 hover:(border-white/18 bg-[#202433] text-zinc-300)'
+            ? 'border-white/10 bg-[#1c1f2b] text-zinc-100 hover:border-white/20 hover:bg-[#222636]'
+            : 'border-white/8 bg-[#1a1d28] text-zinc-500 hover:border-white/18 hover:bg-[#202433] hover:text-zinc-300'
       "
       @click="toggleOpen"
     >
@@ -110,17 +110,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <button
           v-if="selectedSkill"
           type="button"
-          class="shrink-0 rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-400 transition-colors cursor-pointer hover:(bg-white/8 text-rose-300)"
+          class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors cursor-pointer hover:bg-rose-500/15 hover:text-rose-300"
+          title="Clear"
+          aria-label="Clear"
           @click="clearSkill"
         >
-          Clear
+          <span class="i-lucide-trash-2 text-xs" />
         </button>
       </div>
 
       <div class="max-h-72 overflow-y-auto overscroll-contain p-1.5">
         <template v-if="filteredGroups.length">
           <div v-for="grp in filteredGroups" :key="grp.key" class="mb-2 last:mb-0">
-            <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            <div class="px-2.5 py-1 text-[11px] font-semibold tracking-wider text-zinc-400">
               {{ grp.label }}
             </div>
             <div class="flex flex-col gap-0.5">
@@ -166,14 +168,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             </div>
             <div class="flex items-center justify-between border-b border-white/8 px-4 py-3">
               <span class="text-sm font-semibold text-zinc-100">Select Skill</span>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <button
                   v-if="selectedSkill"
                   type="button"
-                  class="text-xs font-medium text-rose-300 cursor-pointer"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-full text-rose-400 transition-colors cursor-pointer hover:bg-rose-500/15 hover:text-rose-300"
+                  title="Clear"
+                  aria-label="Clear"
                   @click="clearSkill"
                 >
-                  Clear
+                  <span class="i-lucide-trash-2 text-sm" />
                 </button>
                 <button type="button" class="icon-btn h-8 w-8" aria-label="Close" @click="close">
                   <span class="i-lucide-x text-base" />
@@ -191,7 +195,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
               <template v-if="filteredGroups.length">
                 <div v-for="grp in filteredGroups" :key="grp.key" class="mb-3 last:mb-0">
-                  <div class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <div class="mb-1 px-2 text-xs font-semibold tracking-wider text-zinc-400">
                     {{ grp.label }}
                   </div>
                   <div class="flex flex-col gap-1">

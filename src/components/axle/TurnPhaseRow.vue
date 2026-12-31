@@ -122,7 +122,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         :class="
           phase.type === 'extra'
             ? 'border-indigo-400/50 bg-indigo-500/18 text-indigo-200'
-            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
+            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:border-white/20 hover:bg-[#252939] hover:text-white'
         "
         @click="toggleExtraType"
       >
@@ -135,7 +135,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         :class="
           phase.synchro
             ? 'border-emerald-400/50 bg-emerald-500/16 text-emerald-200'
-            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:(border-white/20 bg-[#252939] text-white)'
+            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:border-white/20 hover:bg-[#252939] hover:text-white'
         "
         @click="axleStore.toggleSynchro(turnIndex, phaseIndex)"
       >
@@ -169,7 +169,7 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         v-for="ev in stripStates"
         :key="`${ev.teamId}:${ev.styleId}:${ev.stateId}`"
         type="button"
-        class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-amber-400/14 py-1 pl-1 pr-3 text-xs font-semibold text-amber-200 hover:(border-rose-400 text-rose-300) cursor-pointer"
+        class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-amber-400/14 py-1 pl-1 pr-3 text-xs font-semibold text-amber-200 hover:border-rose-400 hover:text-rose-300 cursor-pointer"
         title="Click to remove"
         @click="handleToggleState(ev)"
       >

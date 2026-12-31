@@ -124,14 +124,18 @@ function formatDate(ts) {
           class="input-dark py-1.5 pl-8.5 text-xs"
         />
       </div>
-      <button type="button" class="btn-subtle w-full py-1.5" @click="toggleSort">
+      <button
+        type="button"
+        class="inline-flex h-8.5 w-full items-center justify-center gap-1.5 rounded-full border border-white/10 bg-[#1e212e] px-3 text-xs font-medium leading-none text-zinc-200 transition-colors cursor-pointer hover:border-white/20 hover:bg-[#282d3f] hover:text-white active:scale-95"
+        @click="toggleSort"
+      >
         <span
           :class="
             collectionStore.sortOrder === 'asc'
               ? 'i-lucide-arrow-up-narrow-wide'
               : 'i-lucide-arrow-down-wide-narrow'
           "
-          class="text-sm text-zinc-400"
+          class="shrink-0 text-sm text-zinc-400"
         />
         <span>{{ collectionStore.sortOrder === 'asc' ? 'Oldest First' : 'Newest First' }}</span>
       </button>

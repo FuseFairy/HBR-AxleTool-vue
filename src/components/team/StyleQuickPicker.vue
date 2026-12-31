@@ -97,7 +97,7 @@ function pickStyle(styleId) {
         :class="
           !isSearching && activeSquad === sq.id
             ? 'bg-rose-500/20 text-rose-200'
-            : 'text-zinc-400 hover:(bg-white/6 text-zinc-200)'
+            : 'text-zinc-400 hover:bg-white/6 hover:text-zinc-200'
         "
         @click="pickSquad(sq.id)"
       >
@@ -120,7 +120,7 @@ function pickStyle(styleId) {
         :class="
           activeCharacter?.id === ch.id
             ? 'bg-rose-500/18 text-white ring-1 ring-rose-400/50'
-            : 'text-zinc-400 hover:(bg-white/5 text-zinc-200)'
+            : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
         "
         @click="pickCharacter(ch.id)"
       >

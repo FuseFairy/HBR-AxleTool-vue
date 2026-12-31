@@ -151,18 +151,18 @@ function resetTurnOverride() {
     >
       <button
         type="button"
-        class="btn-subtle border-pink-400/25 bg-pink-500/10 text-pink-200 hover:border-pink-400/45 hover:bg-pink-500/20"
+        class="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-pink-400/35 bg-pink-500/12 px-3.5 text-xs font-semibold leading-none text-pink-200 transition-colors cursor-pointer hover:border-pink-400/55 hover:bg-pink-500/22 hover:text-pink-100 active:scale-95"
         @click="axleStore.addPhase(index, 'od')"
       >
-        <span class="i-lucide-plus text-xs" />
+        <span class="i-lucide-plus shrink-0 text-xs" />
         <span>OD</span>
       </button>
       <button
         type="button"
-        class="btn-subtle border-indigo-400/25 bg-indigo-500/10 text-indigo-200 hover:border-indigo-400/45 hover:bg-indigo-500/20"
+        class="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/12 px-3.5 text-xs font-semibold leading-none text-indigo-200 transition-colors cursor-pointer hover:border-indigo-400/55 hover:bg-indigo-500/22 hover:text-indigo-100 active:scale-95"
         @click="axleStore.addPhase(index, 'extra')"
       >
-        <span class="i-lucide-plus text-xs" />
+        <span class="i-lucide-plus shrink-0 text-xs" />
         <span>{{ getLocalizedName(GAME_LABELS.extraTurn, lang) }}</span>
       </button>
     </div>
