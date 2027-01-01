@@ -5,6 +5,7 @@ import OdPicker from '@/components/axle/OdPicker.vue'
 import { GAME_LABELS, OD_STYLES, getLocalizedName } from '@/data/constants'
 import { getState, getStyle } from '@/data/registry'
 import { getAssetUrl } from '@/utils/assets'
+import { useTeamStore } from '@/stores/team'
 import { useAxleStore } from '@/stores/axle'
 import { useSettingStore } from '@/stores/setting'
 import { usePointerSwap } from '@/composables/usePointerSwap'
@@ -16,6 +17,7 @@ const props = defineProps({
   canRemovePhase: { type: Boolean, default: true },
 })
 
+const teamStore = useTeamStore()
 const axleStore = useAxleStore()
 const settingStore = useSettingStore()
 
@@ -35,27 +37,68 @@ const rowBgStyle = computed(() => {
 
 const EMPTY_LIST = Object.freeze([])
 
-const stripStates = computed(() => {
-  const states = props.phase.states
-  if (!states.length) return EMPTY_LIST
-  const acting = new Set()
+const globalStateOptions = computed(() => {
+  const byTeam = teamStore.globalStatesByTeam
+  if (!byTeam.size) return EMPTY_LIST
+  let firstTid = null
+  let extra = null
   for (const a of props.phase.front) {
-    if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+    const tid = a.teamId
+    if (tid == null || !byTeam.has(tid)) continue
+    if (firstTid === null) firstTid = tid
+    else if (tid !== firstTid) (extra ||= new Set()).add(tid)
   }
   if (props.phase.synchro) {
     for (const a of props.phase.back) {
-      if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+      const tid = a.teamId
+      if (tid == null || !byTeam.has(tid)) continue
+      if (firstTid === null) firstTid = tid
+      else if (tid !== firstTid) (extra ||= new Set()).add(tid)
     }
   }
+  if (firstTid === null) return EMPTY_LIST
+  if (!extra) return byTeam.get(firstTid)
+  const list = [...byTeam.get(firstTid)]
+  for (const tid of extra) list.push(...byTeam.get(tid))
+  return list
+})
+
+const stripStates = computed(() => {
+  const states = props.phase.states
+  if (!states.length) return EMPTY_LIST
+  let acting = null
   const list = []
   for (const ev of states) {
-    if (acting.has(`${ev.teamId}:${ev.styleId}`)) continue
     const style = getStyle(ev.styleId)
     const state = getState(ev.stateId)
-    if (style && state) list.push({ ...ev, style, state })
+    if (!style || !state) continue
+    if (state.global) {
+      if (!globalStateOptions.value.some((o) => o.teamId === ev.teamId && o.stateId === ev.stateId)) {
+        list.push({ ...ev, style, state })
+      }
+      continue
+    }
+    if (!acting) {
+      acting = new Set()
+      for (const a of props.phase.front) {
+        if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+      }
+      if (props.phase.synchro) {
+        for (const a of props.phase.back) {
+          if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+        }
+      }
+    }
+    if (!acting.has(`${ev.teamId}:${ev.styleId}`)) list.push({ ...ev, style, state })
   }
   return list
 })
+
+function isStateActive(opt) {
+  return props.phase.states.some(
+    (s) => s.teamId === opt.teamId && s.styleId === opt.styleId && s.stateId === opt.stateId,
+  )
+}
 
 function handleToggleState(opt) {
   axleStore.toggleStateEvent(props.turnIndex, props.phaseIndex, {
@@ -140,6 +183,27 @@ const { draggingKey, overKey, suppressNextClick, handlePointerDown } = usePointe
         @click="axleStore.toggleSynchro(turnIndex, phaseIndex)"
       >
         {{ getLocalizedName(GAME_LABELS.synchroBack, lang) }}
+      </button>
+
+      <button
+        v-for="opt in globalStateOptions"
+        :key="`${opt.teamId}:${opt.styleId}:${opt.stateId}`"
+        type="button"
+        class="phase-toggle pl-1.5"
+        :class="
+          isStateActive(opt)
+            ? 'border-purple-400/55 bg-purple-500/18 text-purple-200'
+            : 'border-white/10 bg-[#1e212e] text-zinc-300 hover:border-purple-400/35 hover:bg-[#252939] hover:text-purple-200'
+        "
+        @click="handleToggleState(opt)"
+      >
+        <img
+          :src="getAssetUrl(opt.styleImg)"
+          alt=""
+          class="h-5 w-5 shrink-0 rounded-full object-cover"
+          draggable="false"
+        />
+        <span>{{ getLocalizedName(opt.names, lang) }}</span>
       </button>
 
       <div class="ml-auto flex items-center gap-0.5">

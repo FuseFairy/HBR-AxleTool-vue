@@ -166,6 +166,7 @@
           "states": [
             {
               "id": "Command:STezuka:001:st0",
+              "global": false,
               "names": {
                 "zh-TW": "鬼神化",
                 "jp": "鬼神化",

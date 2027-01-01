@@ -269,12 +269,15 @@
                 "zh-CN-CN": "超级大爆炸"
               },
               "sp": 0
-            },
+            }
+          ],
+          "states": [
             {
-              "id": "31C:Ivar_Bon_Yamawaki:008:s2",
+              "id": "31C:Ivar_Bon_Yamawaki:008:st0",
+              "global": true,
               "names": {
                 "zh-TW": "魔界騎兵啟動！",
-                "jp": "魔界騎兵啟動！",
+                "jp": "魔界騎兵起動！",
                 "zh-CN": "魔界骑兵启动！",
                 "zh-CN-CN": "魔界骑兵启动！"
               },

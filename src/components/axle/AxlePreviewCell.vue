@@ -18,7 +18,7 @@ const slotStates = computed(() => {
   return props.phaseStates
     .filter((ev) => ev.teamId === props.slot.teamId && ev.styleId === props.slot.styleId)
     .map((ev) => getState(ev.stateId))
-    .filter(Boolean)
+    .filter((st) => st && !st.global)
 })
 
 const visible = computed(() =>

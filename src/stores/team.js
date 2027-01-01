@@ -87,6 +87,32 @@ export const useTeamStore = defineStore(
       return map
     })
 
+    // Map<teamId, Option[]> of global (off-field) command skills per team (O(1) lookup per phase)
+    const globalStatesByTeam = computed(() => {
+      const map = new Map()
+      for (const tid of TEAM_IDS) {
+        const slots = teams.value[tid]?.slots
+        if (!slots) continue
+        const list = []
+        for (const s of slots) {
+          const st = s.styleId ? getStyle(s.styleId) : null
+          if (!st?.states?.length) continue
+          for (const item of st.states) {
+            if (!item.global || list.some((x) => x.stateId === item.id)) continue
+            list.push({
+              teamId: tid,
+              styleId: st.id,
+              stateId: item.id,
+              styleImg: st.imgPath,
+              names: item.names,
+            })
+          }
+        }
+        if (list.length) map.set(tid, list)
+      }
+      return map
+    })
+
     function getTeamSlotByStyle(teamId, styleId) {
       if (!teamId || !styleId) return null
       return teamStyleSlotMap.value.get(`${teamId}:${styleId}`) || null
@@ -126,6 +152,7 @@ export const useTeamStore = defineStore(
     return {
       teams,
       hasAnyCharacter,
+      globalStatesByTeam,
       ensureTeam,
       getSlot,
       setSlot,

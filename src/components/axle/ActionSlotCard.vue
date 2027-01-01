@@ -60,7 +60,7 @@ const hasDamageLimit = computed(
   () => teamSlotConfig.value?.passives?.includes(DAMAGE_LIMIT_PASSIVE_ID) || false,
 )
 
-const availableStates = computed(() => styleInfo.value?.states || [])
+const availableStates = computed(() => (styleInfo.value?.states || []).filter((st) => !st.global))
 
 function isStateActive(stateId) {
   return props.phaseStates.some(

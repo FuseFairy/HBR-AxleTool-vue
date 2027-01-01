@@ -124,26 +124,39 @@ function getRowBgStyle(phase, pIdx) {
   }
 }
 
-function getOffSlotStates(phase) {
-  if (!phase.states?.length) return []
-  const acting = new Set()
-  for (const a of phase.front) {
-    if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
-  }
-  if (phase.synchro) {
-    for (const a of phase.back) {
-      if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+const bannerStatesMap = computed(() => {
+  const map = new Map()
+  for (const entry of axleStore.items) {
+    if (entry.kind !== 'turn') continue
+    for (const phase of entry.phases) {
+      if (!phase.states?.length) continue
+      let acting = null
+      const list = []
+      for (const ev of phase.states) {
+        const style = getStyle(ev.styleId)
+        const state = getState(ev.stateId)
+        if (!style || !state) continue
+        if (!state.global) {
+          if (!acting) {
+            acting = new Set()
+            for (const a of phase.front) {
+              if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+            }
+            if (phase.synchro) {
+              for (const a of phase.back) {
+                if (a.teamId && a.styleId) acting.add(`${a.teamId}:${a.styleId}`)
+              }
+            }
+          }
+          if (acting.has(`${ev.teamId}:${ev.styleId}`)) continue
+        }
+        list.push({ ...ev, style, state })
+      }
+      if (list.length) map.set(phase.id, list)
     }
   }
-  return phase.states
-    .filter((ev) => !acting.has(`${ev.teamId}:${ev.styleId}`))
-    .map((ev) => ({
-      ...ev,
-      style: getStyle(ev.styleId),
-      state: getState(ev.stateId),
-    }))
-    .filter((ev) => ev.style && ev.state)
-}
+  return map
+})
 
 async function handleDownload() {
   if (isDownloading.value || !axleStore.hasItems) return
@@ -454,12 +467,17 @@ async function handleDownload() {
 
                   <!-- Right Actions Area -->
                   <div class="flex min-w-0 flex-1 flex-col justify-center gap-2.5">
-                    <!-- Off-slot State Strip -->
-                    <div v-if="getOffSlotStates(phase).length" class="flex flex-wrap items-center gap-2 px-2">
+                    <!-- Global & Off-slot State Strip -->
+                    <div v-if="bannerStatesMap.get(phase.id)" class="flex flex-wrap items-center gap-2 px-2">
                       <span
-                        v-for="ev in getOffSlotStates(phase)"
+                        v-for="ev in bannerStatesMap.get(phase.id)"
                         :key="`${ev.teamId}:${ev.styleId}:${ev.stateId}`"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-[#f5b762]/55 bg-[#f5b762]/16 py-0.5 pl-1 pr-3 text-[13px] font-semibold text-[#ffd394]"
+                        class="inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-1 pr-3 text-[13px] font-semibold"
+                        :class="
+                          ev.state.global
+                            ? 'border-purple-400/55 bg-purple-500/18 text-purple-200'
+                            : 'border-[#f5b762]/55 bg-[#f5b762]/16 text-[#ffd394]'
+                        "
                       >
                         <img
                           :src="getAssetUrl(ev.style.imgPath)"

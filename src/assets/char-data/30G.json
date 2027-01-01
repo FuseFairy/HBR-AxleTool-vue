@@ -579,6 +579,7 @@
           "states": [
             {
               "id": "30G:Monaka_Tsukishiro:008:st0",
+              "global": false,
               "names": {
                 "zh-TW": "神威化",
                 "jp": "神威化",
